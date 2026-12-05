@@ -1,0 +1,59 @@
+/* Full-screen app mode (APK + phone browser) */
+html, body.mobile { height: 100%; margin: 0; overflow: hidden; background: #000; overscroll-behavior: none; }
+body.mobile { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; }
+body.mobile #app { position: fixed; inset: 0; overflow: hidden; background: #000; }
+body.mobile #app > .screen { position: absolute; inset: 0; border-radius: 0; padding-top: env(safe-area-inset-top); will-change: transform; transform-origin: 50% 0; }
+body.mobile .sb, body.mobile .home-ind { display: none; }
+body.mobile .nav-a { padding-top: 6px; }
+body.mobile .tabbar { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+body.mobile .composer-a { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+body.mobile .sheet-cta { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+body.mobile .action-sheet { bottom: calc(12px + env(safe-area-inset-bottom)); }
+body.mobile .fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
+body.mobile .scroll { -webkit-overflow-scrolling: touch; }
+body.mobile [data-go], body.mobile .toggle, body.mobile .chip, body.mobile .seg span, body.mobile .cell { cursor: pointer; }
+
+/* Sheets: transparent layer, the card itself slides; the screen underneath scales back like iOS */
+body.mobile #app > .screen.is-sheet { background: transparent !important; }
+body.mobile .is-sheet .sheet-bg { background: transparent; }
+body.mobile .is-sheet .sheet { margin-top: 12px; box-shadow: 0 -1px 0 rgba(0,0,0,.04); }
+body.mobile #app > .screen::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity var(--t-slow) var(--ease); }
+body.mobile #app > .screen.under { transform: translateY(6px) scale(.93); border-radius: 12px; overflow: hidden; transition: transform var(--t-slow) var(--ease), border-radius var(--t-slow) var(--ease); }
+body.mobile #app > .screen.under::after { opacity: .28; }
+body.mobile #app > .screen.unders { transition: transform var(--t-slow) var(--ease), border-radius var(--t-slow) var(--ease); }
+
+/* layer transitions */
+@keyframes inPush  { from { transform: translate3d(100%,0,0); } }
+@keyframes outPush { to   { transform: translate3d(-28%,0,0); } }
+@keyframes inPop   { from { transform: translate3d(-28%,0,0); } }
+@keyframes outPop  { to   { transform: translate3d(100%,0,0); } }
+@keyframes inUp    { from { transform: translate3d(0,100%,0); } }
+@keyframes outDown { to   { transform: translate3d(0,100%,0); } }
+@keyframes fadeIn  { from { opacity: 0; } }
+@keyframes softInR { from { opacity: 0; transform: translate3d(24px,0,0); } }
+@keyframes softInL { from { opacity: 0; transform: translate3d(-24px,0,0); } }
+@keyframes rise    { from { opacity: 0; transform: translate3d(0,12px,0); } }
+@keyframes shadeIn { from { opacity: 0; } to { opacity: .28; } }
+@keyframes shadeOut{ from { opacity: .28; } to { opacity: 0; } }
+.in-push  { animation: inPush var(--t-slow) var(--ease) both; box-shadow: -12px 0 32px rgba(0,0,0,.14); z-index: 2; }
+.out-push { animation: outPush var(--t-slow) var(--ease) both; }
+.out-push::after { animation: shadeIn var(--t-slow) var(--ease) both; }
+.in-pop   { animation: inPop var(--t-slow) var(--ease) both; }
+.in-pop::after { animation: shadeOut var(--t-slow) var(--ease) both; }
+.out-pop  { animation: outPop var(--t-slow) var(--ease) both; box-shadow: -12px 0 32px rgba(0,0,0,.14); z-index: 2; }
+.in-up .sheet   { animation: inUp var(--t-slow) var(--ease) both; }
+.out-down .sheet{ animation: outDown var(--t-mid) var(--ease) both; }
+.in-fade  { animation: fadeIn var(--t-fast) var(--ease) both; z-index: 2; }
+.in-soft-r .sheet > :not(.grabber) { animation: softInR var(--t-mid) var(--ease) both; }
+.in-soft-l .sheet > :not(.grabber) { animation: softInL var(--t-mid) var(--ease) both; }
+.entry .list > *, .entry .lt-wrap, .entry .searchbar, .entry .seg, .entry .chips { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.entry .login > * { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+/* action sheet overlay */
+body.mobile .scrim { animation: fadeIn var(--t-mid) var(--ease) both; }
+body.mobile .action-sheet { animation: inUp var(--t-slow) var(--ease) both; }
+body.mobile .closing .scrim { animation: fadeIn var(--t-mid) var(--ease) reverse both; }
+body.mobile .closing .action-sheet { animation: outDown var(--t-mid) var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.mobile *, body.mobile *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}

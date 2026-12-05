@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farabi Social · iOS · Farabi HR design language</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="calm.css">
+<link rel="stylesheet" href="hr.css">
+<style>
+  body.calm-page { font-family: Onest, Inter, sans-serif; }
+  .lang-sw { display: inline-flex; padding: 4px; border-radius: 12px; background: rgba(33,23,34,.07); gap: 2px; }
+  .lang-sw button { padding: 8px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: #5d5760; font-family: Onest, "IBM Plex Sans Arabic", sans-serif; }
+  .lang-sw button.on { background: #211722; color: #fff; }
+  .head-links { align-items: center; }
+  .calm-page .logo { background: #211722; box-shadow: none; }
+  .calm-page .cn-item.on, .calm-page .cn-k { color: #CC0000; }
+</style>
+</head>
+<body data-dir="a" class="calm-page">
+  <header class="page-head">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div>
+        <div class="eyebrow">Farabi Social · iOS · Farabi HR design language</div>
+        <h1>All tab screens</h1>
+      </div>
+    </div>
+    <div class="head-links">
+      <div class="lang-sw" id="langsw"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+      <a class="ghost-link" href="calm.html">Clinic Calm (previous)</a>
+      <a class="ghost-link solid" href="mobile.html" target="_blank">Full-screen app ↗</a>
+    </div>
+  </header>
+
+  <section class="calm-wrap" id="calm"></section>
+
+  <footer class="page-foot">
+    Everything inside the phone works: tabs, header tabs, pickers, horizontal rows (drag, swipe or scroll), buttons, toggles and the language switch.
+    Keyboard: ↑ / ↓ steps through screens. Phone numbers are masked.
+  </footer>
+
+  <script src="version.js"></script>
+  <script src="app.js"></script>
+  <script src="calm.js"></script>
+  <script src="social.js"></script>
+  <script src="calm-ui.js"></script>
+  <script src="calm-showcase.js"></script>
+  <script>
+    const sw = document.getElementById('langsw');
+    const paint = () => sw.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === SOCIAL.lang));
+    sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { SOCIAL.setLang(b.dataset.l); paint(); } });
+    window.addEventListener('social-lang', paint); paint();
+  </script>
+</body>
+</html>

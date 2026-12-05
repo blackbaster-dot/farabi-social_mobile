@@ -1,0 +1,25 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: farabi-social.apk
+compressionType: false
+doNotCompress:
+- resources.arsc
+- arsc
+- woff2
+- png
+isFrameworkApk: false
+packageInfo:
+  forcedPackageId: '127'
+  renameManifestPackage: null
+sdkInfo:
+  minSdkVersion: '26'
+  targetSdkVersion: '34'
+sharedLibrary: false
+sparseResources: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+version: 2.10.0
+versionInfo:
+  versionCode: '16'
+  versionName: '1.6'

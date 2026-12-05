@@ -1,0 +1,101 @@
+/* ===== Farabi Social v0.5 (iOS) ===== */
+.hx .i-nav .acts button { display: grid; place-items: center; color: var(--brand); }
+.hx .lt5 { padding: 2px 16px 10px; }
+.hx .lt5 h1 { font-size: 34px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.hx .scope5 { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); font-size: 15.5px; margin-top: 2px; }
+
+/* Mine / Unassigned / All on their own row */
+.hx .seg5 { display: flex; margin: 0 16px 12px; padding: 3px; border-radius: 11px; background: #F0F0F3; position: relative; }
+.hx .seg5 button { flex: 1; height: 34px; border-radius: 8px; font-size: 14.5px; font-weight: 500; color: #3C3C43; display: inline-flex; gap: 5px; align-items: center; justify-content: center; transition: background-color .25s cubic-bezier(.32,.72,0,1), box-shadow .25s; }
+.hx .seg5 button b { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hx .seg5 button.on { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-weight: 600; color: var(--text); }
+.hx .seg5 button.on b { color: var(--brand); font-weight: 600; }
+
+/* list refresh */
+.hx .list.swap > * { animation: swapIn .28s cubic-bezier(.32,.72,0,1) both; }
+@keyframes swapIn { from { opacity: 0; transform: translateY(6px); } }
+.hx .list { padding-bottom: 120px; }
+.hx .empty5 { display: grid; justify-items: center; gap: 4px; padding: 48px 24px; color: var(--muted); text-align: center; }
+.hx .empty5 b { color: var(--text); font-size: 16px; font-weight: 600; margin-top: 6px; }
+.hx .empty5 small { font-size: 13.5px; }
+
+/* floating tab bar with sliding pill */
+.hx .tb5 { position: absolute; left: 12px; right: 12px; bottom: 24px; z-index: 20; height: 64px; border-radius: 32px; display: flex; padding: 4px;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.28), 0 0 0 .5px rgba(0,0,0,.08); }
+.hx .tb5-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 5); border-radius: 28px; background: var(--brand-soft);
+  transform: translateX(calc(var(--i) * 100%)); transition: transform .42s cubic-bezier(.32,.72,0,1); }
+.hx .tb5-t { flex: 1; position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 10.5px; font-weight: 500; color: #6E6E76; border-radius: 28px; }
+.hx .tb5-t.on { color: var(--brand); font-weight: 600; }
+.hx .tb5-t .ph { transition: transform .2s cubic-bezier(.32,.72,0,1); }
+.hx .tb5-t:active .ph { transform: scale(.86); }
+.hx .tb5-t b { position: absolute; top: 4px; left: calc(50% + 4px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--brand); color: #fff; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; font-variant-numeric: tabular-nums; }
+
+/* contacts */
+.hx .lh5 { font-size: 13px; font-weight: 600; color: var(--muted); padding: 10px 16px 2px; position: sticky; top: 0; background: rgba(255,255,255,.94); z-index: 2; }
+.hx .contacts5 .row { padding-right: 28px; }
+.hx .contacts5 .r2 .pv { font-size: 13.5px; }
+.hx .az5 { position: absolute; right: 2px; top: 46%; transform: translateY(-50%); z-index: 5; display: grid; gap: 3px; }
+.hx .az5 span { font-size: 11px; font-weight: 600; color: var(--brand); width: 18px; text-align: center; cursor: pointer; line-height: 1.2; }
+
+/* contact detail */
+.hx .c5-nav { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 4px 8px; height: 44px; flex: none; }
+.hx .c5-nav .c-back { gap: 0; font-size: 17px; }
+.hx .edit5 { color: var(--brand); font-size: 17px; }
+.hx .c5 { background: #F2F2F7; }
+.hx .c5-hero { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 6px 20px 18px; background: #F2F2F7; }
+.hx .c5-hero .ava { margin-bottom: 8px; }
+.hx .c5-hero h2 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.hx .c5-hero p { font-size: 14.5px; color: #3C3C43; display: inline-flex; gap: 6px; align-items: center; }
+.hx .c5-hero p .chb { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; }
+.hx .c5-hero p .chb svg { width: 100%; height: 100%; }
+.hx .c5-since { font-size: 13px; color: var(--muted); }
+.hx .c5-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 16px 22px; }
+.hx .c5-acts button { display: grid; justify-items: center; gap: 6px; padding: 10px 4px 9px; border-radius: 14px; background: #fff; font-size: 12px; font-weight: 500; color: var(--brand); transition: transform .16s cubic-bezier(.32,.72,0,1); }
+.hx .c5-acts button:active { transform: scale(.96); }
+.hx .c5-acts button span { display: grid; place-items: center; }
+.hx .c5-acts button:first-child { background: var(--brand); color: #fff; }
+.hx .g5-l { font-size: 13px; font-weight: 500; color: var(--muted); padding: 0 32px 6px; }
+.hx .g5 { margin: 0 16px 22px; background: #fff; border-radius: 12px; overflow: hidden; }
+.hx .g5-foot { font-size: 12.5px; color: var(--muted); padding: 0 32px; margin: -16px 0 22px; }
+.hx .kv5 { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.hx .kv5:last-child { border-bottom: 0; }
+.hx .kv5 .k { flex: 1; }
+.hx .kv5 .v { color: var(--muted); font-size: 15px; }
+.hx .cp5 { color: var(--brand); display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; }
+.hx .c5-conv { padding: 10px 14px; align-items: center; display: flex; gap: 11px; cursor: pointer; }
+.hx .c5-conv .ph:last-child { color: #C4C4C7; }
+.hx .c5-conv .rm { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.hx .c5-conv .r1, .hx .c5-conv .r2 { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.hx .c5-conv .r1 .nm, .hx .c5-conv .r2 .pv { flex: 1; }
+.hx .c5-conv .nm { font-size: 14.5px; }
+.hx .tags5 { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.hx .tags5 span, .hx .tags5 button { font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 8px; background: var(--chip); }
+.hx .tags5 button { background: transparent; box-shadow: inset 0 0 0 1px #E0E0E5; color: var(--brand); display: inline-flex; gap: 4px; align-items: center; }
+.hx .note5 { padding: 12px 16px; font-size: 14px; color: #3C3C43; text-align: right; }
+.hx .del5 { width: 100%; height: 48px; color: #D70015; font-size: 15.5px; font-weight: 500; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.hx .toggle { margin-left: auto; width: 51px; height: 31px; border-radius: 16px; background: #E9E9EA; position: relative; flex: none; cursor: pointer; transition: background-color .3s; }
+.hx .toggle.on { background: #34C759; }
+.hx .toggle i { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .32s cubic-bezier(.32,.72,0,1); }
+.hx .toggle.on i { transform: translateX(20px); }
+
+/* transitions */
+.hx .screen.fade-in > * { animation: fIn .18s ease-out both; }
+@keyframes fIn { from { opacity: .3; } }
+
+/* showcase extras */
+.lab-more { display: inline-flex; gap: 6px; align-items: center; margin: 14px 0 0 12px; font-size: 13.5px; font-weight: 500; color: #B0262F; text-decoration: none; }
+.lab5-wrap { grid-template-columns: 270px 1fr 320px; }
+
+/* full screen (phone browser / APK) */
+body.full { background: #fff; overflow: hidden; }
+body.full .page-head, body.full .page-foot { display: none; }
+body.full .lab-wrap { display: block; padding: 0; max-width: none; }
+body.full .phone.mfull .screen { padding-top: max(env(safe-area-inset-top), var(--sb, 0px)); }
+body.full .phone.mfull .tb5 { bottom: calc(10px + env(safe-area-inset-bottom)); }
+body.full .phone.mfull .c-comp, body.full .phone.mfull .c-reopen { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+
+/* keyboard-safe: the app follows the visible viewport height */
+html:has(body.full), body.full { height: 100%; overscroll-behavior: none; }
+body.full .phone.mfull { height: var(--app-h, 100dvh); }
+body.full .phone.mfull .screen { height: 100%; }

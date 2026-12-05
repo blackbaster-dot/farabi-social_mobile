@@ -1,0 +1,6 @@
+android/tools/
+android/out/
+android/src/assets/www/
+android/src/build/
+.DS_Store
+node_modules/

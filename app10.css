@@ -1,0 +1,109 @@
+/* ===== Farabi Social v1.0: Tajawal for Arabic, inbox count fix, right-to-left layout ===== */
+.hx { --font: Onest, Tajawal, system-ui, sans-serif; }
+.hx .c-field textarea { font-family: Onest, Tajawal, sans-serif; }
+/* counts in the segment tabs use normal digits, a little lighter, with an even gap */
+.hx .seg5 button { gap: 6px; }
+.hx .seg5 button b, .hx .chips .chip b { font-variant-numeric: normal; font-feature-settings: normal; letter-spacing: 0; }
+.hx .seg5 button b { font-size: 13.5px; }
+
+/* ---------- Arabic: right to left ---------- */
+body.ar .phone .screen { direction: rtl; }
+body.ar .hx .screen { font-family: Tajawal, Onest, system-ui, sans-serif; }
+body.ar .hx h1, body.ar .hx .h7 h1, body.ar .hx .lt5 h1 { letter-spacing: 0; }
+/* directional icons point the other way */
+body.ar .phone .ph-caret-right, body.ar .phone .ph-caret-left, body.ar .phone .ph-arrow-right, body.ar .phone .ph-arrow-left, body.ar .phone .ph-arrow-bend-down-right, body.ar .phone .ph-arrow-bend-up-left, body.ar .phone .ph-arrow-u-up-left, body.ar .phone .ph-paper-plane-right, body.ar .phone .ph-sign-out, body.ar .phone .ph-arrow-counter-clockwise { transform: scaleX(-1); }
+/* switches */
+body.ar .hx .toggle i { left: auto; right: 2px; } body.ar .hx .toggle.on i { transform: translateX(-20px); }
+/* tab bar indicator and badge */
+body.ar .hx .tb5-ind { left: auto; right: 4px; transform: translateX(calc(var(--i) * -100%)); }
+body.ar .hx .tb5-t b { left: auto; right: calc(50% + 4px); }
+/* A–Z index sits on the left */
+body.ar .hx .az5 { right: auto; left: 2px; }
+/* campaign timeline */
+body.ar .hx .tl6 { padding: 8px 24px 0 16px; } body.ar .hx .tl6::before { left: auto; right: 31px; } body.ar .hx .tl6-m { padding: 18px 28px 10px 0; }
+/* flow chain */
+body.ar .hx .fl8-s::before { left: auto; right: 15px; } body.ar .hx .fl8-g { padding: 14px 44px 8px 6px; }
+/* sheets */
+body.ar .hx .sh7-x.abs { right: auto; left: 16px; } body.ar .hx .sh7-h { padding: 0 22px 14px 18px; }
+body.ar .hx .es7-i code { right: auto; left: 14px; }
+body.ar .hx .nf7-i.un::after { right: auto; left: 14px; }
+body.ar .hx .qk7 b { right: auto; left: 12px; }
+/* chat bubble corners mirror */
+body.ar .hx .b.in:not(.last) .bx { border-bottom-left-radius: 18px; border-bottom-right-radius: 6px; } body.ar .hx .b.in:not(.first) .bx { border-top-left-radius: 18px; border-top-right-radius: 6px; }
+body.ar .hx .b.out:not(.last) .bx, body.ar .hx .b.bot:not(.last) .bx { border-bottom-right-radius: 18px; border-bottom-left-radius: 6px; } body.ar .hx .b.out:not(.first) .bx, body.ar .hx .b.bot:not(.first) .bx { border-top-right-radius: 18px; border-top-left-radius: 6px; }
+body.ar .hx .b.in.last .bx { border-bottom-left-radius: 18px; border-bottom-right-radius: 4px; } body.ar .hx .b.out.last .bx, body.ar .hx .b.bot.last .bx { border-bottom-right-radius: 18px; border-bottom-left-radius: 4px; }
+body.ar .hx .bb8.bot { border-radius: 14px 4px 14px 14px; } body.ar .hx .bb8.cu { border-radius: 4px 14px 14px 14px; }
+body.ar .hx .wa6-b { border-radius: 16px 4px 16px 16px; }
+/* charts, the routing map and the send slider keep their left-to-right geometry */
+body.ar .hx .flow6, body.ar .hx .ih6-ch, body.ar .hx .ih6-ax, body.ar .hx .mir6, body.ar .hx .sb7, body.ar .hx .br7, body.ar .hx .hm7, body.ar .hx .tl7, body.ar .hx .spark6, body.ar .hx .grid6, body.ar .hx .slide6, body.ar .hx .ring6-svg, body.ar .hx .gauge6 svg { direction: ltr; }
+body.ar .hx .slide6-t { direction: rtl; }
+/* text that is always left to right */
+body.ar .hx [dir="ltr"] { text-align: left; } body.ar .hx .lf9 input[dir="ltr"] { text-align: right; } body.ar .hx .lf9 input[dir="ltr"]:not(:placeholder-shown) { text-align: left; }
+body.ar .hx .isf { margin-right: 0; margin-left: -6px; }
+body.ar .hx .lg9-head, body.ar .hx .h7 { text-align: right; }
+body.ar .hx .st7b { right: auto; left: 14px; }
+body.ar .hx .tp6-prev p, body.ar .hx .wa6-b p, body.ar .hx .bb8 p, body.ar .hx .tx, body.ar .hx .pv, body.ar .hx .fl8-c > p, body.ar .hx .kb7-i p, body.ar .hx .note p { unicode-bidi: plaintext; }
+
+/* ===== v1.1 fixes from review ===== */
+/* 1. browser autofill no longer paints fields blue */
+.hx input:-webkit-autofill, .hx input:-webkit-autofill:hover, .hx input:-webkit-autofill:focus, .hx input:autofill { -webkit-box-shadow: 0 0 0 1000px #fff inset !important; box-shadow: 0 0 0 1000px #fff inset !important; -webkit-text-fill-color: var(--text) !important; caret-color: var(--text); transition: background-color 99999s; }
+.hx .sh7 input:-webkit-autofill, .hx .sh7 input:autofill { -webkit-box-shadow: 0 0 0 1000px #F4F3F5 inset !important; box-shadow: 0 0 0 1000px #F4F3F5 inset !important; }
+.hx .lf9 input:-webkit-autofill { border-radius: 0; }
+/* 2. sheets: title, labels, fields and notes share one left edge */
+.hx .sh7-h { padding: 0 16px 14px 20px; }
+.hx .sh7-b { padding: 0 20px 16px; }
+.hx .sh7-b .gf7 { padding: 6px 0 0 !important; }
+.hx .sh7-b .sh7-l { padding-left: 0; padding-right: 0; }
+.hx .sh7-f { padding: 12px 20px 16px; }
+body.ar .hx .sh7-h { padding: 0 20px 14px 16px; }
+/* 3. top bar: avatar sits on the right, after the action icons */
+.hx .i-nav { justify-content: flex-end; gap: 16px; }
+.hx .i-nav .me { order: 2; width: 32px; height: 32px; }
+/* 4. names and previews line up with the rest of the row, whatever their script */
+.hx .row .nm, .hx .row .pv { unicode-bidi: plaintext; text-align: left; }
+body.ar .hx .row .nm, body.ar .hx .row .pv { text-align: right; }
+/* 5. contacts matches the inbox: grey canvas, plain rows, quiet letter headers */
+.hx .contacts5 .row { background: transparent; }
+.hx .lh5 { background: rgba(246,246,248,.94); }
+.hx .az5 span { font-size: 10.5px; line-height: 1.25; }
+.hx .az5 { top: 270px; bottom: 112px; transform: none; align-content: space-between; gap: 0; }
+/* ===== v1.2: tab titles live in a sticky top bar with a hairline ===== */
+.hx .i-nav { height: 54px; padding: 0 16px; gap: 16px; justify-content: flex-end; border-bottom: 1px solid rgba(16,16,24,.06); background: var(--canvas, #F6F6F8); position: relative; z-index: 6; }
+.phone.mfull .i-nav { margin-top: 0; }
+.hx .i-nav .nt10 { margin-inline-end: auto; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+body.ar .hx .i-nav .nt10 { letter-spacing: 0; }
+.hx .i-nav .acts { flex: none; }
+.hx .lt5 { padding-top: 10px; }
+.hx .lt5:empty { display: none; }
+.hx .lt5:empty + * { margin-top: 12px; }
+/* ===== v1.3: title + its subtitle/dropdown both live in the sticky bar ===== */
+.hx .i-nav { height: auto; min-height: 54px; padding: 8px 16px 10px; align-items: center; }
+.hx .i-nav .lt5.in10 { padding: 0; margin-inline-end: auto; min-width: 0; display: grid; gap: 3px; justify-items: start; }
+.hx .i-nav .lt5.in10 .nt10 { margin: 0; }
+.hx .i-nav .lt5.in10 .scope5, .hx .i-nav .lt5.in10 .sub6 { font-size: 14px; margin: 0; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.hx .i-nav .acts, .hx .i-nav .me { align-self: flex-start; margin-top: 2px; }
+.hx .i-nav + .scroll { padding-top: 12px; }
+body.ar .hx .contacts5 .row { padding-right: 16px; padding-left: 28px; }
+/* ===== v1.4: liquid glass on the v0.7 bottom bar (same size, five tabs, no extra button) ===== */
+.hx .tb5 {
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.30));
+  backdrop-filter: blur(16px) saturate(1.9) brightness(1.04); -webkit-backdrop-filter: blur(16px) saturate(1.9) brightness(1.04);
+  box-shadow: 0 18px 38px -14px rgba(20,16,30,.30), 0 3px 10px rgba(20,16,30,.06), inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.55), inset 0 0 0 .5px rgba(255,255,255,.6);
+  isolation: isolate;
+}
+.hx .tb5::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px; z-index: 3; pointer-events: none;
+  background: linear-gradient(140deg, #fff 0%, rgba(255,255,255,.35) 22%, rgba(255,255,255,0) 45%, rgba(255,255,255,0) 60%, rgba(255,255,255,.45) 82%, #fff 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.hx .tb5::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(120% 70% at 30% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%); box-shadow: 0 0 0 .5px rgba(0,0,0,.07); }
+.hx .tb5-ind { z-index: 0; background: linear-gradient(180deg, rgba(176,38,47,.14), rgba(176,38,47,.09)); box-shadow: inset 0 1px 1px rgba(255,255,255,.75), inset 0 0 0 .5px rgba(255,255,255,.5); transition: transform .5s cubic-bezier(.3,1.25,.4,1); }
+.hx .tb5-t { color: #45454C; }
+.hx .tb5-t b { box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+/* ===== v1.5: avatar mix + bigger title with icons centred on it ===== */
+.hx .ava .avim { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.hx .ava.av-img { box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.hx .ava .avph { display: grid; place-items: center; color: #fff; font-style: normal; }
+.hx .i-nav { padding: 6px 16px 10px; }
+.hx .i-nav .nt10 { font-size: 34px; line-height: 40px; letter-spacing: -.025em; }
+.hx .i-nav .acts { align-self: flex-start; height: 40px; margin-top: 0; align-items: center; }
+.hx .i-nav .me { align-self: flex-start; margin-top: 4px; }
+.hx .i-nav .lt5.in10 { gap: 1px; }

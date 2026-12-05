@@ -1,0 +1,20 @@
+/* ===== Farabi Social v0.8: very light canvas so cards lift off the page (tab bar stays v0.7) ===== */
+.hx { --canvas: #F6F6F8; --chip: #EBEBEF; --soft7: #EEEEF2; --ringw: 0 0 0 1px rgba(16,16,24,.06), 0 1px 2px rgba(16,16,24,.04); }
+.hx .screen, body.full .phone.mfull .screen { background: var(--canvas); }
+body.full { background: var(--canvas); }
+.hx .c5, .hx .chat { background: transparent; }
+
+/* ---------- cards lift off the canvas ---------- */
+.hx .card6, .hx .g7, .hx .tl6-c, .hx .rc6-i, .hx .kp7 div:not(:first-child), .hx .rl7-i, .hx .kb7-i, .hx .es7-i, .hx .nf7-i:not(.un), .hx .ch7-c:not(.warnb), .hx .tm7-c, .hx .tp7, .hx .fw7-c, .hx .fl7, .hx .ag6-stats, .hx .why6, .hx .try6, .hx .row7 { box-shadow: var(--ringw); }
+.hx .b.in .bx, .hx .typing { background: #fff; box-shadow: 0 1px 1px rgba(16,16,24,.06), 0 0 0 .5px rgba(16,16,24,.05); }
+.hx .c-comp { background: rgba(246,246,248,.92); }
+.hx .c-top, .hx .c-bar { background: transparent; }
+/* controls that sat on white become white on the canvas */
+.hx .i-search, .hx .seg5, .hx .sr7, .hx .em7c, .hx .scroll .pre7 { background: #EBEBEF; box-shadow: none; }
+.hx .sh7 .sr7, .hx .sh7 .pre7 { background: #F4F3F5; }
+.hx .scroll .f7 input, .hx .scroll .f7 textarea { background: #fff; box-shadow: inset 0 0 0 1px #E4E3E8; }
+.hx .scroll .f7 input:focus, .hx .scroll .f7 textarea:focus { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.hx .scroll .f7 input[readonly] { background: #F0F0F3; box-shadow: none; }
+.hx .scroll .pl7 button:not(.on), .hx .rn7 button:not(.on), .hx .aud6 button:not(.on), .hx .when6 button:not(.on), .hx .tp6:not(.on), .hx .kn6-c, .hx .qk7 button:not(.warn), .hx .wc7 { background: #fff; box-shadow: var(--ringw); }
+.hx .sh7 { --soft7: #F4F3F5; }
+.hx .chips .chip:not(.on) { background: #EBEBEF; }
