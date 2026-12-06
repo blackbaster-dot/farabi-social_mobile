@@ -13,6 +13,8 @@ Live site: https://frabjous-peony-c7ee99.netlify.app
 | `index.html` | The app shown inside an iPhone frame (desktop showcase). Same as `app-ios.html`. |
 | `mobile.html` | The app full screen, for phones and for the APK. Add `?lang=ar` for Arabic. |
 | `board.html?set=inbox` | Static screen boards for importing into Figma. Sets: `inbox`, `contacts`, `campaigns`, `automations`, `insights`, `settings`, `key`. Add `&lang=ar` for Arabic. |
+| `figma-all.html` | Every screen on one page, with a review layer: **Inspect** (sizes, spacing, type, colors, icons, CSS) and **Comment** (emailed to the design owner through FormSubmit). `figma-all-ar.html` is the Arabic version. |
+| `figma-import.html` | The same board without the review tools, for the html.to.design Figma plugin. `figma-import-ar.html` for Arabic. |
 | `calm.html`, `directions.html`, `legacy-hr.html`, `home.html` | Earlier design directions, kept for reference. |
 
 ## Code map

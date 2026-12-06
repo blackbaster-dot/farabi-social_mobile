@@ -1,0 +1,73 @@
+/* Review layer: inspect + comments (review.js) */
+.rv { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; font: 13px/1.4 Onest, Tajawal, system-ui, sans-serif; color: #F2F2F4; direction: ltr; text-align: left; }
+.rv * { box-sizing: border-box; }
+.rv button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+body[data-rv=inspect] .bd-ph, body[data-rv=inspect] .bd-ph * { cursor: default !important; }
+body[data-rv=comment] .bd-ph, body[data-rv=comment] .bd-ph * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 3h20v15H10l-7 6z' fill='%230B0B0F' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 3 24, crosshair !important; }
+
+/* toolbar */
+.rv-bar { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 16px; background: #1E1E22; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 18px 40px -12px rgba(0,0,0,.5); }
+.rv-bar button { position: relative; height: 40px; padding: 0 14px 0 10px; border-radius: 11px; display: inline-flex; align-items: center; gap: 8px; color: #C9C9D0; font-weight: 500; }
+.rv-bar button:hover { background: rgba(255,255,255,.07); color: #fff; }
+.rv-bar button.on { background: #0D99FF; color: #fff; }
+.rv-bar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.rv-n { position: absolute; top: 3px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #F24822; color: #fff; font: 600 10px/16px Onest, sans-serif; font-style: normal; text-align: center; }
+
+/* highlight, selection, redlines */
+.rv-hl, .rv-sel { position: absolute; pointer-events: none; outline: 1.5px solid #0D99FF; }
+.rv-sel { outline: 2px solid #0D99FF; background: rgba(13,153,255,.06); }
+.rv-hl { outline-style: solid; outline-color: rgba(13,153,255,.7); }
+.rv-hl b, .rv-sel b { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px); background: #0D99FF; color: #fff; font: 600 11px/1 Onest, sans-serif; padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
+.rv-hl b { opacity: .85; }
+.rv-meas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.rv-ln { position: absolute; background: #F24822; }
+.rv-lb { position: absolute; font: 600 11px/1 Onest, sans-serif; font-style: normal; color: #fff; background: #F24822; padding: 3px 5px; border-radius: 4px; white-space: nowrap; }
+
+/* panel */
+.rv-panel { position: fixed; top: 16px; right: 16px; bottom: 84px; width: 300px; display: flex; flex-direction: column; background: #2C2C30; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 60px -20px rgba(0,0,0,.6); overflow: hidden; }
+.rv-panel header { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 8px 0 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.rv-panel header b { font-weight: 600; font-size: 13px; }
+.rv-x { width: 30px; height: 30px; border-radius: 8px; font-size: 20px !important; color: #9A9AA2 !important; } .rv-x:hover { background: rgba(255,255,255,.08); }
+.rv-body { overflow: auto; padding: 0 0 16px; scrollbar-width: thin; }
+.rv-crumb { padding: 14px 16px 0; color: #8C8C94; font-size: 11.5px; }
+.rv-name { padding: 2px 16px 12px; font-weight: 600; font-size: 15px; color: #fff; word-break: break-word; }
+.rv-body section { padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.07); display: grid; gap: 6px; }
+.rv-body h4 { margin: 0 0 4px; font-size: 11px; font-weight: 600; color: #9A9AA2; text-transform: uppercase; letter-spacing: .06em; }
+.rv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.rv-kv { display: flex; justify-content: space-between; gap: 10px; min-height: 22px; align-items: center; }
+.rv-kv span { color: #9A9AA2; } .rv-kv b { font-weight: 500; color: #F2F2F4; text-align: right; word-break: break-all; font-variant-numeric: tabular-nums; }
+.rv-type { font-size: 34px; line-height: 1; color: #fff; padding: 4px 0 6px; }
+.rv .rv-sw { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; border-radius: 8px; background: rgba(255,255,255,.05); text-align: left; }
+.rv .rv-sw:hover { background: rgba(255,255,255,.1); }
+.rv-sw span { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); flex: none; }
+.rv-sw b { font-weight: 500; font-family: ui-monospace, Menlo, monospace; font-size: 12px; } .rv-sw em { margin-left: auto; font-style: normal; color: #8C8C94; font-size: 11.5px; }
+.rv-txt { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.05); color: #DADAE0; cursor: copy; word-break: break-word; white-space: pre-wrap; max-height: 120px; overflow: auto; }
+.rv-grad { height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.rv-code1, .rv-css { display: block; margin: 0; padding: 8px 10px; border-radius: 8px; background: #1E1E22; color: #C3E88D; font: 11.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.rv-icon { display: grid; place-items: center; height: 84px; border-radius: 10px; background: #F6F6F8; color: #17131A; }
+.rv-icon svg { width: 40px !important; height: 40px !important; }
+.rv-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.rv-btns button, .rv-btns a { height: 30px; padding: 0 12px; border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; }
+.rv-btns button:hover, .rv-btns a:hover { background: rgba(255,255,255,.14); }
+
+/* comments */
+.rv-pins { position: absolute; left: 0; top: 0; }
+.rv .rv-pin { position: absolute; width: 28px; height: 28px; margin: -28px 0 0 0; border-radius: 14px 14px 14px 2px; background: #0D99FF; color: #fff !important; font: 600 12px/28px Onest, sans-serif !important; text-align: center; box-shadow: 0 0 0 2px #fff, 0 6px 14px -4px rgba(0,0,0,.4); padding: 0; }
+.rv .rv-pin.draft { background: #F24822; }
+.rv-pop { position: absolute; width: 320px; padding: 14px; border-radius: 14px; background: #fff; color: #17131A; box-shadow: 0 0 0 1px rgba(16,16,24,.08), 0 24px 50px -16px rgba(0,0,0,.4); display: grid; gap: 10px; }
+.rv-pop-h { display: grid; gap: 2px; } .rv-pop-h b { font-size: 14px; } .rv-where { font-size: 12px; color: #77777F; }
+.rv-pop textarea, .rv-pop input { width: 100%; border: 0; outline: 0; border-radius: 10px; background: #F4F4F6; padding: 10px 12px; font: inherit; font-size: 13.5px; color: #17131A; resize: vertical; box-shadow: inset 0 0 0 1.5px transparent; }
+.rv-pop textarea:focus, .rv-pop input:focus { background: #fff; box-shadow: inset 0 0 0 1.5px #0D99FF; }
+.rv-row { display: flex; gap: 8px; } .rv-act { justify-content: flex-end; }
+.rv-pop .rv-cancel { height: 34px; padding: 0 12px; border-radius: 9px; color: #3C3C43; font-weight: 500; }
+.rv-pop .rv-post { height: 34px; padding: 0 14px; border-radius: 9px; background: #0D99FF; color: #fff; font-weight: 600; }
+.rv-pop .rv-post:disabled { opacity: .6; }
+.rv-msg { color: #D92D20; font-size: 12px; } .rv-msg:empty { display: none; }
+.rv-help { margin: 0; padding: 14px 16px 6px; color: #B4B4BC; } .rv-help.small { font-size: 11.5px; color: #8C8C94; }
+.rv-cm { display: flex; gap: 10px; padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.07); cursor: pointer; }
+.rv-cm:hover, .rv-cm.hi { background: rgba(13,153,255,.12); }
+.rv-cm > i { width: 24px; height: 24px; flex: none; border-radius: 12px 12px 12px 2px; background: #0D99FF; color: #fff; font: 600 11px/24px Onest, sans-serif; font-style: normal; text-align: center; }
+.rv-cm span { color: #8C8C94; font-size: 11.5px; } .rv-cm p { margin: 4px 0; color: #E6E6EA; } .rv-cm small { color: #75757D; font-size: 11px; }
+.rv-toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); padding: 9px 14px; border-radius: 10px; background: #1E1E22; color: #fff; font-weight: 500; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
+.rv-flash .bd-ph { box-shadow: 0 0 0 3px #0D99FF, 0 20px 40px -24px rgba(0,0,0,.35) !important; }
+.rv [hidden] { display: none !important; }
