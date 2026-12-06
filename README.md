@@ -40,8 +40,8 @@ Then open http://localhost:5173 (showcase) or http://localhost:5173/mobile.html 
 
 ## Android APK
 
-- Builds are in `apk/`, named `v<version>_full app.apk`. The latest is `v1.6_full app.apk`.
-- From v1.6 the APK loads the live site, so Microsoft Clarity can track sessions. It falls back to the copy bundled inside the APK when there is no connection.
+- Builds are in `apk/`, named `v<version>_full app.apk`. The latest is `v1.7_full app.apk`.
+- The APK loads the live site so Microsoft Clarity can track sessions. From v1.7 it falls back to the copy bundled inside the APK when there is no connection or the site returns an error (404 or 5xx).
 - `android/` holds the WebView shell (smali, manifest, resources) and `build_apk.sh`.
 - To build, bump `version.js`, then run:
 
