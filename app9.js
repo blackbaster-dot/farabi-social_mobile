@@ -211,7 +211,20 @@
       f.addEventListener('submit', e => { e.preventDefault();
         if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) return bad(em, em.value.trim() ? 'That email doesn’t look right. Use your clinic email.' : 'Enter your email.');
         if (pw.value.length < 4) return bad(pw, pw.value ? 'That password is too short.' : 'Enter your password.');
-        go.classList.add('busy'); setTimeout(() => { scr.querySelector('.lg9').classList.add('leave'); setTimeout(() => { APP.root('inbox'); toast('Welcome back, Sara'); }, 380); }, 1000);
+        if (go.classList.contains('loading')) return;
+        go.classList.add('loading');
+        setTimeout(() => {
+          // Preloader: ring draws around the logo while a typing bubble pulses, then the inbox fades in underneath
+          const ar = window.I18N && I18N.lang === 'ar', host = scr.parentElement, pl = document.createElement('div');
+          pl.className = 'pl9' + (ar ? ' ar' : '');
+          pl.innerHTML = `<div class="pl9-c"><div class="pl9-mark"><svg viewBox="0 0 96 96" aria-hidden="true"><circle class="tr" cx="48" cy="48" r="45"/><circle class="arc" cx="48" cy="48" r="45"/></svg><img src="farabi-logo.png" alt=""></div><div class="pl9-bub"><i></i><i></i><i></i></div><p>${ar ? 'جارٍ فتح صندوق الوارد' : 'Opening your inbox'}</p></div>`;
+          pl.style.cssText = `top:${scr.offsetTop}px;left:${scr.offsetLeft}px;width:${scr.offsetWidth}px;height:${scr.offsetHeight}px;border-radius:${getComputedStyle(scr).borderRadius}`;
+          host.appendChild(pl);
+          scr.querySelector('.lg9').classList.add('leave');
+          setTimeout(() => { pl.classList.add('done'); }, 1500);
+          setTimeout(() => { APP.root('inbox'); pl.classList.add('out'); }, 1800);
+          setTimeout(() => { pl.remove(); toast('Welcome back, Sara'); }, 2200);
+        }, 420);
       }, { signal });
       scr.addEventListener('click', e => {
         const eye = e.target.closest('[data-eye]'); if (eye) { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; eye.innerHTML = ph(show ? 'eye-slash' : 'eye', 19); return; }
