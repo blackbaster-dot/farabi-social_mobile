@@ -18,3 +18,6 @@ html:has(body.bd) { height: auto !important; overflow: auto !important; }
 .bd-ixr { display: flex; gap: 16px; align-items: center; background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
 .bd-ixr b { flex: 1; font-size: 16px; } .bd-ixr span { color: #6E6E76; font-size: 14px; }
 .bd-ixr a { color: #B0262F; font-weight: 600; text-decoration: none; padding: 8px 12px; border-radius: 10px; background: #FBEAEB; }
+
+.bd-sec { flex-basis: 100%; margin: 24px 0 -24px; font-size: 26px; letter-spacing: -.02em; }
+.bd-sec:first-child { margin-top: 0; }

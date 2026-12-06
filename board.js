@@ -16,6 +16,8 @@
       S('templates', 'Templates'), S('quickreplies', 'Quick replies'), S('topics', 'Topics'), S('channels', 'Channels'), S('webchat', 'Web chat'), S('integrations', 'Integrations'), S('account', 'Account'), S('notifset', 'Notifications')]],
     key: ['Key screens', [S('login', 'Login'), S('inbox', 'Inbox'), S('chat', 'Conversation'), S('contacts', 'Contacts'), S('contact', 'Contact'), S('campaigns', 'Campaigns'), S('automations', 'Automations'), S('flow', 'Conversation flow'), S('behav', 'Behaviors'), S('insights', 'Insights'), S('settings', 'Settings'), S('inbox', 'Inbox · team picker', null, 'scope')]],
   };
+  // "all": every section on one page, each under its own heading
+  SETS.all = ['All screens', Object.entries(SETS).filter(([k]) => k !== 'key').flatMap(([k, [t, l]]) => l.map((f, i) => i ? f : Object.assign({}, f, { sec: t })))];
   const q = new URLSearchParams(location.search), set = q.get('set'), lang = (window.I18N && I18N.lang) || 'en';
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const page = (title, body) => { document.title = title; document.body.className = 'bd' + (lang === 'ar' ? ' ar' : ''); document.body.innerHTML = body; };
@@ -35,6 +37,7 @@
       APP.show(f.id);
       if (f.sheet) SHEET.open(f.sheet, f.arg);
       await sleep(80);
+      if (f.sec) out.push(`<h2 class="bd-sec">${f.sec}</h2>`);
       out.push(`<figure class="bd-f"><figcaption>${f.label}</figcaption><div class="phone hx bd-ph"><div class="screen bd-s">${scr.innerHTML}</div></div></figure>`);
       if (f.sheet) SHEET.drop();
     }
