@@ -1,4 +1,4 @@
-/* Farabi Social v1.13: pull to refresh, five ideas to choose from (one per tab).
+/* Farabi Social v1.15: pull to refresh with chat bubbles on every tab and on Reviews (chosen from five ideas).
    Inbox: chat bubbles · Contacts: avatar orbit · Campaigns: paper plane · Automations: flow pulse · Insights: growing bars.
    Pull down at the top of a tab screen; past the line, let go and it refreshes for about 3.5 s.
    Load after app5.js. */
@@ -33,7 +33,8 @@
   function begin(y, target) {
     if (!target || !target.closest) return;
     const scr = target.closest('#scr'), sc = target.closest('.scroll'); if (!scr || !sc || !scr.contains(sc)) return;
-    const tab = tabOf(scr); if (!tab || !VIEWS[tab] || sc.scrollTop > 0 || scr.querySelector('.ptr14.ld14, .sh7-wrap')) return;
+    // chosen design: chat bubbles on every tab screen and on Reviews
+    const tab = (tabOf(scr) || location.hash === '#reviews') ? 'inbox' : null; if (!tab || sc.scrollTop > 0 || scr.querySelector('.ptr14.ld14, .sh7-wrap')) return;
     g = { y0: y, scr, sc, tab, h: 0, el: null, on: false };
   }
   function move(y, ev) {
@@ -55,7 +56,7 @@
       el.classList.remove('ld14'); el.classList.add('done'); el.querySelector('.cap14').textContent = label('done');
       setTimeout(() => {
         set(0, el, sc); el.classList.add('out');
-        sc.querySelectorAll('.row, .rc13, .cp6, .card6, .sv6').forEach((r, i) => { if (i > 7) return; r.animate([{ opacity: .3, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 + i * 45, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }); });
+        sc.querySelectorAll('.row, .rc13, .r7, .cp6, .card6, .sv6').forEach((r, i) => { if (i > 7) return; r.animate([{ opacity: .3, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 + i * 45, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }); });
         setTimeout(() => { el.classList.remove('done', 'out'); el.querySelector('.cap14').textContent = label('pull'); }, 400);
       }, 700);
     }, TIME);
