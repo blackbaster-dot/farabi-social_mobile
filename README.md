@@ -24,6 +24,9 @@ Live site: https://frabjous-peony-c7ee99.netlify.app
 - `app6.js`: Campaigns, Automations and Insights
 - `app7.js`: everything else (sheets system, settings, reports, search, compose and others) plus mock data
 - `app9.js`: conversation flow, behaviors and login
+- `app12.js`: reset password flow (email, 6-digit code, new password)
+- `app13.js`: Reviews (Google reviews, reply/edit/delete) and the phone-style A–Z index in Contacts
+- `app14.js`: pull to refresh, a different animation on each tab
 - `i18n.js` and `ar-dict.js`: Arabic translation and RTL
 - `avatars.js` and `avatars/`: avatar mix (illustrations, initials, placeholder)
 - `ph-icons.js`: Phosphor icons
@@ -44,7 +47,7 @@ Then open http://localhost:5173 (showcase) or http://localhost:5173/mobile.html 
 
 - Builds are in `apk/`, named `v<version>_full app.apk`. The latest is `v1.8_full app.apk`.
 - The APK loads the live site so Microsoft Clarity can track sessions. From v1.7 it falls back to the copy bundled inside the APK when there is no connection or the site returns an error (404 or 5xx).
-- `android/` holds the WebView shell (smali, manifest, resources) and `build_apk.sh`.
+- `android/` holds the WebView shell (smali, manifest, resources) and the build scripts: `build_apk.sh` (live app), `build_preview.sh` (offline "Farabi Preview" for approving changes before they go live) and `build_flow.sh` (offline "Farabi Chat" with only Login, Inbox and Chat).
 - To build, bump `version.js`, then run:
 
 ```bash

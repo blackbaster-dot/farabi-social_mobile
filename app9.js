@@ -198,10 +198,10 @@
           <label class="lf9" data-f="email"><span class="lf9-l">Email</span><span class="lf9-box"><input type="email" autocomplete="username" inputmode="email" dir="ltr" placeholder="name@farabiclinics.com"></span></label>
           <label class="lf9" data-f="pw"><span class="lf9-l">Password</span><span class="lf9-box"><input type="password" autocomplete="current-password" dir="ltr" placeholder="Enter your password"><button type="button" class="lf9-eye" data-eye aria-label="Show password">${ph('eye', 19)}</button></span></label>
           <p class="lg9-err" role="alert"></p>
-          <div class="lg9-row"><span class="lg9-keep on" data-keep><i>${ph('check', 12)}</i>Remember me</span><button type="button" class="lg9-fg" data-sheet="forgot">Forgot password?</button></div>
+          <div class="lg9-row"><span class="lg9-keep on" data-keep><i>${ph('check', 12)}</i>Remember me</span><button type="button" class="lg9-fg" data-open="reset">Forgot password?</button></div>
           <button class="lg9-go" type="submit"><span class="t">Sign in</span><i class="sp"></i></button>
         </form>
-        <div class="lg9-foot"><p>Trouble signing in? <button data-sheet="forgot">Get help</button></p><small>Al Farabi Clinics · Authorized team members only</small></div>
+        <div class="lg9-foot"><p>Trouble signing in? <button data-open="reset">Get help</button></p><small>Al Farabi Clinics · Authorized team members only</small></div>
       </div><div class="home-ind"></div>`,
     init: (scr, signal) => {
       const f = scr.querySelector('.lg9-form'), em = f.querySelector('[data-f=email] input'), pw = f.querySelector('[data-f=pw] input'), err = f.querySelector('.lg9-err'), go = f.querySelector('.lg9-go');

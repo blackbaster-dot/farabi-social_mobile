@@ -96,6 +96,25 @@ window.AR = {
   'Upload': 'رفع', 'Change': 'تغيير', 'Sample added': 'تمت إضافة المثال', 'Sample file added': 'تمت إضافة الملف النموذجي', 'Submit for review': 'إرسال للمراجعة',
   'Meta usually reviews templates within 24 hours': 'تراجع ميتا القوالب عادةً خلال 24 ساعة', 'Give the template a name': 'أدخل اسماً للقالب', 'Write the message body': 'اكتب نص الرسالة',
   'Sent to Meta for review': 'أُرسل إلى ميتا للمراجعة', 'Create a template': 'إنشاء قالب', 'New': 'جديد',
+  // v1.9 reset password
+  'Reset password': 'إعادة تعيين كلمة المرور', 'Enter the email you sign in with. We’ll send you a 6-digit code.': 'أدخل البريد الذي تسجّل الدخول به وسنرسل لك رمزاً من 6 أرقام.',
+  'Send code': 'إرسال الرمز', 'Remembered it?': 'تذكّرتها؟', 'Back to sign in': 'العودة لتسجيل الدخول', 'Can’t get in at all? Ask your admin to reset your account.': 'لا تستطيع الدخول؟ اطلب من المسؤول إعادة تعيين حسابك.',
+  'Check your email': 'تحقّق من بريدك', 'We sent a 6-digit code to': 'أرسلنا رمزاً من 6 أرقام إلى', 'Verify': 'تحقّق', 'Resend code in': 'إعادة الإرسال خلال', 'Resend code': 'إعادة إرسال الرمز',
+  'Wrong email?': 'بريد خاطئ؟', 'Change it': 'غيّره', 'Check your spam folder if it doesn’t arrive in a minute.': 'تحقّق من مجلد الرسائل غير المرغوبة إن لم يصل خلال دقيقة.', 'New code sent': 'أُرسل رمز جديد', 'Enter all 6 digits.': 'أدخل الأرقام الستة كلها.',
+  'Create a new password': 'أنشئ كلمة مرور جديدة', 'Use something you haven’t used before for your clinic account.': 'استخدم كلمة لم تستخدمها من قبل لحساب العيادة.', 'New password': 'كلمة المرور الجديدة', 'Enter a new password': 'أدخل كلمة مرور جديدة',
+  'Confirm password': 'تأكيد كلمة المرور', 'Type it again': 'اكتبها مرة أخرى', 'At least 8 characters': '8 أحرف على الأقل', 'Upper and lowercase letters': 'أحرف كبيرة وصغيرة', 'At least one number': 'رقم واحد على الأقل', 'Passwords match': 'كلمتا المرور متطابقتان',
+  'Update password': 'تحديث كلمة المرور', 'Weak': 'ضعيفة', 'Fair': 'مقبولة', 'Good': 'جيدة', 'Strong': 'قوية', 'Your password needs all the items below.': 'يجب أن تحقق كلمة المرور كل الشروط أدناه.', 'The passwords don’t match.': 'كلمتا المرور غير متطابقتين.',
+  'Password updated': 'تم تحديث كلمة المرور', 'You can now sign in with your new password.': 'يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.', 'Sign in with your new password': 'سجّل الدخول بكلمة المرور الجديدة',
+  // v1.11 reviews
+  'Reviews': 'التقييمات', 'Search text or name': 'ابحث في النص أو الاسم', 'No reply': 'بدون رد', 'Replied': 'تم الرد', 'All locations': 'كل الفروع', 'All stars': 'كل النجوم',
+  'Newest first': 'الأحدث أولاً', 'Oldest first': 'الأقدم أولاً', 'Lowest rating': 'الأقل تقييماً', 'Highest rating': 'الأعلى تقييماً', 'Unhappy customers first': 'العملاء غير الراضين أولاً', 'With text only': 'مع نص فقط',
+  'Rating only, no text': 'تقييم فقط بدون نص', 'No reviews here': 'لا توجد تقييمات هنا', 'Try another filter or clear the search': 'جرّب فلتراً آخر أو امسح البحث', 'Review': 'التقييم',
+  'Our reply': 'ردّنا', 'Replied on': 'تم الرد في', 'Edit reply': 'تعديل الرد', 'Delete reply': 'حذف الرد', 'Reply publicly': 'رد علني', 'Suggest reply': 'اقترح رداً',
+  'Write a reply. Everyone on Google Maps can see it.': 'اكتب رداً. سيظهر للجميع على خرائط جوجل.', 'Posted on Google as Farabi Clinics': 'يُنشر على جوجل باسم عيادات الفارابي', 'Post reply': 'نشر الرد', 'Save': 'حفظ', 'Cancel': 'إلغاء',
+  'edited': 'عُدّل', 'This customer left a rating without text.': 'ترك هذا العميل تقييماً بدون نص.', 'Reply posted on Google': 'نُشر الرد على جوجل', 'Reply updated': 'تم تحديث الرد', 'Reply deleted': 'تم حذف الرد',
+  'Location': 'الفرع', 'Stars': 'النجوم', 'Sort': 'الترتيب', 'reviews': 'تقييم', 'in this list': 'في هذه القائمة', 'Delete this reply?': 'حذف هذا الرد؟', 'It disappears from Google Maps. The review stays.': 'سيختفي من خرائط جوجل ويبقى التقييم.',
+  'About reviews': 'عن التقييمات', 'Got it': 'حسناً', 'These are the Google reviews of every Farabi branch. Replies you post here appear on Google Maps under the review, as Farabi Clinics.': 'هذه تقييمات جوجل لكل فروع الفارابي. الردود التي تنشرها هنا تظهر على خرائط جوجل تحت التقييم باسم عيادات الفارابي.',
+  'Reply to unhappy customers first: sort by Lowest rating.': 'ابدأ بالرد على غير الراضين: رتّب حسب الأقل تقييماً.', 'Today': 'اليوم', 'Yesterday': 'أمس', '2d ago': 'قبل يومين', '3d ago': 'قبل 3 أيام', '7 branches': '7 فروع',
 };
 /* Rules for text with numbers, dates or names in it. Each returns Arabic or null. */
 window.AR_RULES = [

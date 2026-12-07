@@ -440,7 +440,7 @@ Style:
     <div class="scroll">
       <div class="pf7"><span class="avw">${av('S', '#2F8F7E', 60, 22)}<i class="on7x ${ST.status}"></i></span><div><b dir="rtl">ساره زيد</b><small dir="ltr">sara.zaid@farabiclinics.com</small><small>Agent · Support</small></div>
         <button class="st7b" data-sheet="status"><i class="on7x ${ST.status}"></i><span data-stl>${STATUS[ST.status][0]}</span>${ph('caret-down', 12)}</button></div>
-      <div class="qk7"><button data-open="notifs">${ph('bell-simple', 20)}<span>Activity</span><b>4</b></button><button data-sheet="lang">${ph('translate', 20)}<span data-noi18n>${window.I18N && I18N.lang === 'ar' ? 'العربية' : 'English'}</span></button><button data-open="integrations" class="warn">${ph('warning', 20)}<span>1 issue</span></button></div>
+      <div class="qk7"><button data-open="reviews">${ph('star', 20)}<span>Reviews</span><b dir="ltr">99+</b></button><button data-sheet="lang">${ph('translate', 20)}<span data-noi18n>${window.I18N && I18N.lang === 'ar' ? 'العربية' : 'English'}</span></button><button data-open="notifs">${ph('bell-simple', 20)}<span>Activity</span><b>4</b></button></div>
       ${SETS.map(([l, items]) => grp(l, items.map(([k, i, t, s]) => row({ i: ic(i), t, s, open: k, cls: k === 'integrations' ? 'warn7' : '' })).join(''))).join('')}
       ${grp('', row({ i: ic('sign-out', '#C8282E', '#FFECEC'), t: 'Sign out', sheet: 'signout', chev: false, cls: 'red7' }))}
       <div class="gf7 c7">Farabi Social · v${window.APP_VERSION ? APP_VERSION.name : ''} full app</div><div style="height:40px"></div></div><div class="home-ind"></div>` };

@@ -12,8 +12,9 @@
 
   // ---------- floating tab bar ----------
   const TABS = [['inbox', 'chats-circle', 'Inbox', 53], ['contacts', 'users-three', 'Contacts'], ['campaigns', 'megaphone-simple', 'Campaigns'], ['automations', 'sparkle', 'Automations'], ['insights', 'chart-line-up', 'Insights']];
-  const tabbar = a => `<nav class="tb5" style="--i:${a}"><span class="tb5-ind"></span>${TABS.map(([id, icn, l, b], i) =>
-    `<button class="tb5-t ${i === a ? 'on' : ''}" data-tab5="${id}">${ph(icn, 24, i === a)}${b ? `<b>${b}</b>` : ''}<span>${l}</span></button>`).join('')}</nav>`;
+  const OLD5 = ['inbox', 'contacts', 'campaigns', 'automations', 'insights']; // screens still pass the old 5-tab index
+  const tabbar = x => { const id = typeof x === 'number' ? OLD5[x] : x, a = Math.max(0, TABS.findIndex(t => t[0] === id)); return `<nav class="tb5" style="--i:${a}"><span class="tb5-ind"></span>${TABS.map(([id, icn, l, b], i) =>
+    `<button class="tb5-t ${i === a ? 'on' : ''}" data-tab5="${id}">${ph(icn, 24, i === a)}${b ? `<b dir="ltr">${b}</b>` : ''}<span>${l}</span></button>`).join('')}</nav>`; };
 
   window.APP_TABBAR = (...x) => tabbar(...x);
 
@@ -112,7 +113,7 @@
       </div>
       <div class="list v1 contacts5" data-list="contacts">${contactRows()}</div>
     </div>
-    <div class="az5">${azKeys().map(k => `<span data-az="${k}">${k}</span>`).join('')}</div>
+    <div class="az5" aria-label="Jump to letter">${(() => { const have = new Set(azKeys()); return (window.AZ13 ? AZ13.letters([...have]) : [...have]).map(k => `<span data-az2="${k}" class="${have.has(k) ? '' : 'dim'}">${k}</span>`).join(''); })()}</div>
     ${tabbar(1)}<div class="home-ind"></div>`;
 
   // ---------- CONTACT DETAIL ----------
