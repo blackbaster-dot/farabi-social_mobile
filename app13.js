@@ -178,4 +178,39 @@
 
   const O = window.ORDER7; if (O) { const i = O.indexOf('settings'); O.splice(i + 1, 0, 'reviews', 'review'); }
   Object.assign(window.PARENT7 || {}, { reviews: 'settings', review: 'reviews' });
+  // ---------- App update (temporary, in Settings) ----------
+  const LIVE = 'https://frabjous-peony-c7ee99.netlify.app/mobile.html';
+  const offline = () => location.protocol === 'file:';
+  E.appupdate = { t: 'App update', g: 'Settings & account', p: 'settings', d: 'Temporary: shows the version you have and loads the newest design with one tap.',
+    fn: () => { const v = window.APP_VERSION || {}; return `${statusBar()}<div class="c5-nav"><button class="c-back" data-back>${ph('caret-left', 24)}Settings</button></div>
+      <div class="scroll au15">
+        <div class="h7"><h1>App update</h1><p>Get the newest design without installing a new APK.</p></div>
+        <div class="au15-card">
+          <img src="farabi-logo.png" alt="">
+          <div><b>Farabi Social</b><small>${T('Version')} <span dir="ltr">${v.name || '?'}</span> · ${T(offline() ? 'Built into this app' : 'Live')}</small></div>
+        </div>
+        <div class="au15-st" data-austate><span class="au15-dot"></span><span data-autxt>${T('Tap Check for updates to see if a new version is ready.')}</span></div>
+        <div class="au15-btns"><button class="au15-go" data-auupdate><span class="t">${T('Update now')}</span><i class="sp"></i></button><button class="au15-sec" data-aucheck>${T('Check for updates')}</button></div>
+        <p class="au15-note">${T(offline() ? 'This copy of the app runs from the files inside the APK. Update now opens the live version.' : 'Update now reloads the app with the newest design. Your sign-in stays.')}</p>
+      </div><div class="home-ind"></div>`; },
+    init: (scr, signal) => {
+      const st = scr.querySelector('[data-austate]'), tx = scr.querySelector('[data-autxt]'), here = (window.APP_VERSION || {}).code || 0;
+      const say = (cls, m) => { st.className = 'au15-st ' + cls; tx.textContent = T(m); };
+      const go = () => { const b = scr.querySelector('[data-auupdate]'); b.classList.add('loading');
+        const q = new URLSearchParams(location.search); q.set('v', Date.now()); const hash = '#settings';
+        setTimeout(() => { if (offline()) location.href = LIVE + '?' + q.toString() + hash; else location.replace(location.pathname + '?' + q.toString() + hash); }, 350); };
+      scr.addEventListener('click', async e => {
+        if (e.target.closest('[data-auupdate]')) return go();
+        if (!e.target.closest('[data-aucheck]')) return;
+        say('busy15', 'Checking…');
+        try {
+          const r = await fetch((offline() ? LIVE.replace('mobile.html', '') : '') + 'version.js?ts=' + Date.now(), { cache: 'no-store' });
+          const t = await r.text(), code = +((t.match(/code:\s*(\d+)/) || [])[1] || 0), name = (t.match(/name:\s*'([^']+)'/) || [])[1] || '';
+          if (code > here) say('new15', `${T('Version')} ${name} ${T('is ready. Tap Update now.')}`); else say('ok15', 'You have the latest version.');
+        } catch (er) { say('new15', offline() ? 'Could not check from the built-in copy. Tap Update now to open the live version.' : 'Could not check. Make sure you are online, then try again.'); }
+      }, { signal });
+    } };
+  if (O) O.push('appupdate');
+  Object.assign(window.PARENT7 || {}, { appupdate: 'settings' });
+
 })();

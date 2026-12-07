@@ -115,6 +115,12 @@ window.AR = {
   'Location': 'الفرع', 'Stars': 'النجوم', 'Sort': 'الترتيب', 'reviews': 'تقييم', 'in this list': 'في هذه القائمة', 'Delete this reply?': 'حذف هذا الرد؟', 'It disappears from Google Maps. The review stays.': 'سيختفي من خرائط جوجل ويبقى التقييم.',
   'About reviews': 'عن التقييمات', 'Got it': 'حسناً', 'These are the Google reviews of every Farabi branch. Replies you post here appear on Google Maps under the review, as Farabi Clinics.': 'هذه تقييمات جوجل لكل فروع الفارابي. الردود التي تنشرها هنا تظهر على خرائط جوجل تحت التقييم باسم عيادات الفارابي.',
   'Reply to unhappy customers first: sort by Lowest rating.': 'ابدأ بالرد على غير الراضين: رتّب حسب الأقل تقييماً.', 'Today': 'اليوم', 'Yesterday': 'أمس', '2d ago': 'قبل يومين', '3d ago': 'قبل 3 أيام', '7 branches': '7 فروع',
+  // v1.16 app update
+  'App update': 'تحديث التطبيق', 'App': 'التطبيق', 'Get the newest design without installing a new APK.': 'احصل على أحدث تصميم دون تثبيت نسخة جديدة.', 'Version': 'الإصدار',
+  'Built into this app': 'مدمج في التطبيق', 'Live': 'مباشر', 'Tap Check for updates to see if a new version is ready.': 'اضغط «التحقق من التحديثات» لمعرفة إن كان هناك إصدار جديد.',
+  'Update now': 'حدّث الآن', 'Check for updates': 'التحقق من التحديثات', 'Checking…': 'جارٍ التحقق…', 'is ready. Tap Update now.': 'جاهز. اضغط «حدّث الآن».', 'You have the latest version.': 'لديك أحدث إصدار.',
+  'Update now reloads the app with the newest design. Your sign-in stays.': '«حدّث الآن» يعيد تحميل التطبيق بأحدث تصميم مع بقاء تسجيل دخولك.', 'This copy of the app runs from the files inside the APK. Update now opens the live version.': 'هذه النسخة تعمل من ملفات التطبيق نفسه. «حدّث الآن» يفتح النسخة المباشرة.',
+  'Could not check. Make sure you are online, then try again.': 'تعذّر التحقق. تأكد من اتصالك ثم حاول مرة أخرى.', 'Could not check from the built-in copy. Tap Update now to open the live version.': 'تعذّر التحقق من النسخة المدمجة. اضغط «حدّث الآن» لفتح النسخة المباشرة.',
 };
 /* Rules for text with numbers, dates or names in it. Each returns Arabic or null. */
 window.AR_RULES = [

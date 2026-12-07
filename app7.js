@@ -442,6 +442,7 @@ Style:
         <button class="st7b" data-sheet="status"><i class="on7x ${ST.status}"></i><span data-stl>${STATUS[ST.status][0]}</span>${ph('caret-down', 12)}</button></div>
       <div class="qk7"><button data-open="reviews">${ph('star', 20)}<span>Reviews</span><b dir="ltr">99+</b></button><button data-sheet="lang">${ph('translate', 20)}<span data-noi18n>${window.I18N && I18N.lang === 'ar' ? 'العربية' : 'English'}</span></button><button data-open="notifs">${ph('bell-simple', 20)}<span>Activity</span><b>4</b></button></div>
       ${SETS.map(([l, items]) => grp(l, items.map(([k, i, t, s]) => row({ i: ic(i), t, s, open: k, cls: k === 'integrations' ? 'warn7' : '' })).join(''))).join('')}
+      ${grp('App', row({ i: ic('arrows-clockwise', '#17844A', '#E8F6EE'), t: 'App update', s: `Version ${window.APP_VERSION ? APP_VERSION.name : ''} · check for a new design`, open: 'appupdate' }))}
       ${grp('', row({ i: ic('sign-out', '#C8282E', '#FFECEC'), t: 'Sign out', sheet: 'signout', chev: false, cls: 'red7' }))}
       <div class="gf7 c7">Farabi Social · v${window.APP_VERSION ? APP_VERSION.name : ''} full app</div><div style="height:40px"></div></div><div class="home-ind"></div>` };
   const NOTIFS = [
@@ -502,6 +503,7 @@ Style:
     <div class="scroll fm7"><div class="uh7 top">${av('S', '#2F8F7E', 76, 28)}<button class="lnk7" data-toast="Photo picker opens on your phone">Change photo</button></div>
       ${field('Name', 'ساره زيد', '', { dir: 'rtl' })}${field('Email', 'sara.zaid@farabiclinics.com', '', { ro: true, dir: 'ltr', hint: 'Ask an admin to change your email' })}${field('Phone', '+966 55 012 3344', '', { dir: 'ltr', type: 'tel' })}
       ${grp('Security', row({ i: ic('key'), t: 'Change password', sheet: 'pw' }) + row({ i: ic('fingerprint'), t: 'Unlock with Face ID or fingerprint', tog: true }))}
+      ${grp('App', row({ i: ic('arrows-clockwise', '#17844A', '#E8F6EE'), t: 'App update', s: `Version ${window.APP_VERSION ? APP_VERSION.name : ''} · check for a new design`, open: 'appupdate' }))}
       ${grp('', row({ i: ic('sign-out', '#C8282E', '#FFECEC'), t: 'Sign out', sheet: 'signout', chev: false, cls: 'red7' }))}${save()}<div style="height:30px"></div></div><div class="home-ind"></div>` };
   E.notifset = { t: 'Notifications', g: 'Settings & account', p: 'settings', d: 'Push alerts, sound and vibration on the phone, plus the daily performance email with recipient chips, time and a test send.', fn: () => `${nav('Settings')}
     <div class="scroll">${head('Notifications', 'How Farabi Social alerts you')}

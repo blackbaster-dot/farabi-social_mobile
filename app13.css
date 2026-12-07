@@ -90,3 +90,19 @@ body.ar .hx .tb5.n6 .tb5-t { font-size: 9.5px; letter-spacing: 0; } body.ar .hx 
 .hx .rvhd13 { display: grid; justify-items: start; gap: 2px; }
 .hx .rvl13 { max-width: 100%; display: inline-flex; align-items: center; gap: 4px; padding: 0; margin-top: 4px; font-size: 15px; color: var(--muted); }
 .hx .rvl13 span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+
+/* App update (temporary) */
+.hx .au15-card { display: flex; align-items: center; gap: 14px; margin: 4px 16px 12px; padding: 16px; border-radius: 20px; background: #fff; box-shadow: var(--ringw, 0 0 0 1px rgba(16,16,24,.06)); }
+.hx .au15-card img { width: 56px; height: 56px; border-radius: 16px; padding: 8px; object-fit: contain; box-shadow: inset 0 0 0 1px #ECEBEF; }
+.hx .au15-card div { display: grid; gap: 2px; } .hx .au15-card b { font-size: 17px; } .hx .au15-card small { font-size: 13.5px; color: var(--muted); }
+.hx .au15-st { display: flex; align-items: center; gap: 10px; margin: 0 16px 16px; padding: 12px 14px; border-radius: 14px; background: #F2F2F5; font-size: 14px; color: #3C3C43; }
+.hx .au15-dot { width: 8px; height: 8px; border-radius: 50%; background: #AEAEB2; flex: none; }
+.hx .au15-st.busy15 .au15-dot { animation: dot9 1s ease-in-out infinite; }
+.hx .au15-st.new15 { background: #FFF5E6; color: #7A4B00; } .hx .au15-st.new15 .au15-dot { background: #E58A00; }
+.hx .au15-st.ok15 { background: #E8F6EE; color: #17633A; } .hx .au15-st.ok15 .au15-dot { background: #17844A; }
+.hx .au15-btns { display: grid; gap: 8px; margin: 0 16px; }
+.hx .au15-go { position: relative; height: 52px; border-radius: 14px; background: #0B0B0F; color: #fff; font-size: 16px; font-weight: 600; display: grid; place-items: center; }
+.hx .au15-go .sp { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; opacity: 0; animation: spin13 .8s linear infinite; }
+.hx .au15-go.loading .t { opacity: 0; } .hx .au15-go.loading .sp { opacity: 1; }
+.hx .au15-sec { height: 48px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #DEDDE3; font-size: 15px; font-weight: 600; color: var(--text); }
+.hx .au15-note { margin: 14px 20px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
