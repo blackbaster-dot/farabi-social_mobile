@@ -16,24 +16,25 @@
   ];
   const dots = c => Array.from({ length: c.total }, (_, i) => `<i class="${i < c.ok ? 'ok' : 'bad'}"></i>`).join('');
   const campaigns = () => {
-    const tot = sum(CAMPS.map(c => c.total)), ok = sum(CAMPS.map(c => c.ok)), bad = tot - ok;
+    const SENT = CAMPS.filter(c => !c.mine); // the dot grid shows the sample history; new campaigns appear in the timeline
+    const tot = sum(SENT.map(c => c.total)), ok = sum(SENT.map(c => c.ok)), bad = tot - ok;
     let lastM = '';
     const timeline = CAMPS.map((c, i) => {
-      const head = c.m !== lastM ? `<div class="tl6-m">${c.m === 'Jul' ? 'July' : 'June'} 2026</div>` : ''; lastM = c.m;
+      const MN = { Jun: 'June', Jul: 'July', Dec: 'December' }; const head = c.m !== lastM ? `<div class="tl6-m">${MN[c.m] || c.m} 2026</div>` : ''; lastM = c.m;
       return `${head}<div class="tl6-i" data-open="campaign" style="--d:${i * 50}ms"><span class="tl6-dot ${c.fail ? 'bad' : ''}"></span>
         <div class="tl6-c"><div class="tl6-r1"><b>${c.n}</b><time>${c.d} · ${c.time}</time></div>
-          <div class="tl6-r2"><code>${c.tpl}</code><span class="dots6">${dots(c)}</span><span class="tl6-n">${c.ok}/${c.total}${c.fail ? ` · <em>${c.fail} failed</em>` : ''}</span></div></div></div>`;
+          <div class="tl6-r2"><code>${c.tpl}</code><span class="dots6">${c.mine ? '' : dots(c)}</span><span class="tl6-n">${c.sch ? `<em class="sch6">Scheduled</em>` : `${c.ok}/${c.total}${c.fail ? ` · <em>${c.fail} failed</em>` : ''}`}</span></div></div></div>`;
     }).join('');
     return `${statusBar()}
-      <div class="i-nav">${me()}<div class="acts"><button data-sheet="cfilter">${ph('magnifying-glass', 22)}</button></div></div>
+      <div class="i-nav">${me()}<div class="acts"><button data-sheet="cfilter" aria-label="Search">${ph('magnifying-glass', 22)}</button><button data-open="builder" aria-label="New campaign">${ph('plus', 24)}</button></div></div>
       <div class="scroll">
         <div class="lt5"><h1>Campaigns</h1><span class="sub6">WhatsApp broadcasts</span></div>
+        <button class="new6" data-open="builder"><span class="new6-ic">${ph('plus', 20)}</span><div><b>New campaign</b><small>Name it, pick a template, an audience and a time</small></div>${ph('caret-right', 16)}</button>
         <div class="hero6">
           <div class="hero6-top"><span>Every recipient so far</span><b class="tnum">${ok}<small>/${tot} delivered</small></b></div>
-          <div class="grid6">${CAMPS.map(c => Array.from({ length: c.total }, (_, i) => `<i class="${i < c.ok ? 'ok' : 'bad'}" title="${c.n}"></i>`).join('')).join('')}</div>
+          <div class="grid6">${SENT.map(c => Array.from({ length: c.total }, (_, i) => `<i class="${i < c.ok ? 'ok' : 'bad'}" title="${c.n}"></i>`).join('')).join('')}</div>
           <div class="hero6-leg"><span><i class="ok"></i>Delivered ${ok}</span><span><i class="bad"></i>Failed ${bad}</span><button data-open="campaign">Fix failed ${ph('caret-right', 12)}</button></div>
         </div>
-        <button class="new6" data-open="builder"><span class="new6-ic">${ph('plus', 20)}</span><div><b>New broadcast</b><small>Pick a template, an audience, a time</small></div>${ph('caret-right', 16)}</button>
         <div class="tl6">${timeline}</div>
         <p class="foot6">Delivery counts for the June campaigns are sample data.</p>
       </div>
@@ -68,26 +69,28 @@
   const builder = () => `${statusBar()}
     <div class="b6-nav"><button class="b6-x" data-back>${ph('x', 20)}</button><div class="b6-steps"><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="b6-save" data-toast="Saved as draft">Save draft</span></div>
     <div class="scroll b6">
-      <h1 class="b6-h">New broadcast</h1>
-      <div class="b6-q"><span>1</span>Pick a template</div>
+      <h1 class="b6-h">New campaign</h1>
+      <div class="b6-q"><span>1</span>Name it</div>
+      <label class="nm6"><input data-cname maxlength="60" placeholder="e.g. Eid whitening offer" dir="auto" autocomplete="off"><small>Only your team sees the name</small></label>
+      <div class="b6-q"><span>2</span>Pick a template</div>
       <div class="hs b6-tpls" data-pick="tpl">
         <div class="tp6 on" data-v="app_remainder"><div class="tp6-prev" dir="rtl"><p>مرحباً <u>{{1}}</u>، نذكّرك بموعدك في عيادات الفارابي يوم <u>{{2}}</u> الساعة <u>{{3}}</u>. للتأكيد ردّ بـ "نعم".</p></div><div class="tp6-m"><b>app_remainder</b><small>Utility · Arabic · Approved</small></div></div>
         <div class="tp6" data-v="hello_world"><div class="tp6-prev"><p><b>Hello World</b><br>Welcome and congratulations!! This message demonstrates your ability to send a WhatsApp message notification.</p></div><div class="tp6-m"><b>hello_world</b><small>Utility · English · Approved</small></div></div>
       </div>
-      <div class="b6-q"><span>2</span>Who gets it</div>
+      <div class="b6-q"><span>3</span>Who gets it</div>
       <div class="aud6" data-pick="aud">
         <button class="on" data-v="127"><b class="tnum">127</b><small>All WhatsApp contacts</small></button>
         <button data-v="9"><b class="tnum">9</b><small>Tagged Veneers</small></button>
         <button data-v="4"><b class="tnum">4</b><small>Price enquiry</small></button>
       </div>
       <p class="b6-note">${ph('lock-simple', 13)} 1 opted-out contact is always skipped.</p>
-      <div class="b6-q"><span>3</span>When</div>
+      <div class="b6-q"><span>4</span>When</div>
       <div class="hs when6" data-pick="when">
         <button class="on" data-v="now">Now</button><button data-v="Today 18:00">Today 18:00</button><button data-v="Tomorrow 10:00">Tomorrow 10:00</button><button data-v="Sat 09:00">Sat 09:00</button>
       </div>
-      <div class="sum6"><span>Sending <b data-sum="tpl">app_remainder</b> to <b data-sum="aud">127</b> people <b data-sum="when">now</b></span></div>
+      <div class="sum6"><span><b data-sum="name">Untitled campaign</b> · sending <b data-sum="tpl">app_remainder</b> to <b data-sum="aud">127</b> people <b data-sum="when">now</b></span></div>
       <div class="slide6" data-slide><div class="slide6-fill"></div><span class="slide6-t">Slide to send</span><div class="slide6-k">${ph('paper-plane-right', 20, true)}</div></div>
-      <div class="done6 hide"><div class="done6-ic">${ph('check', 34)}</div><b>Broadcast on its way</b><small>We’ll show delivery live in Campaigns.</small><button data-back>Back to campaigns</button></div>
+      <div class="done6 hide"><div class="done6-ic">${ph('check', 34)}</div><b data-donet>Campaign on its way</b><small data-dones>We’ll show delivery live in Campaigns.</small><button data-back>Back to campaigns</button></div>
       <div style="height:30px"></div>
     </div><div class="home-ind"></div>`;
 
@@ -236,6 +239,8 @@
   const rerenderFlow = scr => { const f = scr.querySelector('[data-flow]'); const tmp = document.createElement('div'); tmp.innerHTML = flow(); f.replaceWith(tmp.firstElementChild); };
   // builder interactions
   const initBuilder = (scr, signal) => {
+    const nm = scr.querySelector('[data-cname]');
+    nm.addEventListener('input', () => { nm.closest('.nm6').classList.remove('bad6'); scr.querySelector('[data-sum="name"]').textContent = nm.value.trim() || 'Untitled campaign'; }, { signal });
     scr.addEventListener('click', e => {
       const p = e.target.closest('[data-pick] > *'); if (!p) return;
       const key = p.parentElement.dataset.pick; p.parentElement.querySelectorAll(':scope > *').forEach(x => x.classList.toggle('on', x === p));
@@ -247,7 +252,14 @@
     k.addEventListener('pointermove', e => { if (sx === null) return; x = Math.max(0, Math.min(max, e.clientX - sx)); k.style.transform = `translateX(${x}px)`; fill.style.width = `${x + k.offsetWidth}px`; sl.style.setProperty('--p', x / max); });
     k.addEventListener('pointerup', () => {
       if (sx === null) return; sx = null; k.style.transition = fill.style.transition = '';
-      if (x > max * .9) { k.style.transform = `translateX(${max}px)`; sl.classList.add('sent'); setTimeout(() => { sl.classList.add('hide'); scr.querySelector('.sum6').classList.add('hide'); scr.querySelector('.done6').classList.remove('hide'); }, 450); }
+      const nm = scr.querySelector('[data-cname]');
+      if (x > max * .9 && !nm.value.trim()) { x = 0; k.style.transform = ''; fill.style.width = ''; sl.style.setProperty('--p', 0); nm.closest('.nm6').classList.add('bad6'); nm.focus(); nm.scrollIntoView({ block: 'center', behavior: 'smooth' }); window.APP_TOAST && APP_TOAST('Give the campaign a name first'); return; }
+      if (x > max * .9) { k.style.transform = `translateX(${max}px)`; sl.classList.add('sent');
+        const pick = key => (scr.querySelector(`[data-pick="${key}"] > .on`) || {}).dataset || {};
+        const when = pick('when').v || 'now', aud = +(pick('aud').v || 127), tpl = pick('tpl').v || 'app_remainder', now = new Date();
+        CAMPS.unshift({ n: nm.value.trim(), tpl, d: when === 'now' ? `${now.getDate()} ${now.toLocaleString('en', { month: 'short' })}` : when.split(' ')[0], time: when === 'now' ? now.toTimeString().slice(0, 5) : when.split(' ').slice(1).join(' ') || '', m: now.toLocaleString('en', { month: 'short' }), ok: when === 'now' ? aud : 0, fail: 0, total: aud, by: 'You', sch: when !== 'now', mine: true });
+        if (when !== 'now') { scr.querySelector('[data-donet]').textContent = 'Campaign scheduled'; scr.querySelector('[data-dones]').textContent = `It goes out ${when}. You can find it in Campaigns.`; }
+        setTimeout(() => { sl.classList.add('hide'); scr.querySelector('.sum6').classList.add('hide'); scr.querySelector('.done6').classList.remove('hide'); }, 450); }
       else { x = 0; k.style.transform = ''; fill.style.width = ''; sl.style.setProperty('--p', 0); }
     });
   };
@@ -255,7 +267,7 @@
   window.EXTRA = {
     campaigns: { t: 'Campaigns', fn: campaigns, tab: true, d: 'A dot for every recipient ever sent to (green delivered, red failed), a clear “New broadcast” entry, and a timeline of campaigns grouped by month with per-campaign delivery dots.' },
     campaign: { t: 'Campaign details', fn: campaign, init: (scr, signal) => scr.addEventListener('sel7', e => { if (e.detail.key !== 'rcf') return; let n = 0; scr.querySelectorAll('[data-rc] .rc6-i').forEach(r => { const on = e.detail.v === 'all' || r.classList.contains(e.detail.v); r.classList.toggle('hide', !on); n += on; }); scr.querySelector('[data-rce]').classList.toggle('hide', n > 0); scr.querySelector('.cta6').classList.toggle('hide', e.detail.v !== 'all' && e.detail.v !== 'bad'); }, { signal }), d: 'Delivery ring, the exact WhatsApp message people received, recipients with the failure reason, and one action: retry the failed one.' },
-    builder: { t: 'New broadcast', fn: builder, init: initBuilder, d: 'A full page, not a modal: swipe through templates with live previews, pick an audience by size, pick a time, then slide to send. The slide stops accidental mass sends.' },
+    builder: { t: 'New campaign', fn: builder, init: initBuilder, d: 'A full page, not a modal: swipe through templates with live previews, pick an audience by size, pick a time, then slide to send. The slide stops accidental mass sends.' },
     automations: { t: 'Automations', fn: automations, tab: true, init: initAutomations, d: 'A live routing map: each channel’s line goes through the booking bot when its bot is on, or around it straight to your team. Tap a channel to reroute it; the AI agent mode changes the map too.' },
     agent: { t: 'AI agent', fn: agent, d: 'The agent as a character: live status, four numbers, why it handed off (with the fix), what it knows as swipeable cards, and a preview of how it answers.' },
     insights: { t: 'Insights', fn: insights, tab: true, init: initInsights, d: 'Drag across the dark chart to read any day. Opened vs closed as mirrored bars, an AI gauge, contacts with a sparkline, a 100-square waffle of channels and busiest weekdays computed from the daily data.' },

@@ -121,6 +121,10 @@ window.AR = {
   'Update now': 'حدّث الآن', 'Check for updates': 'التحقق من التحديثات', 'Checking…': 'جارٍ التحقق…', 'is ready. Tap Update now.': 'جاهز. اضغط «حدّث الآن».', 'You have the latest version.': 'لديك أحدث إصدار.',
   'Update now reloads the app with the newest design. Your sign-in stays.': '«حدّث الآن» يعيد تحميل التطبيق بأحدث تصميم مع بقاء تسجيل دخولك.', 'This copy of the app runs from the files inside the APK. Update now opens the live version.': 'هذه النسخة تعمل من ملفات التطبيق نفسه. «حدّث الآن» يفتح النسخة المباشرة.',
   'Could not check. Make sure you are online, then try again.': 'تعذّر التحقق. تأكد من اتصالك ثم حاول مرة أخرى.', 'Could not check from the built-in copy. Tap Update now to open the live version.': 'تعذّر التحقق من النسخة المدمجة. اضغط «حدّث الآن» لفتح النسخة المباشرة.',
+  // v1.19 new campaign
+  'New campaign': 'حملة جديدة', 'Name it, pick a template, an audience and a time': 'سمّها واختر قالباً وجمهوراً ووقتاً', 'Name it': 'سمّها', 'e.g. Eid whitening offer': 'مثال: عرض تبييض العيد',
+  'Only your team sees the name': 'الاسم يظهر لفريقك فقط', 'Untitled campaign': 'حملة بدون اسم', 'Campaign on its way': 'الحملة في طريقها', 'Campaign scheduled': 'تمت جدولة الحملة', 'Scheduled': 'مجدولة',
+  'Give the campaign a name first': 'أدخل اسماً للحملة أولاً', 'Back to campaigns': 'العودة للحملات',
 };
 /* Rules for text with numbers, dates or names in it. Each returns Arabic or null. */
 window.AR_RULES = [
