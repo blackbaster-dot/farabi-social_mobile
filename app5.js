@@ -209,7 +209,13 @@
   function replace(id) { stack[stack.length - 1] = id; show(id, 'fade-in'); }
   function openFromSheet(id) { history.replaceState(null, '', '#' + id); pushed++; stack.push(id); show(id, 'push-in'); }
   window.APP = { open: id => open(id), goBack: () => goBack(), replace, root, openFromSheet, show: id => show(id) };
-  function back() { if (stack.length > 1) stack.pop(); show(stack[stack.length - 1], 'pop-in'); }
+  // Back: pop the stack; on a screen opened directly (after a reload or a tab switch) go up to its parent, or to Inbox
+  const ROOTS = ['inbox', 'contacts', 'campaigns', 'automations', 'insights', 'login'];
+  function back() {
+    if (stack.length > 1) { stack.pop(); return show(stack[stack.length - 1], 'pop-in'); }
+    if (ROOTS.includes(cur)) return;
+    const up = PARENT[cur] && SCREENS[PARENT[cur]] ? PARENT[cur] : 'inbox'; stack = chain(up); show(up, 'pop-in');
+  }
   const toast = window.APP_TOAST = msg => { const scr = mount.querySelector('#scr'); scr.querySelectorAll('.lab-toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'lab-toast'; t.textContent = msg; scr.appendChild(t); setTimeout(() => t.classList.add('out'), 1500); setTimeout(() => t.remove(), 1850); };
 
   mount.addEventListener('click', e => {
@@ -249,7 +255,7 @@
   mount.addEventListener('wheel', e => { const h = e.target.closest('.hs'); if (h && h.scrollWidth > h.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { h.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   // History: each push adds an entry, so Android Back and in-app back stay in step
   let pushed = 0;
-  window.addEventListener('popstate', () => { if (window.SHEET && SHEET.onPop()) return; pushed = Math.max(0, pushed - 1); if (stack.length > 1) back(); });
+  window.addEventListener('popstate', () => { if (window.SHEET && SHEET.onPop()) return; pushed = Math.max(0, pushed - 1); if (stack.length > 1 || !ROOTS.includes(cur)) back(); });
 
   shell();
   const h = location.hash.slice(1);
