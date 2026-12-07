@@ -45,7 +45,7 @@ Then open http://localhost:5173 (showcase) or http://localhost:5173/mobile.html 
 
 ## Android APK
 
-- Builds are in `apk/`, named `v<version>_full app.apk`. The latest is `v1.8_full app.apk`.
+- Builds are in `apk/`, named `v<version>_full app.apk`. The latest is `v1.16_full app.apk`.
 - The APK loads the live site so Microsoft Clarity can track sessions. From v1.7 it falls back to the copy bundled inside the APK when there is no connection or the site returns an error (404 or 5xx).
 - `android/` holds the WebView shell (smali, manifest, resources) and the build scripts: `build_apk.sh` (live app), `build_preview.sh` (offline "Farabi Preview" for approving changes before they go live) and `build_flow.sh` (offline "Farabi Chat" with only Login, Inbox and Chat).
 - To build, bump `version.js`, then run:
