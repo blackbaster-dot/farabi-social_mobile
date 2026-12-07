@@ -94,7 +94,7 @@
 .hx .lg9-foot { margin-top: auto; padding-top: 40px; display: grid; justify-items: center; gap: 6px; text-align: center; } .hx .lg9-foot p { font-size: 14.5px; color: var(--muted); } .hx .lg9-foot p button { color: var(--text); font-weight: 600; } .hx .lg9-foot small { font-size: 12px; color: #A1A0A6; }
 
 /* v1.8 sign-in preloader */
-.pl9 { position: absolute; overflow: hidden; z-index: 60; display: grid; place-items: center; background: var(--canvas, #F6F6F8); animation: plIn9 .28s ease both; font-family: Onest, Tajawal, system-ui, sans-serif; }
+.pl9 { position: absolute; overflow: hidden; z-index: 60; display: grid; place-items: center; background: var(--canvas, #F6F6F8); animation: plIn9 .28s ease both; font-family: Onest, "IBM Plex Sans Arabic", system-ui, sans-serif; }
 .pl9.out { animation: plOut9 .4s ease both; pointer-events: none; }
 @keyframes plIn9 { from { opacity: 0; } } @keyframes plOut9 { to { opacity: 0; } }
 .pl9-c { display: grid; justify-items: center; gap: 20px; transform: translateY(-20px); }
@@ -116,7 +116,7 @@
 @media (prefers-reduced-motion: reduce) { .pl9 *, .pl9 { animation-duration: .01s !important; animation-delay: 0s !important; } .pl9-mark .arc { stroke-dashoffset: 0; } }
 
 /* v1.8 in-app update card */
-.up9 { position: absolute; z-index: 70; overflow: hidden; display: flex; align-items: flex-end; background: rgba(16,16,24,.32); animation: plIn9 .25s ease both; font-family: Onest, Tajawal, system-ui, sans-serif; }
+.up9 { position: absolute; z-index: 70; overflow: hidden; display: flex; align-items: flex-end; background: rgba(16,16,24,.32); animation: plIn9 .25s ease both; font-family: Onest, "IBM Plex Sans Arabic", system-ui, sans-serif; }
 .up9.out { animation: plOut9 .26s ease both; }
 .up9.ar { direction: rtl; }
 .up9-card { width: 100%; background: #fff; border-radius: 28px 28px 0 0; padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; justify-items: center; text-align: center; gap: 8px; animation: upIn9 .38s cubic-bezier(.2,.9,.3,1) both; }

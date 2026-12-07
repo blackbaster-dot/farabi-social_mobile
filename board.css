@@ -1,5 +1,5 @@
 /* Figma boards: static frames, no motion, everything visible */
-body.bd { margin: 0; background: #E9E9EE; overflow: auto !important; height: auto !important; font-family: Onest, Tajawal, system-ui, sans-serif; color: #17131A; }
+body.bd { margin: 0; background: #E9E9EE; overflow: auto !important; height: auto !important; font-family: Onest, "IBM Plex Sans Arabic", system-ui, sans-serif; color: #17131A; }
 html:has(body.bd) { height: auto !important; overflow: auto !important; }
 .bd *, .bd *::before, .bd *::after { animation: none !important; transition: none !important; }
 .bd-h { padding: 40px 48px 8px; } .bd-h h1 { margin: 0; font-size: 32px; letter-spacing: -.02em; } .bd-h p { margin: 6px 0 0; color: #6E6E76; font-size: 15px; }

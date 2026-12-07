@@ -1,6 +1,6 @@
-/* ===== Farabi Social v1.0: Tajawal for Arabic, inbox count fix, right-to-left layout ===== */
-.hx { --font: Onest, Tajawal, system-ui, sans-serif; }
-.hx .c-field textarea { font-family: Onest, Tajawal, sans-serif; }
+/* ===== Farabi Social v1.0: "IBM Plex Sans Arabic" for Arabic, inbox count fix, right-to-left layout ===== */
+.hx { --font: Onest, "IBM Plex Sans Arabic", system-ui, sans-serif; }
+.hx .c-field textarea { font-family: Onest, "IBM Plex Sans Arabic", sans-serif; }
 /* counts in the segment tabs use normal digits, a little lighter, with an even gap */
 .hx .seg5 button { gap: 6px; }
 .hx .seg5 button b, .hx .chips .chip b { font-variant-numeric: normal; font-feature-settings: normal; letter-spacing: 0; }
@@ -8,7 +8,7 @@
 
 /* ---------- Arabic: right to left ---------- */
 body.ar .phone .screen { direction: rtl; }
-body.ar .hx .screen { font-family: Tajawal, Onest, system-ui, sans-serif; }
+body.ar .hx .screen { font-family: "IBM Plex Sans Arabic", Onest, system-ui, sans-serif; }
 body.ar .hx h1, body.ar .hx .h7 h1, body.ar .hx .lt5 h1 { letter-spacing: 0; }
 /* directional icons point the other way */
 body.ar .phone .ph-caret-right, body.ar .phone .ph-caret-left, body.ar .phone .ph-arrow-right, body.ar .phone .ph-arrow-left, body.ar .phone .ph-arrow-bend-down-right, body.ar .phone .ph-arrow-bend-up-left, body.ar .phone .ph-arrow-u-up-left, body.ar .phone .ph-paper-plane-right, body.ar .phone .ph-sign-out, body.ar .phone .ph-arrow-counter-clockwise { transform: scaleX(-1); }

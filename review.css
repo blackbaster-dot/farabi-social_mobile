@@ -1,5 +1,5 @@
 /* Review layer: inspect + comments (review.js) */
-.rv { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; font: 13px/1.4 Onest, Tajawal, system-ui, sans-serif; color: #F2F2F4; direction: ltr; text-align: left; }
+.rv { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; font: 13px/1.4 Onest, "IBM Plex Sans Arabic", system-ui, sans-serif; color: #F2F2F4; direction: ltr; text-align: left; }
 .rv * { box-sizing: border-box; }
 .rv button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 body[data-rv=inspect] .bd-ph, body[data-rv=inspect] .bd-ph * { cursor: default !important; }
