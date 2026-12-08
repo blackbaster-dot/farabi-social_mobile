@@ -40,9 +40,8 @@
     ['knowledge', 'address-book', 'Knowledge base', '160 answers in 7 topics'],
     ['escal', 'headset', 'Escalations', `${ESC.length} rules · ${ST.defTeam}`],
     ['followup', 'clock', 'Follow-up', ST.fuOn ? `Reminder after ${ST.fuMin} min` : 'Reminder off'],
-    ['rep-ai', 'chart-line-up', 'AI reports', 'Chats, handoffs, bookings'],
   ];
-  E.agent = { t: 'AI agent', g: 'Automations', p: 'automations', d: 'The AI agent: name, Live and Unpublish, a few numbers and why it handed off, then every section of the agent as cards you swipe sideways: Profile, Agent, Rules, Knowledge base, Escalations, Follow-up and AI reports. Try it opens the test chat.',
+  E.agent = { t: 'AI agent', g: 'Automations', p: 'automations', d: 'The AI agent: name, Live and Unpublish, a few numbers and why it handed off, then every section of the agent as cards you swipe sideways: Profile, Agent, Rules, Knowledge base, Escalations and Follow-up. Try it opens the test chat.',
     fn: () => `${nav('Automations', `<button class="edit5 red6" data-sheet="unpublish">Unpublish</button>`)}
       <div class="scroll">
         <div class="ag6-hero"><div class="orb6 lg"><i></i></div><h1 dir="rtl">${NAME}</h1><p><span class="live6"><i></i>Live</span> on 4 channels · answers in Arabic and English</p></div>
