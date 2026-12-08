@@ -127,6 +127,22 @@ window.AR = {
   'Give the campaign a name first': 'أدخل اسماً للحملة أولاً', 'Back to campaigns': 'العودة للحملات',
   // v1.20 wrong entry assign
   'Assign to team when customer sends wrong entry': 'التحويل إلى فريق عند إدخال العميل اختياراً خاطئاً', 'The bot keeps the chat and waits for a valid choice': 'يبقى الروبوت في المحادثة وينتظر اختياراً صحيحاً', 'Team': 'الفريق',
+  // v1.21 AI agent
+  'Auto-assign new chats': 'التوزيع التلقائي للمحادثات الجديدة', 'Send new chats to the AI agent instead of the menu bot': 'أرسل المحادثات الجديدة إلى وكيل الذكاء الاصطناعي بدل روبوت القائمة', 'Send new chats to the AI agent instead of the menu bot.': 'أرسل المحادثات الجديدة إلى وكيل الذكاء الاصطناعي بدل روبوت القائمة.',
+  'Off': 'إيقاف', 'Always': 'دائماً', 'When no one is online': 'عندما لا يكون أحد متصلاً', 'Out of hours': 'خارج أوقات العمل', 'New chats go to the menu bot.': 'تذهب المحادثات الجديدة إلى روبوت القائمة.', 'Every new chat goes to the AI agent.': 'كل محادثة جديدة تذهب إلى الوكيل.',
+  'Only when no team member is online.': 'فقط عندما لا يكون أي عضو من الفريق متصلاً.', 'Only when no team is on shift.': 'فقط عندما لا يكون أي فريق في نوبته.', 'Channels': 'القنوات',
+  'Auto-assign only works on these channels. You can still assign a chat to the AI by hand on any channel.': 'التوزيع التلقائي يعمل على هذه القنوات فقط، ويمكنك تحويل أي محادثة للوكيل يدوياً على أي قناة.',
+  'Applies to new conversations only, and only on channels where the bot is on.': 'ينطبق على المحادثات الجديدة فقط وعلى القنوات التي يعمل فيها الروبوت.', 'Profile': 'الملف التعريفي', 'Agent': 'الوكيل', 'Rules': 'القواعد', 'Knowledge base': 'قاعدة المعرفة',
+  'Escalations': 'التصعيد', 'Follow-up': 'المتابعة', 'Test chat': 'محادثة تجريبية', 'AI reports': 'تقارير الذكاء الاصطناعي', 'Identity': 'الهوية', 'Main instructions': 'التعليمات الرئيسية', 'Extra notes': 'ملاحظات إضافية',
+  'Data sources': 'مصادر البيانات', 'Regions': 'المناطق', 'Branches': 'الفروع', 'Doctors': 'الأطباء', 'Services': 'الخدمات', 'From Farabi': 'من الفارابي', 'Information retrieval': 'استرجاع المعلومات', 'Outcomes': 'النتائج',
+  'Answer questions': 'الإجابة على الأسئلة', 'Booking': 'الحجز', 'Check availability': 'التحقق من التوفر', 'Look up bookings': 'البحث عن الحجوزات', 'Branch info': 'معلومات الفروع', 'Create booking': 'إنشاء حجز', 'Reschedule booking': 'إعادة جدولة الحجز',
+  'Cancel booking': 'إلغاء الحجز', 'Close chat': 'إغلاق المحادثة', 'Tag chat': 'وسم المحادثة', 'Internal note': 'ملاحظة داخلية', 'Hand off to a person': 'التحويل إلى موظف', 'Always on': 'يعمل دائماً', 'WhatsApp only': 'واتساب فقط',
+  'Instructions': 'التعليمات', 'Clarifications': 'الاستيضاحات', 'Spam detection': 'كشف الرسائل المزعجة', 'Guardrails': 'الضوابط', 'Paused': 'متوقف', 'New rule': 'قاعدة جديدة', 'Edit rule': 'تعديل القاعدة', 'Group': 'المجموعة',
+  'Add answer': 'إضافة إجابة', 'Edit answer': 'تعديل الإجابة', 'Topic': 'الموضوع', 'Applies to': 'ينطبق على', 'All branches': 'كل الفروع', 'Branch': 'فرع', 'Branch name': 'اسم الفرع', 'Question': 'السؤال', 'Answer': 'الإجابة',
+  'General': 'عام', 'Insurance': 'التأمين', 'Pricing': 'الأسعار', 'Policies': 'السياسات', 'Working hours': 'أوقات العمل', 'Other': 'أخرى', 'All scopes': 'كل النطاقات', 'Search questions and answers': 'ابحث في الأسئلة والإجابات',
+  'Default team': 'الفريق الافتراضي', 'Teams by reason': 'الفرق حسب السبب', 'Handoff message': 'رسالة التحويل', 'Custom escalation rules': 'قواعد تصعيد مخصصة', 'Asked for a person': 'طلب التحدث مع موظف', 'Customer is upset': 'العميل منزعج',
+  'Agent is stuck': 'الوكيل متعثر', 'Missing knowledge': 'معلومة غير متوفرة', 'Missing capability': 'قدرة غير متوفرة', 'Follow-up and idle close': 'المتابعة وإغلاق المحادثات الخاملة', 'Follow-up message': 'رسالة المتابعة', 'Close idle chats': 'إغلاق المحادثات الخاملة',
+  'After (minutes)': 'بعد (دقائق)', 'Close after (minutes)': 'الإغلاق بعد (دقائق)', 'Actions': 'الإجراءات', 'No actions yet': 'لا توجد إجراءات بعد', 'Save profile': 'حفظ الملف',
 };
 /* Rules for text with numbers, dates or names in it. Each returns Arabic or null. */
 window.AR_RULES = [

@@ -521,6 +521,7 @@ Style:
   // ---------- order, parents, showcase groups ----------
   window.ORDER7 = ['inbox', 'search', 'compose', 'chat', 'chatinfo', 'contacts', 'addcontact', 'import', 'contact', 'editcontact', 'campaigns', 'campaign', 'builder', 'automations', 'flow', 'behav', 'agent', 'agentprofile', 'rules', 'knowledge', 'escal', 'followup', 'testchat', 'insights', 'rep-camp', 'rep-cont', 'rep-cons', 'rep-ai', 'settings', 'notifs', 'general', 'billing', 'users', 'teams', 'templates', 'newtpl', 'quickreplies', 'topics', 'channels', 'webchat', 'integrations', 'account', 'notifset'];
   window.TPLS7 = TPLS;
+  window.UI7 = { nav, head, grp, ic, row, field, area, opts, pills, seg, save, tabs, esc, stPill }; window.TEAMS7 = TEAMS;
   window.PARENT7 = Object.fromEntries(Object.entries(E).filter(([, v]) => v.p).map(([k, v]) => [k, v.p]));
   window.GROUP7 = { inbox: 'Inbox', contacts: 'Contacts', campaigns: 'Campaigns', automations: 'Automations', insights: 'Insights', settings: 'Settings & account' };
 })();

@@ -108,7 +108,7 @@
         <div class="rp13-a"><button data-rvedit>${ph('pencil-simple', 17)} Edit reply</button><button class="del" data-sheet="rvdel">${ph('trash', 17)} Delete reply</button></div></div>`
     : `<div class="rp13 card13 write"><div class="rp13-h"><b>${r.editing ? 'Edit reply' : 'Reply publicly'}</b><button class="ai13" data-rvai>${ph('sparkle', 15, true)} Suggest reply</button></div>
         <textarea data-rvtxt rows="4" maxlength="4096" dir="auto" placeholder="${T('Write a reply. Everyone on Google Maps can see it.')}">${esc(r.editing ? r.reply : '')}</textarea>
-        <div class="rp13-f"><small>${ph('globe-simple', 13)} ${T('Posted on Google as Farabi Clinics')}</small>${r.editing ? `<button class="ghost13" data-rvcancel>Cancel</button>` : ''}<button class="go13" data-rvpost disabled>${r.editing ? 'Save' : 'Post reply'}</button></div></div>`;
+        <div class="rp13-f"><small>${ph('globe', 13)} ${T('Posted on Google as Farabi Clinics')}</small>${r.editing ? `<button class="ghost13" data-rvcancel>Cancel</button>` : ''}<button class="go13" data-rvpost disabled>${r.editing ? 'Save' : 'Post reply'}</button></div></div>`;
   E.review = { t: 'Review', g: 'Settings & account', p: 'reviews', d: 'One review: who wrote it, branch, date, stars and the full text with Google’s translation. Reply with an AI suggestion, or edit and delete the reply.',
     fn: () => { const r = cur(); return `${statusBar()}
       <div class="b6-nav"><button class="b6-x" data-back aria-label="Back">${ph('caret-left', 22)}</button><b class="nt7">Review</b><span class="b6-sp"></span></div>

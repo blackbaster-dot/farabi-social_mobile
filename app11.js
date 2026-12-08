@@ -25,7 +25,7 @@
   const ar = () => S.lang === 'Arabic';
 
   function preview() {
-    const media = { image: ['image', 'img'], video: ['play-circle', 'vid'], document: ['file-pdf', 'doc'] }[S.head];
+    const media = { image: ['image', 'img'], video: ['play', 'vid'], document: ['file-pdf', 'doc'] }[S.head];
     const top = S.head === 'text' && S.htext.trim() ? `<b class="hd11" dir="auto">${esc(S.htext)}</b>` : '';
     const md = media ? (S.head === 'document' ? `<div class="md8 doc">${ph('file-pdf', 26, true)}<span>document.pdf<small>PDF · 1 page</small></span></div>` : `<div class="md8 ${media[1]}">${ph(media[0], 30, true)}</div>`) : '';
     const body = S.body.trim() ? fmt(S.body) : `<span class="ph8">${ar() ? 'نص الرسالة يظهر هنا…' : 'Body text appears here…'}</span>`;
