@@ -148,3 +148,19 @@
 .hx .ds15.hs > div { flex: none; width: 132px; }
 /* sticky save */
 .hx .sv7.stk16 { position: sticky; bottom: 0; z-index: 5; margin: 0; padding: 14px 16px 26px; background: linear-gradient(to bottom, rgba(242,242,247,0), var(--bg, #F2F2F7) 34%); }
+
+/* v1.27: smooth tab switch. Only the page content moves; status bar, tab bar and home indicator stay put */
+.hx .screen.tab-in > .scroll, .hx .screen.tab-in > .i-nav > * { animation: tab16 .34s cubic-bezier(.22,.8,.25,1) both; }
+.hx .screen.tab-in.tab-l > .scroll, .hx .screen.tab-in.tab-l > .i-nav > * { animation-name: tab16l; }
+.hx .screen.tab-in > .i-nav > * { animation-duration: .26s; }
+@keyframes tab16 { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes tab16l { from { opacity: 0; transform: translate3d(-14px, 0, 0); } to { opacity: 1; transform: none; } }
+body.ar .hx .screen.tab-in.tab-r > .scroll, body.ar .hx .screen.tab-in.tab-r > .i-nav > * { animation-name: tab16l; }
+body.ar .hx .screen.tab-in.tab-l > .scroll, body.ar .hx .screen.tab-in.tab-l > .i-nav > * { animation-name: tab16; }
+@media (prefers-reduced-motion: reduce) { .hx .screen.tab-in > .scroll, .hx .screen.tab-in > .i-nav > * { animation: fIn .15s ease-out both; } }
+
+/* breathing room under the top bar on every screen */
+.hx .i-nav + .scroll, .hx .c5-nav + .scroll { padding-top: 14px; }
+
+/* TEST ONLY: very light grey on the top bar so it reads apart from the page */
+.hx .i-nav, .hx .c5-nav, .hx .screen > .sb { background: #EEEEF1; }

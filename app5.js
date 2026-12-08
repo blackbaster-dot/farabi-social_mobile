@@ -227,7 +227,14 @@
     const tab = t.closest('[data-tab5]');
     if (tab) {
       const id = tab.dataset.tab5;
-      if (SCREENS[id]) { stack = [id]; return show(id, 'fade-in'); }
+      if (SCREENS[id]) {
+        if (id === cur) { const sc = mount.querySelector('#scr .scroll'); if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        const ob = tab.closest('.tb5'), from = ob ? +getComputedStyle(ob).getPropertyValue('--i') || 0 : 0;
+        const order = TABS.map(x => x[0]), dir = order.indexOf(id) >= order.indexOf(cur) ? 'r' : 'l';
+        stack = [id]; show(id, 'tab-in tab-' + dir);
+        const nb = mount.querySelector('#scr .tb5'); if (nb) { const to = nb.style.getPropertyValue('--i'); nb.style.setProperty('--i', from); nb.offsetWidth; requestAnimationFrame(() => nb.style.setProperty('--i', to)); }
+        return;
+      }
       const bar = tab.closest('.tb5'); const idx = [...bar.querySelectorAll('.tb5-t')].indexOf(tab);
       bar.style.setProperty('--i', idx); bar.querySelectorAll('.tb5-t').forEach((b, i) => { b.classList.toggle('on', i === idx); b.querySelector('.ph').outerHTML = ph(TABS[i][1], 24, i === idx); });
       return toast(`${TABS[idx][2]} comes next`);
