@@ -40,7 +40,7 @@
   function move(y, ev) {
     if (!g) return;
     const dy = y - g.y0;
-    if (!g.on) { if (dy < 6 || g.sc.scrollTop > 0) { if (dy < -4) g = null; return; } g.on = true; g.el = ensure(g.scr, g.sc, g.tab); g.el.classList.remove('done', 'ld14', 'out'); document.body.classList.add('pulling14'); g.sc.style.transition = 'none'; g.el.style.transition = 'none'; }
+    if (!g.on) { if (dy < 6 || g.sc.scrollTop > 0) { if (dy < -4) g = null; return; } g.on = true; g.el = ensure(g.scr, g.sc, g.tab); g.el.classList.remove('done', 'ld14', 'out'); document.body.classList.add('pulling14'); g.sc.style.transition = 'none'; g.sc.style.animation = 'none'; g.el.style.transition = 'none'; }
     if (ev && ev.cancelable) ev.preventDefault(); try { getSelection().removeAllRanges(); } catch (e) {}
     const h = Math.min(MAX, dy * .55 * (1 - Math.min(dy, 400) / 1400));
     g.h = Math.max(0, h); set(g.h, g.el, g.sc);

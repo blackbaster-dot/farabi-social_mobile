@@ -120,3 +120,4 @@ body.dk17-tb .hx .tb5-t b { background: #C7323A; color: #fff; box-shadow: 0 0 0 
 .hx .screen.dk17 > :not(.sh7-wrap) .wf6 i, .hx .screen.dk17 > :not(.sh7-wrap) .gauge6 { filter: none; }
 /* filled brand badges keep white text at 5.3:1 */
 .hx .screen.dk17 > :not(.sh7-wrap) .ub, .hx .screen.dk17 > :not(.sh7-wrap) .i-tab b, .hx .screen.dk17 > :not(.sh7-wrap) .a-tab b, .hx .screen.dk17 > :not(.sh7-wrap) .go15, .hx .screen.dk17 > :not(.sh7-wrap) .go16 { background: #C7323A; color: #fff; }
+.hx .screen.dk17 > :not(.sh7-wrap) .row:active { background: #1A1C22 !important; }

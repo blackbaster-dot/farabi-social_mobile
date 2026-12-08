@@ -85,3 +85,13 @@
 
 body.pulling14, body.pulling14 * { user-select: none !important; -webkit-user-select: none !important; }
 .hx .ptr14 .pln14 .plane svg path:first-child { fill: currentColor; stroke: none; }
+/* v1.30: the refresh area has its own solid background so it never mixes with the page */
+.hx .ptr14 { background: var(--canvas, #F6F6F8); box-shadow: inset 0 -1px 0 rgba(16,16,24,.06); }
+.hx .screen.dk17 .ptr14 { background: #0E0F13; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); }
+.hx .screen.dk17 .ptr14 .cap14 { color: #A9AEB8; }
+.hx .screen.dk17 .ptr14.ready .cap14, .hx .screen.dk17 .ptr14.ld14 .cap14 { color: #F3F4F6; }
+.hx .screen.dk17 .ptr14.done .cap14 { color: #5DD39E; }
+.hx .screen.dk17 .bub14 .b1 { background: #3A3E47; }
+.hx .screen.dk17 .bub14 .b2 { background: #C7323A; }
+.hx .screen.dk17 .bub14 .b3 { background: #24272F; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.hx .screen.dk17 .bub14 .b3 i { background: #C9CCD3; }
