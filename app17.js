@@ -12,15 +12,15 @@
   const apply = () => {
     document.body.classList.toggle('dk17-tb', dark);
     const scr = document.querySelector('#scr');
-    if (scr) scr.classList.toggle('dk17', dark && !!scr.querySelector(':scope > .scroll > .pf7'));
+    if (scr) scr.classList.toggle('dk17', dark && (!!scr.querySelector(':scope > .scroll > .pf7') || !!scr.querySelector(':scope > .tb5')));
   };
   window.THEME17 = { get dark() { return dark; }, set(v) { dark = !!v; write(dark); apply(); } };
 
   const row = () => `<div class="g7"><div class="r7 dk17-row"><span class="ic7 dk17-ic" aria-hidden="true">${ph(dark ? 'moon' : 'sun', 19)}</span>
-      <div class="r7-m"><b id="dk17-l">${T('Dark theme')}</b><small id="dk17-d">${T('Tab bar and this screen, for now')}</small></div>
+      <div class="r7-m"><b id="dk17-l">${T('Dark theme')}</b><small id="dk17-d">${T('Main tabs and this screen, for now')}</small></div>
       <button type="button" class="toggle dk17-sw ${dark ? 'on' : ''}" role="switch" aria-checked="${dark}" aria-labelledby="dk17-l" aria-describedby="dk17-d" data-dk17><i></i></button></div></div>`;
   const base = E.settings.fn, baseInit = E.settings.init;
-  E.settings.d = (E.settings.d || '') + ' Appearance has a Dark theme switch (tab bar and this screen, for now).';
+  E.settings.d = (E.settings.d || '') + ' Appearance has a Dark theme switch (the five main tabs and this screen, for now).';
   E.settings.fn = () => {
     const h = base();
     const mark = '<div class="gl7">App</div>';

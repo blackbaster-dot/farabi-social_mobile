@@ -17,32 +17,32 @@
   --brand: #FF8A8F; --chip: #24272F;
   background: #0E0F13; color: #F3F4F6; color-scheme: dark;
 }
-.hx .screen.dk17, .hx .screen.dk17 > .scroll .g7, .hx .screen.dk17 > .scroll .qk7 button, .hx .screen.dk17 .c5-nav { transition: background-color .25s ease, color .25s ease; }
+.hx .screen.dk17, .hx .screen.dk17 > :not(.sh7-wrap) .g7, .hx .screen.dk17 > :not(.sh7-wrap) .qk7 button, .hx .screen.dk17 .c5-nav { transition: background-color .25s ease, color .25s ease; }
 .hx .screen.dk17 > .sb { color: #F3F4F6; background: #0E0F13; }
 .hx .screen.dk17 > .sb svg, .hx .screen.dk17 > .sb * { color: #F3F4F6; fill: currentColor; }
 .hx .screen.dk17 > .c5-nav { background: #0E0F13; border-bottom-color: rgba(255,255,255,.08); }
 .hx .screen.dk17 .c-back { color: #FF8A8F; }
 .hx .screen.dk17 > .scroll { background: #0E0F13; }
-.hx .screen.dk17 > .scroll .pf7 { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-.hx .screen.dk17 > .scroll .pf7 small { color: #A9AEB8; }
-.hx .screen.dk17 > .scroll .pf7 .on7x { box-shadow: 0 0 0 2.5px #1A1C22; }
-.hx .screen.dk17 > .scroll .qk7 button:not(.warn) { background: #1A1C22; color: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-.hx .screen.dk17 > .scroll .qk7 button .ph { color: #F3F4F6; }
-.hx .screen.dk17 > .scroll .qk7 b { background: #E5484D; color: #fff; } /* 4.6:1 white on #E5484D at 11px bold counts */
-.hx .screen.dk17 > .scroll .gl7 { color: #A9AEB8; }
-.hx .screen.dk17 > .scroll .g7 { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-.hx .screen.dk17 > .scroll .r7 { border-bottom-color: rgba(255,255,255,.07); }
-.hx .screen.dk17 > .scroll .r7:active { background: #24272F; }
-.hx .screen.dk17 > .scroll .r7-m b { color: #F3F4F6; }
-.hx .screen.dk17 > .scroll .r7-m small, .hx .screen.dk17 > .scroll .v7 { color: #A9AEB8; }
-.hx .screen.dk17 > .scroll .r7 > .ph, .hx .screen.dk17 > .scroll .r7 > svg { color: #8D929C; }
-.hx .screen.dk17 > .scroll .ic7 { background: #24272F !important; color: #E6E7EA !important; }
-.hx .screen.dk17 > .scroll .red7 .r7-m b { color: #FF8A8F; }
-.hx .screen.dk17 > .scroll .red7 .ic7 { color: #FF8A8F !important; }
-.hx .screen.dk17 > .scroll .warn7 .r7-m small { color: #FFB454; }
-.hx .screen.dk17 > .scroll .gf7 { color: #A9AEB8; }
-.hx .screen.dk17 > .scroll .toggle:not(.on) { background: #4A4E58; } /* off track 3:1 against #1A1C22 */
-.hx .screen.dk17 > .scroll .toggle.on { background: #30C26B; }
+.hx .screen.dk17 > :not(.sh7-wrap) .pf7 { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .pf7 small { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .pf7 .on7x { box-shadow: 0 0 0 2.5px #1A1C22; }
+.hx .screen.dk17 > :not(.sh7-wrap) .qk7 button:not(.warn) { background: #1A1C22; color: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .qk7 button .ph { color: #F3F4F6; }
+.hx .screen.dk17 > :not(.sh7-wrap) .qk7 b { background: #C7323A; color: #fff; } /* white on #C7323A is 5.3:1 */
+.hx .screen.dk17 > :not(.sh7-wrap) .gl7 { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .g7 { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .r7 { border-bottom-color: rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .r7:active { background: #24272F; }
+.hx .screen.dk17 > :not(.sh7-wrap) .r7-m b { color: #F3F4F6; }
+.hx .screen.dk17 > :not(.sh7-wrap) .r7-m small, .hx .screen.dk17 > :not(.sh7-wrap) .v7 { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .r7 > .ph, .hx .screen.dk17 > :not(.sh7-wrap) .r7 > svg { color: #8D929C; }
+.hx .screen.dk17 > :not(.sh7-wrap) .ic7 { background: #24272F !important; color: #E6E7EA !important; }
+.hx .screen.dk17 > :not(.sh7-wrap) .red7 .r7-m b { color: #FF8A8F; }
+.hx .screen.dk17 > :not(.sh7-wrap) .red7 .ic7 { color: #FF8A8F !important; }
+.hx .screen.dk17 > :not(.sh7-wrap) .warn7 .r7-m small { color: #FFB454; }
+.hx .screen.dk17 > :not(.sh7-wrap) .gf7 { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .toggle:not(.on) { background: #4A4E58; } /* off track 3:1 against #1A1C22 */
+.hx .screen.dk17 > :not(.sh7-wrap) .toggle.on { background: #30C26B; }
 .hx .screen.dk17 .home-ind { background: rgba(255,255,255,.55); }
 .hx .screen.dk17 .lab-toast { background: #F3F4F6; color: #0E0F13; }
 .hx .screen.dk17 .ptr14 { color: #F3F4F6; }
@@ -60,6 +60,63 @@ body.dk17-tb .hx .tb5::after { background: radial-gradient(120% 70% at 30% 0%, r
 body.dk17-tb .hx .tb5-t { color: #C9CCD3; }              /* 10:1 on the bar */
 body.dk17-tb .hx .tb5-t.on { color: #FF8A8F; }           /* 6.4:1 on the active pill */
 body.dk17-tb .hx .tb5-ind { background: linear-gradient(180deg, rgba(255,138,143,.20), rgba(255,138,143,.13)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 .5px rgba(255,138,143,.25); }
-body.dk17-tb .hx .tb5-t b { background: #E5484D; color: #fff; box-shadow: 0 0 0 2px #1C1E24; }
+body.dk17-tb .hx .tb5-t b { background: #C7323A; color: #fff; box-shadow: 0 0 0 2px #1C1E24; }
 @media (forced-colors: active) { body.dk17-tb .hx .tb5-t.on { outline: 2px solid CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .hx .screen.dk17, .hx .screen.dk17 * { transition: none !important; } }
+
+/* ---------- v1.29: the five main tabs in dark ---------- */
+.hx .screen.dk17 > .i-nav { background: #0E0F13; border-bottom-color: rgba(255,255,255,.08); }
+.hx .screen.dk17 > .i-nav, .hx .screen.dk17 > .i-nav .nt10 { color: #F3F4F6; }
+.hx .screen.dk17 > .i-nav .scope5 { color: #A9AEB8; }
+.hx .screen.dk17 > .i-nav .me { box-shadow: 0 0 0 2px #0E0F13; }
+.hx .screen.dk17 .on7, .hx .screen.dk17 .on7x { box-shadow: 0 0 0 2px #0E0F13; }
+/* search, segmented control, chips */
+.hx .screen.dk17 > :not(.sh7-wrap) .i-search, .hx .screen.dk17 > :not(.sh7-wrap) .sr7 { background: #1A1C22; color: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .i-search input::placeholder, .hx .screen.dk17 > :not(.sh7-wrap) .sr7 input::placeholder { color: #8D929C; }
+.hx .screen.dk17 > :not(.sh7-wrap) .i-search input, .hx .screen.dk17 > :not(.sh7-wrap) .sr7 input { color: #F3F4F6; }
+.hx .screen.dk17 > :not(.sh7-wrap) .i-search .ph, .hx .screen.dk17 > :not(.sh7-wrap) .i-search button { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .seg5 { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.hx .screen.dk17 > :not(.sh7-wrap) .seg5 button { color: #C9CCD3; }
+.hx .screen.dk17 > :not(.sh7-wrap) .seg5 button b { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .seg5 button.on { background: #2C2F37; color: #F3F4F6; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.hx .screen.dk17 > :not(.sh7-wrap) .seg5 button.on b { color: #FF8A8F; }
+.hx .screen.dk17 > :not(.sh7-wrap) .chip { background: #1A1C22; color: #E6E7EA; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .chip b { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .chip.on { background: #F3F4F6; color: #0E0F13; box-shadow: none; }
+.hx .screen.dk17 > :not(.sh7-wrap) .chip.on b { color: #4A4E58; }
+/* inbox and contacts rows */
+.hx .screen.dk17 > :not(.sh7-wrap) .pv em { color: #C9CCD3; }
+.hx .screen.dk17 > :not(.sh7-wrap) .unread { background: #C7323A; color: #fff; }
+.hx .screen.dk17 > :not(.sh7-wrap) .lh5 { background: rgba(14,15,19,.94); color: #A9AEB8; }
+.hx .screen.dk17 .az5 span[data-az2] { color: #FF8A8F; }
+.hx .screen.dk17 .az5.drag { background: rgba(255,255,255,.08); }
+.hx .screen.dk17 > :not(.sh7-wrap) .ava.av-img { background: #2C2F37; }
+.hx .screen.dk17 > :not(.sh7-wrap) .chb { box-shadow: 0 0 0 2px #0E0F13; }
+/* cards used on Campaigns, Automations and Insights */
+.hx .screen.dk17 > :not(.sh7-wrap) .card6, .hx .screen.dk17 > :not(.sh7-wrap) .tl6-c { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); color: #F3F4F6; }
+.hx .screen.dk17 > :not(.sh7-wrap) .card6 small, .hx .screen.dk17 > :not(.sh7-wrap) .card6-h small { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .tl6-dot { background: #0E0F13; }
+.hx .screen.dk17 > :not(.sh7-wrap) code { background: #24272F; color: #E6E7EA; }
+.hx .screen.dk17 > :not(.sh7-wrap) .tl6-n em { color: #FF8A8F; }
+.hx .screen.dk17 > :not(.sh7-wrap) .new6 { background: #2A1A1D; box-shadow: inset 0 0 0 1px rgba(255,138,143,.22); }
+.hx .screen.dk17 > :not(.sh7-wrap) .new6 small { color: #D9B5B8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .new6-ic { background: #C7323A; color: #fff; }
+.hx .screen.dk17 > :not(.sh7-wrap) .alert6 { background: #2B2113; color: #FFC979; box-shadow: inset 0 0 0 1px rgba(255,180,84,.2); }
+.hx .screen.dk17 > :not(.sh7-wrap) .alert6 b { color: #FFD9A1; }
+.hx .screen.dk17 > :not(.sh7-wrap) .alert6 small { color: #FFC979; }
+.hx .screen.dk17 > :not(.sh7-wrap) .nd6 { background: #24272F; color: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.hx .screen.dk17 > :not(.sh7-wrap) .nd6 small { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .nd6.chn.on { background: #2A1A1D; box-shadow: inset 0 0 0 1.5px #FF8A8F; }
+.hx .screen.dk17 > :not(.sh7-wrap) .nd6.chn.on small { color: #FF8A8F; }
+.hx .screen.dk17 > :not(.sh7-wrap) .nd6.inbox { background: #2C2F37; color: #F3F4F6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 8px 20px rgba(0,0,0,.4); }
+.hx .screen.dk17 > :not(.sh7-wrap) .nd6.inbox small { color: #A9AEB8; }
+.hx .screen.dk17 > :not(.sh7-wrap) .flow6 path { stroke: #4A4E58; }
+.hx .screen.dk17 > :not(.sh7-wrap) .agent6 { background: #1A1C22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.hx .screen.dk17 > :not(.sh7-wrap) .rn7 button { background: #1A1C22; color: #E6E7EA; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.hx .screen.dk17 > :not(.sh7-wrap) .rn7 button.on { background: #F3F4F6; color: #0E0F13; box-shadow: none; }
+.hx .screen.dk17 > :not(.sh7-wrap) .rf7 button { color: #F3F4F6; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+.hx .screen.dk17 > :not(.sh7-wrap) .wk6-b { background: #2C2F37; }
+.hx .screen.dk17 > :not(.sh7-wrap) .mir6::after { background: rgba(255,255,255,.14); }
+.hx .screen.dk17 > :not(.sh7-wrap) .wf6 i, .hx .screen.dk17 > :not(.sh7-wrap) .gauge6 { filter: none; }
+/* filled brand badges keep white text at 5.3:1 */
+.hx .screen.dk17 > :not(.sh7-wrap) .ub, .hx .screen.dk17 > :not(.sh7-wrap) .i-tab b, .hx .screen.dk17 > :not(.sh7-wrap) .a-tab b, .hx .screen.dk17 > :not(.sh7-wrap) .go15, .hx .screen.dk17 > :not(.sh7-wrap) .go16 { background: #C7323A; color: #fff; }
