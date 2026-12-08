@@ -126,10 +126,6 @@
       <div class="alert6" data-open="agent">${ph('lightning', 18, true)}<div><b>AI agent paused once this month</b><small>OpenAI usage limit reached, so 1 chat went to your team.</small></div>${ph('caret-right', 14)}</div>
       <div class="card6"><div class="card6-h"><b>Routing map</b><small>Tap a channel to turn its bot on or off</small></div>${flow()}</div>
       <div class="g7 au7"><div class="r7" data-open="flow"><span class="ic7" style="color:var(--text);background:#F4F3F5">${ph('flow-arrow', 19)}</span><div class="r7-m"><b>Conversation flow</b><small>12 steps: welcome, menu, booking, details</small></div>${ph('caret-right', 15)}</div><div class="r7" data-open="behav"><span class="ic7" style="color:var(--text);background:#F4F3F5">${ph('sliders-horizontal', 19)}</span><div class="r7-m"><b>Behaviors</b><small>Idle chats, routing, wrong entry, rating</small></div>${ph('caret-right', 15)}</div></div>
-      <div class="card6"><div class="card6-h"><b>Auto-assign new chats</b><small>Send new chats to the AI agent instead of the menu bot</small></div>
-        <div class="rd15" data-mode>${Object.entries(MODES).map(([k, [l, d]]) => `<button class="${A.mode === k ? 'on' : ''}" data-v="${k}"><i></i><span><b>${l}</b><small>${d}</small></span></button>`).join('')}</div>
-        <div class="chs15"><span>Channels</span><div data-aich>${[['wa', 'WhatsApp'], ['fb', 'Facebook'], ['ig', 'Instagram'], ['web', 'Web chat']].map(([k, l]) => `<button class="${A.ch[k] ? 'on' : ''}" data-v="${k}"><i>${ph('check', 12)}</i>${l}</button>`).join('')}</div><small>Auto-assign only works on these channels. You can still assign a chat to the AI by hand on any channel.</small></div>
-        <p class="mode6-d">Applies to new conversations only, and only on channels where the bot is on.</p></div>
       <div class="agent6" data-open="agent">
         <div class="orb6"><i></i></div>
         <div class="agent6-m"><b dir="rtl">مساعد خدمة العملاء</b><small>AI agent · <span class="live6"><i></i>Live</span></small></div>
