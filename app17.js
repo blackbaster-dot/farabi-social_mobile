@@ -8,11 +8,14 @@
   const read = () => { try { return localStorage.getItem(KEY) === 'dark'; } catch (e) { return false; } };
   const write = v => { try { localStorage.setItem(KEY, v ? 'dark' : 'light'); } catch (e) {} };
   const T = s => (window.I18N ? I18N.t(s) : s);
-  let dark = read();
+  let dark = read(), lastBars = null;
   const apply = () => {
     document.body.classList.toggle('dk17-tb', dark);
     const scr = document.querySelector('#scr');
     if (scr) scr.classList.toggle('dk17', dark && (!!scr.querySelector(':scope > .scroll > .pf7') || !!scr.querySelector(':scope > .tb5')));
+    // Android app: match the phone's status bar and navigation bar to the screen
+    const isDark = !!(scr && scr.classList.contains('dk17'));
+    if (isDark !== lastBars) { lastBars = isDark; try { window.Native && window.Native.setLight(!isDark); } catch (e) {} }
   };
   window.THEME17 = { get dark() { return dark; }, set(v) { dark = !!v; write(dark); apply(); } };
 
