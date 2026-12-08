@@ -54,14 +54,17 @@
     : '';
 
   E.newtpl = { t: 'New template', g: 'Settings & account', p: 'templates', d: 'Full page form (web: Add Template). Name, category and language, then header, body with bold/italic and {{1}} variables, footer and buttons. The WhatsApp preview at the top updates as you type. Submit sends it to Meta for review and it shows as Pending.',
-    fn: () => { S = D(); return `${statusBar()}
-      <div class="b6-nav"><button class="b6-x" data-back>${ph('x', 20)}</button><b class="nt7">New template</b><span class="b6-save" data-submit11>Submit</span></div>
+    fn: () => { const ed = window.TPL_EDIT; S = D();
+      if (ed) { const t = (window.TPLS7 || []).find(x => x.k === ed.k); if (t) Object.assign(S, { name: ed.copy ? t.k + '_copy' : t.k, cat: t.cat === 'Authentication' ? 'Authentication' : t.cat, lang: t.lang === 'Arabic' ? 'Arabic' : 'English', head: t.h ? 'text' : (t.img ? 'image' : 'none'), htext: t.h || '', body: t.b || '', foot: t.f || '' }); }
+      const title = ed ? (ed.copy ? 'Duplicate template' : 'Edit template') : 'New template';
+      return `${statusBar()}
+      <div class="b6-nav"><button class="b6-x" data-back>${ph('x', 20)}</button><b class="nt7">${title}</b><span class="b6-save" data-submit11>Submit</span></div>
       <div class="scroll fm7 nt11w">
         <div class="bp8 pv11"><div class="bp8-h">${ph('whatsapp-logo', 15, true)}<b>Preview</b><em class="cat11" data-cat>${S.cat}</em><span data-lng>${S.lang === 'Arabic' ? 'AR' : 'EN'}</span></div><div class="bp8-b" data-prev data-noi18n>${preview()}</div></div>
 
         <div class="gl7">Template information</div>
         <div class="cd11">
-          <label class="f7"><span>Name <em>*</em></span><input data-k="name" placeholder="appointment_reminder" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false"><small>Lowercase letters, numbers and underscores</small></label>
+          <label class="f7"><span>Name <em>*</em></span><input data-k="name" value="${esc(S.name)}" ${window.TPL_EDIT && !window.TPL_EDIT.copy ? 'readonly' : ''} placeholder="appointment_reminder" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false"><small>Lowercase letters, numbers and underscores</small></label>
           <div class="f7"><span>Category</span>${seg('cat11', [['Marketing', 'Marketing'], ['Utility', 'Utility'], ['Authentication', 'Login code']], S.cat)}</div>
           <div class="f7"><span>Language</span>${seg('lang11', [['English', 'English'], ['Arabic', 'العربية']], S.lang)}</div>
         </div>
@@ -71,16 +74,16 @@
           <div data-headf>${headField()}</div>
         </div>
 
-        <div class="cd11">${lbl('Body', false, count(0, 1024))}
+        <div class="cd11">${lbl('Body', false, count(S.body.length, 1024))}
           <div class="tb11" role="toolbar">
             <button type="button" data-wrap="*" aria-label="Bold"><b>B</b></button><button type="button" data-wrap="_" aria-label="Italic"><i>I</i></button><button type="button" data-wrap="~" aria-label="Strikethrough"><s>S</s></button><button type="button" data-wrap="\`\`\`" aria-label="Monospace" class="mono">&lt;/&gt;</button>
             <span class="sep11"></span><button type="button" class="var11" data-var11>${ph('hash', 14)} Variable</button>
           </div>
-          <label class="f7 tf11"><textarea data-k="body" rows="6" maxlength="1024" placeholder="Enter the body text of your message…" dir="auto"></textarea><small>Use {{1}}, {{2}} for details that change, like the patient's name or the date</small></label>
+          <label class="f7 tf11"><textarea data-k="body" rows="6" maxlength="1024" placeholder="Enter the body text of your message…" dir="auto">${esc(S.body)}</textarea><small>Use {{1}}, {{2}} for details that change, like the patient's name or the date</small></label>
         </div>
 
-        <div class="cd11">${lbl('Footer', true, count(0, 60))}
-          <label class="f7 tf11"><input data-k="foot" maxlength="60" placeholder="Add a short footer note" dir="auto"></label>
+        <div class="cd11">${lbl('Footer', true, count(S.foot.length, 60))}
+          <label class="f7 tf11"><input data-k="foot" maxlength="60" value="${esc(S.foot)}" placeholder="Add a short footer note" dir="auto"></label>
         </div>
 
         <div class="cd11">${lbl('Buttons', true)}
@@ -92,6 +95,7 @@
         <div style="height:40px"></div>
       </div><div class="home-ind"></div>`; },
     init: (scr, signal) => {
+      signal.addEventListener('abort', () => { window.TPL_EDIT = null; });
       const $ = s => scr.querySelector(s);
       const pv = () => { $('[data-prev]').innerHTML = preview(); $('[data-cat]').textContent = T(S.cat); $('[data-lng]').textContent = ar() ? 'AR' : 'EN'; };
       const ctr = (el, max) => { const c = el.closest('.cd11').querySelector('[data-ct]'); if (c) { c.textContent = `${el.value.length}/${max}`; c.classList.toggle('over', el.value.length > max); } };
@@ -138,7 +142,9 @@
           const nm = $('[data-k=name]');
           if (!S.name) { nm.closest('.f7').classList.add('bad11'); nm.focus(); toast(T('Give the template a name')); return; }
           if (!S.body.trim()) { body.closest('.f7').classList.add('bad11'); body.focus(); toast(T('Write the message body')); return; }
-          if (window.TPLS7 && !TPLS7.some(x => x.k === S.name)) TPLS7.unshift({ k: S.name, cat: S.cat, lang: S.lang, st: 'Pending', h: S.head === 'text' ? S.htext : '', b: S.body, used: 0, rtl: ar() });
+          const ex = window.TPLS7 && TPLS7.find(x => x.k === S.name), v = { k: S.name, cat: S.cat, lang: S.lang, st: 'Pending', h: S.head === 'text' ? S.htext : '', b: S.body, f: S.foot, rtl: ar() };
+          if (ex) Object.assign(ex, v); else if (window.TPLS7) TPLS7.unshift(Object.assign(v, { used: 0 }));
+          window.TPL_EDIT = null;
           toast(T('Sent to Meta for review'));
           APP.goBack();
         }
