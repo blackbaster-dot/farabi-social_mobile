@@ -33,12 +33,27 @@
     ['testchat', 'chat-circle-dots', 'Test chat', () => 'Talk to the agent as a customer would'],
     ['rep-ai', 'chart-line-up', 'AI reports', () => 'Chats, handoffs, bookings and spam'],
   ];
-  E.agent = { t: 'AI agent', g: 'Automations', p: 'automations', d: 'The AI agent as on the web: name, Live and Unpublish, a few numbers, then every section of the agent: Profile, Agent, Rules, Knowledge base, Escalations, Follow-up, Test chat and AI reports.',
+  const CARDS15 = () => [
+    ['agentprofile', 'user', 'Profile', `Instructions · Auto-assign ${MODES()[A().mode][0]}`],
+    ['agentcaps', 'puzzle-piece', 'Agent', `${Object.values(ST.caps).filter(Boolean).length} of ${Object.keys(ST.caps).length} abilities on`],
+    ['rules', 'list-bullets', 'Rules', `${RULES.length} rules · spam, guardrails`],
+    ['knowledge', 'address-book', 'Knowledge base', '160 answers in 7 topics'],
+    ['escal', 'headset', 'Escalations', `${ESC.length} rules · ${ST.defTeam}`],
+    ['followup', 'clock', 'Follow-up', ST.fuOn ? `Reminder after ${ST.fuMin} min` : 'Reminder off'],
+    ['rep-ai', 'chart-line-up', 'AI reports', 'Chats, handoffs, bookings'],
+  ];
+  E.agent = { t: 'AI agent', g: 'Automations', p: 'automations', d: 'The AI agent: name, Live and Unpublish, a few numbers and why it handed off, then every section of the agent as cards you swipe sideways: Profile, Agent, Rules, Knowledge base, Escalations, Follow-up and AI reports. Try it opens the test chat.',
     fn: () => `${nav('Automations', `<button class="edit5 red6" data-sheet="unpublish">Unpublish</button>`)}
       <div class="scroll">
-        <div class="ag15"><span class="ag15-ic">${ph('sparkle', 24, true)}</span><div><h1 dir="rtl">${NAME}</h1><p><span class="live6"><i></i>Live</span> One AI agent that answers chats and hands off to your team.</p></div></div>
+        <div class="ag6-hero"><div class="orb6 lg"><i></i></div><h1 dir="rtl">${NAME}</h1><p><span class="live6"><i></i>Live</span> on 4 channels · answers in Arabic and English</p></div>
         <div class="ag6-stats"><div><b class="tnum">2</b><small>AI chats</small></div><div><b class="tnum">1</b><small>Solved alone</small></div><div><b class="tnum">1</b><small>Handed off</small></div><div><b class="tnum">2</b><small>Follow-ups</small></div></div>
-        <div class="g7 ag15-l">${SECTIONS.map(([id, i, t, s]) => row({ i: ic(i), t, s: s(), open: id })).join('')}</div>
+        <div class="sec6"><h3>Why it handed off</h3></div>
+        <div class="why6"><div class="why6-r"><span>OpenAI usage limit reached</span><b>1</b></div><div class="why6-b"><i style="width:100%"></i></div><button data-sheet="integ" data-arg="openai">Check the OpenAI plan ${ph('caret-right', 12)}</button></div>
+        <div class="sec6"><h3>Set up the agent</h3></div>
+        <div class="hs kn6 kn15">${CARDS15().map(([id, i, t, s]) => `<div class="kn6-c" data-open="${id}"><span>${ph(i, 20)}</span><b>${t}</b><small>${s}</small></div>`).join('')}</div>
+        <div class="sec6"><h3>Try it</h3></div>
+        <div class="try6"><div class="try6-q" dir="rtl">كم سعر الفينير؟</div><div class="try6-a" dir="rtl">${ph('sparkle', 12, true)} سعر الفينير 1000 ريال للسن. تحب أحجز لك موعد استشارة؟</div>
+          <button data-open="testchat">Open a test chat ${ph('caret-right', 12)}</button></div>
         <div style="height:40px"></div>
       </div><div class="home-ind"></div>` };
 

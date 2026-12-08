@@ -121,3 +121,5 @@
 .hx .tp16-a button.del { color: #D12F35; }
 .hx .spin16 svg { animation: spin16 .8s linear infinite; }
 @keyframes spin16 { to { transform: rotate(360deg); } }
+.hx .kn15 .kn6-c { align-content: start; grid-template-rows: auto auto 1fr; min-height: 128px; }
+.hx .kn15 .kn6-c span { margin-bottom: 8px; }
