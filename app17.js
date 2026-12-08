@@ -13,9 +13,9 @@
     document.body.classList.toggle('dk17-tb', dark);
     const scr = document.querySelector('#scr');
     if (scr) scr.classList.toggle('dk17', dark && (!!scr.querySelector(':scope > .scroll > .pf7') || !!scr.querySelector(':scope > .tb5')));
-    // Android app: match the phone's status bar and navigation bar to the screen
+    // Android app (v1.32 APK and later): match the phone's status bar and navigation bar to the screen
     const isDark = !!(scr && scr.classList.contains('dk17'));
-    if (isDark !== lastBars) { lastBars = isDark; try { window.Native && window.Native.setLight(!isDark); } catch (e) {} }
+    if (isDark !== lastBars) { lastBars = isDark; try { if (window.Native && typeof window.Native.setBars === 'function') window.Native.setBars(isDark); } catch (e) {} }
   };
   window.THEME17 = { get dark() { return dark; }, set(v) { dark = !!v; write(dark); apply(); } };
 

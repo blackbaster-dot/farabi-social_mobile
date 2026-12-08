@@ -20,7 +20,7 @@ grep -q VIBRATE "$SRC/AndroidManifest.xml" || sed -i 's#<application #<uses-perm
 sed -i 's#https://frabjous-peony-c7ee99.netlify.app/mobile.html?sb=#file:///android_asset/www/mobile.html?sb=#' "$SRC/smali/com/farabi/social/MainActivity.smali"
 grep -q "android_asset/www/mobile.html?sb=" "$SRC/smali/com/farabi/social/MainActivity.smali"
 rm -rf "$SRC/assets/www" && mkdir -p "$SRC/assets/www"
-cp -r "$WEB"/{mobile.html,version.js,app.js,ph-icons.js,chat-lab.js,app5.js,app6.js,app6.css,app7.js,app7.css,app8.css,app9.js,app9.css,farabi-logo.png,ar-dict.js,i18n.js,app10.css,app11.css,app11.js,app12.css,app12.js,app13.css,app13.js,app14.css,app14.js,app15.css,app15.js,app16.css,app16.js,app17.css,app17.js,styles.css,home-lab.css,chat-lab.css,app5.css,fonts.css,fonts,avatars,avatars.js,icon-192.png} "$SRC/assets/www/"
+cp -r "$WEB"/{mobile.html,version.js,app.js,ph-icons.js,chat-lab.js,app5.js,app6.js,app6.css,app7.js,app7.css,app8.css,app9.js,app9.css,farabi-logo.png,ar-dict.js,i18n.js,app10.css,app11.css,app11.js,app12.css,app12.js,app13.css,app13.js,app14.css,app14.js,app15.css,app15.js,app16.css,app16.js,app17.css,app17.js,app18.css,app18.js,styles.css,home-lab.css,chat-lab.css,app5.css,fonts.css,fonts,avatars,avatars.js,icon-192.png} "$SRC/assets/www/"
 W="$SRC/assets/www/mobile.html"
 # no tracking or update checks in this offline build; add the flow gate after app5.js
 python3 - "$W" <<'PY'

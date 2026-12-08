@@ -134,9 +134,11 @@
       const stacked = !!SHO;
       if (SHO) { SHO.el.remove(); } else { history.pushState({ sheet: 1 }, '', location.hash); }
       const el = document.createElement('div'); el.className = 'sh7-wrap' + (stacked ? ' swap' : '');
-      el.innerHTML = `<div class="sh7-bk" data-shx></div><div class="sh7 ${def.danger ? 'danger' : ''}" role="dialog"><div class="sh7-g"><i></i></div>
-        ${def.t || def.s ? `<div class="sh7-h"><div><b>${def.t || ''}</b>${def.s ? `<small>${def.s}</small>` : ''}</div><button class="sh7-x" data-shx aria-label="Close">${ph('x', 16)}</button></div>` : `<button class="sh7-x abs" data-shx aria-label="Close">${ph('x', 16)}</button>`}
-        <div class="sh7-b">${def.body || ''}</div>${def.foot ? `<div class="sh7-f">${def.foot}</div>` : ''}</div>`;
+      const hid = 'sh7t' + Date.now(), body = (def.body || '').trim();
+      const icon = def.ic ? `<span class="sh18-ic ${def.tone || ''}" aria-hidden="true">${ph(def.ic, def.confirm ? 28 : 22)}</span>` : '';
+      el.innerHTML = `<div class="sh7-bk" data-shx></div><div class="sh7 ${def.danger ? 'danger' : ''} ${def.confirm ? 'confirm18' : ''} ${icon ? 'has18' : ''}" role="${def.confirm ? 'alertdialog' : 'dialog'}" aria-modal="true" ${def.t ? `aria-labelledby="${hid}"` : ''} ${def.s ? `aria-describedby="${hid}d"` : ''}><div class="sh7-g"><i></i></div>
+        ${def.t || def.s ? `<div class="sh7-h"><div>${icon}<b id="${hid}">${def.t || ''}</b>${def.s ? `<small id="${hid}d">${def.s}</small>` : ''}</div><button class="sh7-x" data-shx aria-label="Close">${ph('x', 16)}</button></div>` : `<button class="sh7-x abs" data-shx aria-label="Close">${ph('x', 16)}</button>`}
+        ${body ? `<div class="sh7-b">${body}</div>` : ''}${def.foot ? `<div class="sh7-f">${def.foot}</div>` : ''}</div>`;
       scr.appendChild(el); SHO = { el, def, name, arg };
       if (def.init) def.init(el, () => SHEET.close());
       dragClose(el);
