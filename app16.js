@@ -37,7 +37,7 @@
     { n: 'Khalid Omar', e: 'khalid@farabiclinics.com', r: 'User', on: false, tm: [], at: '4 Aug 2026, 10:00', st: 'inactive' },
     { n: 'Hind Alsubaie', e: 'hind@farabiclinics.com', r: 'User', on: false, tm: ['Support'], at: '12 Aug 2026, 15:45', st: 'inactive' },
   ];
-  const UF = { tab: 'active', q: '', role: 'all', status: 'all', team: 'all' };
+  const UF = window.UF16 = { tab: 'active', q: '', role: 'all', status: 'all', team: 'all' };
   const cnt = s => U16.filter(u => u.st === s).length;
   const uList = () => { const q = UF.q.toLowerCase();
     return U16.map((u, i) => [u, i]).filter(([u]) => u.st === UF.tab && (UF.role === 'all' || u.r === UF.role) && (UF.status === 'all' || (UF.status === 'online') === u.on) && (UF.team === 'all' || (UF.team === 'none' ? !u.tm.length : u.tm.includes(UF.team))) && (!q || (u.n + ' ' + u.e).toLowerCase().includes(q))); };
@@ -176,7 +176,7 @@
    { k: 'test_image', cat: 'Marketing', lang: 'English', st: 'Approved', img: true, b: 'Smile brighter this season ✨ Book your whitening session at Farabi Clinics.', used: 1 },
    { k: 'test', cat: 'Marketing', lang: 'English', st: 'Pending', b: 'This is a test message from Farabi Clinics.', used: 0 }].forEach(t => { if (!TP.some(x => x.k === t.k)) TP.push(t); });
   const code = l => ({ English: 'EN', 'English (US)': 'EN_US', Arabic: 'AR' }[l] || l);
-  const TF = { q: '', lang: 'all', st: 'all', cat: 'all' };
+  const TF = window.TF16 = { q: '', lang: 'all', st: 'all', cat: 'all' };
   const tList = () => { const q = TF.q.toLowerCase(); return TP.map((t, i) => [t, i]).filter(([t]) => (TF.lang === 'all' || code(t.lang).startsWith(TF.lang)) && (TF.st === 'all' || t.st === TF.st) && (TF.cat === 'all' || t.cat === TF.cat) && (!q || (t.k + ' ' + t.b).toLowerCase().includes(q))); };
   const tRow = ([t, i]) => `<div class="tp16"><div class="tp16-h"><span class="tp16-ic">${ph('file-text', 18)}</span><div class="tp16-m"><b>${esc(t.k)}</b><small><span>${code(t.lang)}</span><span class="st16 ${t.st.toLowerCase()}"><i></i>${T(t.st)}</span><span>${T(t.cat)}</span></small></div></div>
       <p ${t.rtl ? 'dir="rtl"' : 'dir="auto"'}>${esc(t.b)}</p>${t.why ? `<div class="why16">${ph('warning', 14)} ${esc(t.why)}</div>` : ''}

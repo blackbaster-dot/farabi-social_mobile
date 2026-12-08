@@ -7,6 +7,7 @@
   // fill a field so the static snapshot keeps the text (innerHTML does not carry typed values)
   const fill = (scr, sel, v) => { const e = scr.querySelector(sel); if (!e) return; e.value = v; if (e.tagName === 'TEXTAREA') e.textContent = v; else e.setAttribute('value', v); e.dispatchEvent(new Event('input', { bubbles: true })); };
   const P = fn => fn; // readability for post hooks
+  const D = (id, label) => ({ id, label, dark: 1, pre: () => window.THEME17 && THEME17.set(true) });
   const SETS = {
     inbox: ['Login, Inbox & Chat', [S('login', 'Login'),
       S('reset', 'Reset password · email', () => { window.RP12 = { email: 'sara.ahmed@farabiclinics.com' }; }, null, null, P(scr => fill(scr, '[data-f=email] input', 'sara.ahmed@farabiclinics.com'))),
@@ -23,16 +24,17 @@
         const inner = sc.firstElementChild; if (inner) { const y = sc.scrollTop; sc.scrollTop = 0; sc.querySelectorAll(':scope > *').forEach(c => c.style.transform = `translateY(${-y}px)`); } })), S('contacts', 'Contacts · sort', null, 'csort'), S('contacts', 'Contacts · export', null, 'cexport'), S('contact', 'Contact'), S('contact', 'Contact · delete', null, 'delcontact'), S('addcontact', 'Add contact'), S('editcontact', 'Edit contact'), S('import', 'Import contacts')]],
     campaigns: ['Campaigns', [S('campaigns', 'Campaigns'), S('campaigns', 'Campaigns · find', null, 'cfilter'), S('campaign', 'Campaign details'), S('campaign', 'Campaign · template', null, 'viewtpl', 'hello_world'), S('builder', 'New campaign', null, null, null, P(scr => fill(scr, '[data-cname]', 'Eid whitening offer')))]],
     automations: ['Automations & AI agent', [S('automations', 'Automations'), S('flow', 'Conversation flow'), S('flowstep', 'Flow step · Main menu', () => { ST7.step = 1; }), S('flowstep', 'Flow step · Phone', () => { ST7.step = 9; }), S('behav', 'Behaviors'), S('behavior', 'Behavior · Routing message', () => { ST7.beh = 1; }), S('behavior', 'Behavior · Rating', () => { ST7.beh = 5; }),
-      S('agent', 'AI agent'), S('agentprofile', 'Agent profile'), S('rules', 'Rules'), S('knowledge', 'Knowledge base'), S('escal', 'Escalations'), S('followup', 'Follow-up'), S('testchat', 'Test chat')]],
+      S('agent', 'AI agent'), S('agent', 'AI agent · unpublish', null, 'unpublish'), S('agentprofile', 'Agent profile'), S('agentcaps', 'Agent capabilities'), S('rules', 'Rules'), S('rule', 'Rule'), S('rules', 'Rules · delete', null, 'rdel15'), S('knowledge', 'Knowledge base'), S('kbedit', 'Edit answer'), S('knowledge', 'Knowledge base · applies to', null, 'kbscope'), S('escal', 'Escalations'), S('escrule', 'Escalation rule'), S('followup', 'Follow-up'), S('testchat', 'Test chat'), S('testchat', 'Test chat · actions', null, 'tcact')]],
     insights: ['Insights & reports', [S('insights', 'Insights'), S('insights', 'Insights · date range', null, 'range'), S('rep-camp', 'Campaign reports'), S('rep-cont', 'Contact reports'), S('rep-cons', 'Consumption'), S('rep-ai', 'AI agent reports')]],
     settings: ['Settings', [S('settings', 'Settings'), S('settings', 'Settings · status', null, 'status'),
       S('reviews', 'Reviews', () => { Object.assign(RVF13, { tab: 'none', q: '', loc: 'all', star: 'all', sort: 'new', text: false }); }), S('reviews', 'Reviews · location', null, 'rvloc'), S('reviews', 'Reviews · stars', null, 'rvstar'),
       S('review', 'Review · reply', () => { RV13.cur = 1; }, null, null, P(scr => { const t = scr.querySelector('[data-rvtxt]'); if (t) { t.value = 'نعتذر عن تجربتك ونقدّر ملاحظتك. نرجو التواصل معنا على الواتساب لنتابع الموضوع.'; t.textContent = t.value; } const b = scr.querySelector('[data-rvpost]'); if (b) b.disabled = false; })),
       S('review', 'Review · replied', () => { RV13.cur = 4; }), S('review', 'Review · delete reply', () => { RV13.cur = 4; }, 'rvdel'),
-      S('appupdate', 'App update'), S('notifs', 'Activity'), S('general', 'General'), S('billing', 'Billing'), S('users', 'Users'), S('users', 'Users · invite', null, 'invite'), S('teams', 'Teams'),
-      S('templates', 'Templates'),
+      S('appupdate', 'App update'), S('notifs', 'Activity'), S('general', 'General'), S('billing', 'Billing'), S('settings', 'Settings · sign out', null, 'signout'), S('users', 'Users', () => { Object.assign(UF16, { tab: 'active', role: 'all', status: 'all', team: 'all', q: '' }); }), S('users', 'Users · inactive', () => { UF16.tab = 'inactive'; }), S('users', 'Users · pending', () => { UF16.tab = 'pending'; }), S('users', 'Users · role filter', () => { UF16.tab = 'active'; }, 'uf16', 'role'), S('users', 'Users · invite', null, 'invite'), S('useredit', 'User · edit', () => { window.U16cur = 5; }), S('teams', 'Teams'), S('teams', 'Teams · new team', null, 'newteam'), S('team16', 'Team settings', () => { window.T16cur = 0; }), S('team16', 'Team settings · working hours', () => { window.T16cur = 0; }, null, null, P(scr => { const sc = scr.querySelector('.scroll'); const y = sc.scrollHeight - sc.clientHeight; sc.querySelectorAll(':scope > *').forEach(c => c.style.transform = `translateY(${-y}px)`); })),
+      S('templates', 'Templates'), S('templates', 'Templates · category', null, 'tf16', 'cat'), S('templates', 'Templates · delete', null, 'tpdel16', '0'), S('newtpl', 'Template · edit', () => { window.TPL_EDIT = { k: 'hello_world' }; }),
       S('newtpl', 'New template', null, null, null, P(scr => { fill(scr, '[data-k=name]', 'eid_offer'); scr.querySelector('[data-sel=head11] [data-v=image]').click(); fill(scr, '[data-k=body]', 'Hello {{1}}, enjoy *20% off* teeth cleaning this Eid at _Farabi Clinics_.'); fill(scr, '[data-k=foot]', 'Reply STOP to opt out'); scr.querySelector('[data-sel=btn11] [data-v=quick]').click(); fill(scr, '[data-qr="0"]', 'Book now'); })),
       S('quickreplies', 'Quick replies'), S('topics', 'Topics'), S('channels', 'Channels'), S('webchat', 'Web chat'), S('integrations', 'Integrations'), S('account', 'Account'), S('notifset', 'Notifications')]],
+    dark: ['Dark theme', [D('inbox', 'Inbox · dark'), D('contacts', 'Contacts · dark'), D('campaigns', 'Campaigns · dark'), D('automations', 'Automations · dark'), D('insights', 'Insights · dark'), D('settings', 'Profile · dark')]],
     key: ['Key screens', [S('login', 'Login'), S('inbox', 'Inbox'), S('chat', 'Conversation'), S('contacts', 'Contacts'), S('contact', 'Contact'), S('campaigns', 'Campaigns'), S('automations', 'Automations'), S('flow', 'Conversation flow'), S('behav', 'Behaviors'), S('insights', 'Insights'), S('settings', 'Settings'), S('inbox', 'Inbox · team picker', null, 'scope')]],
   };
   // "all": every section on one page, each under its own heading
@@ -58,7 +60,8 @@
       await sleep(80);
       if (f.post) { try { f.post(scr); } catch (e) { console.warn(f.label, e); } await sleep(60); }
       if (f.sec) out.push(`<h2 class="bd-sec">${f.sec}</h2>`);
-      out.push(`<figure class="bd-f"><figcaption>${f.label}</figcaption><div class="phone hx bd-ph"><div class="screen bd-s">${scr.innerHTML}</div></div></figure>`);
+      out.push(`<figure class="bd-f${f.dark ? ' dk17-tb' : ''}"><figcaption>${f.label}</figcaption><div class="phone hx bd-ph"><div class="screen bd-s${scr.classList.contains('dk17') ? ' dk17' : ''}">${scr.innerHTML}</div></div></figure>`);
+      if (f.dark && window.THEME17) THEME17.set(false);
       if (f.sheet) SHEET.drop();
     }
     page(`Farabi Social · ${title}${lang === 'ar' ? ' · Arabic' : ''}`, `<header class="bd-h"><h1>${title}${lang === 'ar' ? ' · العربية' : ''}</h1><p>Farabi Social v${(window.APP_VERSION || {}).name} · ${list.length} frames · 390 × 844</p></header><main class="bd-g">${out.join('')}</main>`);
