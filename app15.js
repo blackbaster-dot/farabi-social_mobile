@@ -79,7 +79,7 @@ Language:
         ${card('scroll', 'Main instructions', 'How the agent should behave, its tone and what it should do.', area('', INSTR, { rows: 12, mono: true, max: 20000, dir: 'ltr' }))}
         ${card('note-pencil', 'Extra notes', 'Free text the agent can read. Use the knowledge base for questions and answers.', area('', NOTES, { rows: 7, max: 20000, dir: 'rtl' }))}
         <div id="autoassign">${card('swap', 'Auto-assign new chats', 'Send new chats to the AI agent instead of the menu bot.', modeList() + `<div class="ft15"><small>Applies to new conversations only, and only on channels where the bot is on.</small><button class="go15" data-save="Auto-assign saved">Save</button></div>`)}</div>
-        <div class="sv7"><button class="cta6" data-save="Profile saved">Save profile</button></div><div style="height:30px"></div></div><div class="home-ind"></div>`,
+        <div class="sv7 stk16"><button class="cta6" data-save="Profile saved">Save profile</button></div></div><div class="home-ind"></div>`,
     init: (scr, signal) => scr.addEventListener('click', e => {
       const m = e.target.closest('[data-aimode] > button'); if (m) { A().mode = m.dataset.v; m.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === m)); return; }
       const c = e.target.closest('[data-aich15] > button'); if (c) { A().ch[c.dataset.v] = !A().ch[c.dataset.v]; c.classList.toggle('on', A().ch[c.dataset.v]); }
@@ -94,7 +94,7 @@ Language:
     fn: () => `${nav('AI agent')}
       <div class="scroll ai15">${head('Agent', 'What the agent can see, look up and do for the customer.')}
         <div class="sx15">${ph('database', 17)}<div><b>Data sources</b><small>The agent reads this data live from the Farabi system.</small></div></div>
-        <div class="ds15">${[['map-pin', 'Regions'], ['buildings', 'Branches'], ['stethoscope', 'Doctors'], ['file-text', 'Services']].map(([i, t]) => `<div>${ic(i)}<b>${t}</b><span>From Farabi</span></div>`).join('')}</div>
+        <div class="ds15 hs">${[['map-pin', 'Regions'], ['buildings', 'Branches'], ['stethoscope', 'Doctors'], ['file-text', 'Services']].map(([i, t]) => `<div>${ic(i)}<b>${t}</b><span>From Farabi</span></div>`).join('')}</div>
         <div class="sx15"><div><b>Information retrieval</b><small>Questions the agent answers and records it looks up.</small></div></div>
         ${always('question', 'Answer questions', 'Answers from the knowledge base, rules and extra notes.')}
         ${group('look', 'Booking', cap('calendar-check', 'Check availability', 'Finds free times for a doctor or service.') + cap('calendar-blank', 'Look up bookings', 'Lists the customer’s upcoming appointments.'))}
@@ -188,10 +188,10 @@ Language:
     return l.length ? l.map(([k, i]) => `<div class="kb15 ${k.on ? '' : 'off'}" data-kb="${i}"><div class="kb15-t"><span class="kt15">${T(k.topic)}</span>${k.scope === 'branch' ? `<span class="ks15">Branch: ${esc(k.branch)}</span>` : `<span class="ks15">All branches</span>`}${k.on ? '' : `<span class="ks15 p">Paused</span>`}</div><b dir="auto">${esc(k.q)}</b><p dir="auto">${esc(k.a)}</p></div>`).join('')
       : `<div class="empty5">${ph('address-book', 28)}<b>${T('No answers here')}</b><small>${T('Try another topic or clear the search')}</small></div>`; };
   E.knowledge = { t: 'Knowledge base', g: 'Automations', p: 'agent', d: 'Questions and answers the agent uses to reply: topic chips with counts, search, scope (all branches or one branch), and Add answer. Tap one to edit it.',
-    fn: () => `${nav('AI agent', `<button class="edit5" data-kbadd>${ph('plus', 16)} Add</button>`)}
-      <div class="scroll ai15">${head('Knowledge base', 'Questions and answers the agent uses to reply to customers.')}
+    fn: () => `${nav('AI agent', `<button class="ib16" data-kbadd aria-label="${T('Add answer')}">${ph('plus', 22)}</button>`)}
+      <div class="scroll ai15"><div class="h7 kbh16"><h1>${T('Knowledge base')}</h1></div>
+        <div class="kbs15"><label class="sr7">${ph('magnifying-glass', 17)}<input placeholder="${T('Search')}" dir="auto" data-kbq15 value="${esc(KF.q)}"></label><button class="ib16 sc16 ${KF.scope !== 'all' ? 'on' : ''}" data-sheet="kbscope" aria-label="${T('Applies to')}">${ph('funnel-simple', 19)}</button></div>
         <div class="hs chips kt15w" data-kbt>${TOPICS.map(([t, n]) => `<span class="chip ${KF.topic === t ? 'on' : ''}" data-v="${t}">${T(t)} <b class="tnum">${n}</b></span>`).join('')}</div>
-        <div class="kbs15"><label class="sr7">${ph('magnifying-glass', 17)}<input placeholder="${T('Search questions and answers')}" dir="auto" data-kbq15 value="${esc(KF.q)}"></label><button class="chip fc13" data-sheet="kbscope">${T({ all: 'All scopes', clinicwide: 'All branches', branch: 'One branch' }[KF.scope] || 'All scopes')} ${ph('caret-down', 13)}</button></div>
         <div class="kbl15" data-kbl>${kbList()}</div><div style="height:40px"></div></div><div class="home-ind"></div>`,
     init: (scr, signal) => {
       const re = () => { scr.querySelector('[data-kbl]').innerHTML = kbList(); };
@@ -201,7 +201,7 @@ Language:
         if (e.target.closest('[data-kbadd]')) { ST.kb = -1; APP.open('kbedit'); return; }
         const k = e.target.closest('[data-kb]'); if (k) { ST.kb = +k.dataset.kb; APP.open('kbedit'); }
       }, { signal });
-      window.KB15re = () => { const b = scr.querySelector('[data-sheet=kbscope]'); if (b) b.firstChild.textContent = T({ all: 'All scopes', clinicwide: 'All branches', branch: 'One branch' }[KF.scope]) + ' '; re(); };
+      window.KB15re = () => { const b = scr.querySelector('[data-sheet=kbscope]'); if (b) b.classList.toggle('on', KF.scope !== 'all'); re(); };
     } };
   SH.kbscope = () => ({ t: 'Applies to', body: `<div class="op7">${[['all', 'All scopes', 'Every answer'], ['clinicwide', 'All branches', 'Answers for the whole clinic'], ['branch', 'One branch', 'Answers for a single branch']].map(([v, t, s]) => `<button data-v="${v}" class="${KF.scope === v ? 'on' : ''}"><span class="ox7"><b>${T(t)}</b><small>${T(s)}</small></span><i class="ck7">${ph('check', 13)}</i></button>`).join('')}</div>`,
     init: (el, close) => el.querySelector('.op7').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; KF.scope = b.dataset.v; window.KB15re && KB15re(); setTimeout(close, 150); }) });
@@ -209,7 +209,7 @@ Language:
     fn: () => { const k = ST.kb >= 0 ? KB[ST.kb] : { topic: 'General', scope: 'all', branch: '', q: '', a: '', on: true }; const isNew = ST.kb < 0;
       return `${nav('Knowledge base', `<button class="edit5" data-kbsave>Save</button>`)}
       <div class="scroll fm7 ai15">${head(isNew ? 'Add answer' : 'Edit answer', '')}
-        <div class="f7"><span>Topic</span></div><div class="pd7 mb7">${pills('kbtopic15', TOPICS.slice(1).map(([t]) => [t, T(t)]), k.topic)}</div>
+        <div class="f7"><span>Topic</span></div><div class="pd7 mb7 hsx16">${pills('kbtopic15', TOPICS.slice(1).map(([t]) => [t, T(t)]), k.topic)}</div>
         <div class="f7"><span>Applies to</span></div><div class="pd7 mb7">${seg('kbscope15', [['all', 'All branches'], ['branch', 'Branch']], k.scope === 'branch' ? 'branch' : 'all')}</div>
         <label class="f7 ${k.scope === 'branch' ? '' : 'hide'}" data-bname><span>Branch name</span><input data-kbb value="${esc(k.branch)}" placeholder="e.g. Al Andalus Medina" dir="auto"></label>
         <label class="f7"><span>Question</span><input data-kbqq value="${esc(k.q)}" placeholder="What does the customer ask?" dir="auto"></label>

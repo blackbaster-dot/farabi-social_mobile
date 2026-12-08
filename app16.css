@@ -123,3 +123,28 @@
 @keyframes spin16 { to { transform: rotate(360deg); } }
 .hx .kn15 .kn6-c { align-content: start; grid-template-rows: auto auto 1fr; min-height: 128px; }
 .hx .kn15 .kn6-c span { margin-bottom: 8px; }
+
+/* v1.25: hairline under every nav bar */
+.hx .c5-nav { border-bottom: 1px solid rgba(16,16,24,.06); }
+/* icon-only nav button */
+.hx .ib16 { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--brand); flex: none; position: relative; }
+.hx .ib16:active { background: rgba(0,0,0,.05); }
+.hx .c5-nav .ib16 { margin-inline-end: -6px; }
+/* knowledge base: minimal header */
+.hx .kbh16 { padding-bottom: 8px; }
+.hx .kbs15 .sc16 { background: #EFEFF2; color: #3c3c43; border-radius: 12px; width: 44px; height: 44px; }
+.hx .kbs15 .sc16.on { background: var(--ink, #12151C); color: #fff; }
+.hx .kbs15 .sc16.on::after { content: ''; position: absolute; top: 9px; inset-inline-end: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--ink, #12151C); }
+.hx .kbs15 { padding: 4px 16px 10px; }
+.hx .ai15 .kt15w { padding-bottom: 12px; }
+/* horizontal topic pills in the answer editor */
+.hx .hsx16 { padding: 0; }
+.hx .hsx16 .pl7 { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 16px 4px; scroll-padding: 16px; }
+.hx .hsx16 .pl7::-webkit-scrollbar { display: none; }
+.hx .hsx16 .pl7 > * { flex: none; }
+/* data sources: one swipeable row */
+.hx .ds15.hs { display: flex; grid-template-columns: none; overflow-x: auto; scrollbar-width: none; padding: 2px 16px 6px; gap: 10px; }
+.hx .ds15.hs::-webkit-scrollbar { display: none; }
+.hx .ds15.hs > div { flex: none; width: 132px; }
+/* sticky save */
+.hx .sv7.stk16 { position: sticky; bottom: 0; z-index: 5; margin: 0; padding: 14px 16px 26px; background: linear-gradient(to bottom, rgba(242,242,247,0), var(--bg, #F2F2F7) 34%); }
