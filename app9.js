@@ -131,7 +131,7 @@
     { k: 'route', t: 'When routing to team', s: 'Send this message when the bot routes the contact to a team', i: 'headset', on: true, type: 'msg', m: T('Please wait while we transfer the conversation to a customer service agent.', 'الرجاء الانتظار نقوم بتحويل المحادثه لموظف خدمه العملاء') },
     { k: 'hours', t: 'Out of working hours', s: 'Send this message when the customer contacts outside working hours', i: 'moon-stars', on: true, type: 'msg', m: T('We are currently outside working hours. We will get back to you as soon as possible.', 'جميع عملائنا خارج اوقات العمل حاليا سيتم التواصل معكم في أقرب وقت ممكن') },
     { k: 'wait', t: 'Waiting for an agent', s: 'Sent when the customer messages after routing but before an agent replies', i: 'hourglass-medium', on: true, type: 'msg', m: T('Thanks for waiting. One of our team will reply soon to help you. Thank you for your cooperation.', 'شكراً لانتظارك، سيقوم أحد موظفينا بالرد عليك قريباً لمساعدتك. شكراً لتعاونك.') },
-    { k: 'wrong', sec: 'Handling of wrong entry', t: 'Customer replied with wrong entry', s: 'Send this message when the customer sends an unexpected reply', i: 'question', on: true, type: 'msg', m: T('Sorry, we couldn’t identify your selection. Please choose one of the available options from the previous menu so we can assist you. Thank you for your cooperation.', 'عذراً، لم نتمكن من التعرف على اختيارك. الرجاء اختيار أحد الخيارات المتاحة من القائمة السابقة لنتمكن من مساعدتك. شكراً لتعاونك.') },
+    { k: 'wrong', sec: 'Handling of wrong entry', t: 'Customer replied with wrong entry', s: 'Send this message when the customer sends an unexpected reply', i: 'question', on: true, type: 'msg', assign: true, ateam: 'Support', m: T('Sorry, we couldn’t identify your selection. Please choose one of the available options from the previous menu so we can assist you. Thank you for your cooperation.', 'عذراً، لم نتمكن من التعرف على اختيارك. الرجاء اختيار أحد الخيارات المتاحة من القائمة السابقة لنتمكن من مساعدتك. شكراً لتعاونك.') },
     { k: 'rating', sec: 'When a conversation is closed', t: 'Conversation rating', s: 'Ask for feedback when a teammate closes the conversation', i: 'star', on: false, type: 'rating', m: T('Thank you for contacting Farabi Clinics 💚\nWe’d love to hear how we did. Choose one of the options below; your opinion helps us improve our services and give you the care you deserve.', 'شكرًا لتواصلك مع عيادات الفارابي 💚\nنسعد بتقييمك لتجربتك معنا عبر اختيار أحد الخيارات أدناه. رأيك يساعدنا على تحسين خدماتنا وتقديم رعاية تليق بك.'), opts: ['😞 Bad', '😐 Okay', '😃 Great'] },
     { k: 'reconnect', t: 'Reconnect with same agent', s: 'Assign returning customers to the same agent they spoke with before', i: 'arrows-counter-clockwise', on: false, type: 'plain' },
   ];
@@ -142,7 +142,7 @@
     fn: () => `${nav('Automations')}
       <div class="scroll">
         <div class="h7"><h1>Behaviors</h1><p>What the bot says and does around handoffs, wrong answers and closed chats.</p></div>
-        ${BEH.map((b, i) => `${b.sec ? `<div class="gl7">${b.sec}</div>` : ''}<div class="bh8 ${b.on ? '' : 'off'}" data-beh="${i}" style="--d:${i * 35}ms">${ic(b.i, b.on ? 'var(--brand)' : '#8E8E93', b.on ? 'var(--brand-soft)' : '#F1F0F3')}<div class="bh8-m"><div class="bh8-t"><b>${b.t}</b>${pill(b.on)}</div><small>${b.s}</small>${b.type === 'idle' ? `<span class="bh8-x">${ph('timer', 12)} ${b.min} min → ${b.team}</span>` : b.type !== 'plain' ? `<span class="bh8-x" dir="auto">${esc(b.m[L()].split('\n')[0])}</span>` : ''}</div>${tg(b.on, `data-btog="${i}"`)}</div>`).join('')}
+        ${BEH.map((b, i) => `${b.sec ? `<div class="gl7">${b.sec}</div>` : ''}<div class="bh8 ${b.on ? '' : 'off'}" data-beh="${i}" style="--d:${i * 35}ms">${ic(b.i, b.on ? 'var(--brand)' : '#8E8E93', b.on ? 'var(--brand-soft)' : '#F1F0F3')}<div class="bh8-m"><div class="bh8-t"><b>${b.t}</b>${pill(b.on)}</div><small>${b.s}</small>${b.type === 'idle' ? `<span class="bh8-x">${ph('timer', 12)} ${b.min} min → ${b.team}</span>` : b.type !== 'plain' ? `<span class="bh8-x" dir="auto">${esc(b.m[L()].split('\n')[0])}</span>` : ''}${b.k === 'wrong' && b.assign ? `<span class="bh8-x">${ph('arrow-bend-down-right', 12)} Then assign to ${b.ateam}</span>` : ''}</div>${tg(b.on, `data-btog="${i}"`)}</div>`).join('')}
         <div style="height:40px"></div></div><div class="home-ind"></div>`,
     init: (scr, signal) => scr.addEventListener('click', e => {
       const t = e.target.closest('[data-btog]'); if (t) { const b = BEH[+t.dataset.btog]; b.on = !b.on; APP.replace('behav'); toast(`${b.t}: ${b.on ? 'on' : 'off'}`); return; }
@@ -154,7 +154,7 @@
     if (b.type === 'idle') return `<div class="bb8-ev">${ph('timer', 12)} No reply for ${b.min} minutes</div><div class="bb8-ev">${ph('arrow-bend-down-right', 12)} Moved to ${esc(b.team)}</div>`;
     if (b.type === 'plain') return `<div class="bb8-ev">${ph('user', 12)} Customer writes again a week later</div><div class="bb8-ev">${ph('arrows-counter-clockwise', 12)} Back to <bdi>ساره زيد</bdi>, the agent they spoke with</div>`;
     const lead = b.k === 'wrong' ? bub(isAr() ? 'ممم' : 'hmm', { me: true, t: '16:39' }) : b.k === 'wait' ? bub(isAr() ? 'متى بيردون؟' : 'When will someone reply?', { me: true, t: '16:39' }) : '';
-    return lead + bub(br(b.m[L()]) || `<i class="ph8">${isAr() ? 'اكتب رسالة' : 'Start typing your message'}</i>`, { media: mediaBlock(b) }) + (b.type === 'rating' ? btns(b.opts) : '');
+    return lead + bub(br(b.m[L()]) || `<i class="ph8">${isAr() ? 'اكتب رسالة' : 'Start typing your message'}</i>`, { media: mediaBlock(b) }) + (b.type === 'rating' ? btns(b.opts) : '') + (b.k === 'wrong' && b.assign ? `<div class="bb8-ev">${ph('arrow-bend-down-right', 12)} ${isAr() ? 'حُوّلت المحادثة إلى' : 'Moved to'} ${esc(b.ateam)}</div>` : '');
   };
   const behFields = b => {
     if (b.type === 'idle') return `<div class="f7"><span>Idle after (minutes)</span></div><div class="stp8"><button data-stp="-5" aria-label="Less">${ph('minus', 18)}</button><b class="tnum" data-min>${b.min}</b><button data-stp="5" aria-label="More">${ph('plus', 18)}</button></div>
@@ -163,7 +163,9 @@
     return `<div class="f7"><span>Message type</span></div><div class="pd7 mb7"><div class="mt8" data-media>${[['text', 'text-t', 'Text'], ['image', 'image', 'Image'], ['video', 'video-camera', 'Video'], ['document', 'file-text', 'Document']].map(([k, icn, t]) => `<button data-v="${k}" class="${b.media === k ? 'on' : ''}">${ph(icn, 16)}<span>${t}</span></button>`).join('')}</div></div>
       ${b.media !== 'text' ? `<div class="pd7 mb7"><button class="up8" data-toast="Picker opens on your phone">${ph('upload-simple', 18)} Choose ${{ document: 'a document', image: 'an image', video: 'a video' }[b.media]}</button></div>` : ''}
       ${ta(b.media === 'text' ? 'Message' : 'Caption', 'm', b.m[L()], { rows: 4 })}
-      ${b.type === 'rating' ? `<div class="f7"><span>Rating options</span></div><div class="ro8">${b.opts.map((o, j) => `<input value="${esc(o)}" data-ro="${j}" dir="auto">`).join('')}</div>` : ''}`;
+      ${b.type === 'rating' ? `<div class="f7"><span>Rating options</span></div><div class="ro8">${b.opts.map((o, j) => `<input value="${esc(o)}" data-ro="${j}" dir="auto">`).join('')}</div>` : ''}
+      ${b.k === 'wrong' ? `<div class="g7 as8"><div class="r7"><div class="r7-m"><b>Assign to team when customer sends wrong entry</b><small data-ast>${b.assign ? `The chat moves to ${esc(b.ateam)} after this message` : 'The bot keeps the chat and waits for a valid choice'}</small></div>${tg(b.assign, 'data-asg')}</div>
+        ${b.assign ? `<div class="as8-t"><span>Team</span><div class="pl7" data-ateam>${TEAMS.map(t => `<button data-v="${t}" class="${b.ateam === t ? 'on' : ''}">${t}</button>`).join('')}</div></div>` : ''}</div>` : ''}`;
   };
   E.behavior = { t: 'Behavior', g: 'Automations', p: 'behav', d: 'Editing one behavior: Enable switch, then its settings: idle minutes and team, or the message in English / العربية as Text, Image, Video or Document (1,024 characters), and rating options. The preview shows it as the customer sees it.',
     fn: () => { const b = BEH[ST.beh || 0]; return `${nav('Behaviors', `<button class="edit5" data-saveb>Save</button>`)}
@@ -183,6 +185,8 @@
         const sp = e.target.closest('[data-stp]'); if (sp) { b.min = Math.max(5, Math.min(240, b.min + +sp.dataset.stp)); scr.querySelector('[data-min]').textContent = b.min; pv(); return; }
         const tm = e.target.closest('[data-team8] button'); if (tm) { b.team = tm.dataset.v; tm.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === tm)); pv(); return; }
         const md = e.target.closest('[data-media] button'); if (md) { b.media = md.dataset.v; rf(); return; }
+        if (e.target.closest('[data-asg]')) { b.assign = !b.assign; rf(); return; }
+        const at = e.target.closest('[data-ateam] button'); if (at) { b.ateam = at.dataset.v; rf(); return; }
         if (e.target.closest('[data-saveb]')) toast(`${b.t} saved`);
       }, { signal });
     } };

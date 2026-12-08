@@ -125,6 +125,8 @@ window.AR = {
   'New campaign': 'حملة جديدة', 'Name it, pick a template, an audience and a time': 'سمّها واختر قالباً وجمهوراً ووقتاً', 'Name it': 'سمّها', 'e.g. Eid whitening offer': 'مثال: عرض تبييض العيد',
   'Only your team sees the name': 'الاسم يظهر لفريقك فقط', 'Untitled campaign': 'حملة بدون اسم', 'Campaign on its way': 'الحملة في طريقها', 'Campaign scheduled': 'تمت جدولة الحملة', 'Scheduled': 'مجدولة',
   'Give the campaign a name first': 'أدخل اسماً للحملة أولاً', 'Back to campaigns': 'العودة للحملات',
+  // v1.20 wrong entry assign
+  'Assign to team when customer sends wrong entry': 'التحويل إلى فريق عند إدخال العميل اختياراً خاطئاً', 'The bot keeps the chat and waits for a valid choice': 'يبقى الروبوت في المحادثة وينتظر اختياراً صحيحاً', 'Team': 'الفريق',
 };
 /* Rules for text with numbers, dates or names in it. Each returns Arabic or null. */
 window.AR_RULES = [
