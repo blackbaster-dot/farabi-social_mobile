@@ -162,5 +162,3 @@ body.ar .hx .screen.tab-in.tab-l > .scroll, body.ar .hx .screen.tab-in.tab-l > .
 /* breathing room under the top bar on every screen */
 .hx .i-nav + .scroll, .hx .c5-nav + .scroll { padding-top: 14px; }
 
-/* TEST ONLY: very light grey on the top bar so it reads apart from the page */
-.hx .i-nav, .hx .c5-nav, .hx .screen > .sb { background: #EEEEF1; }
