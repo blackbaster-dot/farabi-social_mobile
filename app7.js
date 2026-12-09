@@ -276,7 +276,7 @@
   // ---------- Contacts: add / edit / import ----------
   const contactForm = (p, isNew) => `
     ${field('Name', p ? p.n : '', 'Full name', { req: true })}
-    ${isNew ? `<label class="f7"><span>Phone <em>*</em></span><div class="pre7"><i>🇸🇦 +966</i><input type="tel" placeholder="5X XXX XXXX" dir="ltr"></div></label>` : field('Account', p.id, '', { ro: true, dir: 'ltr', hint: 'Comes from Instagram, can’t be changed' })}
+    ${isNew ? `<label class="f7"><span>Phone <em>*</em></span><div class="pre7"><i>+966</i><input type="tel" placeholder="5X XXX XXXX" dir="ltr"></div></label>` : field('Account', p.id, '', { ro: true, dir: 'ltr', hint: 'Comes from Instagram, can’t be changed' })}
     ${field('Email', '', 'name@company.com', { type: 'email', dir: 'ltr' })}
     <div class="f7"><span>Tags</span></div><div class="tg7 pad7" data-multi="ctags">${TOPICS.slice(0, 6).map(([n, c]) => `<button data-v="${n}" class="${!isNew && ST.tags.includes(n) ? 'on' : ''}" style="--c:${c}"><i></i>${n}</button>`).join('')}</div>
     ${grp('', row({ t: 'Receives broadcasts', s: isNew ? 'Only if they agreed to WhatsApp messages' : 'Agreed on 25 Oct 2026', tog: !isNew }))}
@@ -407,9 +407,9 @@ Style:
     <div class="card6"><div class="card6-h"><b>Contacts source</b></div><div class="dn7"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" class="trk"/><circle cx="60" cy="60" r="48" class="val" style="--p:.985"/></svg><div><b class="tnum">1.0K</b><small>contacts</small></div></div>
       <div class="lg7"><span><i style="background:#25D366"></i>Messaged you <b>1,013</b></span><span><i style="background:#4F5BD5"></i>Imported <b>14</b></span></div></div>`) };
   E['rep-cons'] = { t: 'Consumption', g: 'Insights', p: 'insights', d: 'WhatsApp messages by category (stacked) and paid AI messages, as on the web.', init: (scr, signal) => { repInit(scr, signal); scr.addEventListener('sel7', e => { if (e.detail && e.detail.key === 'ccat') scr.querySelectorAll('.sb7 i').forEach(i => i.style.opacity = e.detail.v === 'All' || i.dataset.k === e.detail.v ? '' : '.15'); }, { signal }); }, fn: () => { const mx = Math.max(...CONS.map(c => c[0] + c[1] + c[2])); const tot = CONS.reduce((a, c) => a + c[1] + c[2], 0); return repPage('rep-cons', 'Consumption', `${rfilter()}
+    <div class="pd7 hsx16 cc21">${pills('ccat', ['All', 'Inbound', 'Conversation', 'Broadcasts'], 'All')}</div>
     <div class="ih6"><span class="ih6-l">WhatsApp messages · 30 days</span><b class="ih6-n tnum">${tot.toLocaleString()}</b><span class="ih6-d dim">Inbound ${CONS.reduce((a, c) => a + c[2], 0).toLocaleString()} · Conversation ${CONS.reduce((a, c) => a + c[1], 0).toLocaleString()} · Broadcasts 0</span>
       <div class="sb7">${CONS.map((c, i) => `<div title="${DAYS[i]}"><i data-k="Inbound" style="height:${c[2] / mx * 100}%;background:#FF9F5A"></i><i data-k="Conversation" style="height:${c[1] / mx * 100}%;background:#5BE09A"></i></div>`).join('')}</div><div class="ih6-ax"><span>4 Nov</span><span>4 Dec</span></div></div>
-    <div class="pd7">${pills('ccat', ['All', 'Inbound', 'Conversation', 'Broadcasts'], 'All')}</div>
     <div class="card6"><div class="card6-h"><b>Paid AI messages</b><small>Messages the agent sent on the paid plan</small></div><div class="zr7"><b class="tnum">0</b><span>All AI replies this month were within the free allowance.</span></div></div>
     <div class="gf7">Daily split by category is estimated from totals (sample data).</div>`); } };
   E['rep-ai'] = { t: 'AI agent reports', g: 'Insights', p: 'insights', d: 'AI chats, resolved, handed off, spam and follow-ups; a timeline, handoffs by reason and booking outcomes.', init: repInit, fn: () => repPage('rep-ai', 'AI agent', `${rfilter()}
@@ -505,8 +505,7 @@ Style:
     <div class="scroll fm7"><div class="uh7 top">${av('S', '#2F8F7E', 76, 28)}<button class="lnk7" data-toast="Photo picker opens on your phone">Change photo</button></div>
       ${field('Name', 'ساره زيد', '', { dir: 'rtl' })}${field('Email', 'sara.zaid@farabiclinics.com', '', { ro: true, dir: 'ltr', hint: 'Ask an admin to change your email' })}${field('Phone', '+966 55 012 3344', '', { dir: 'ltr', type: 'tel' })}
       ${grp('Security', row({ i: ic('key'), t: 'Change password', sheet: 'pw' }) + row({ i: ic('fingerprint'), t: 'Unlock with Face ID or fingerprint', tog: true }))}
-      ${grp('App', row({ i: ic('arrows-clockwise', '#17844A', '#E8F6EE'), t: 'App update', s: `Version ${window.APP_VERSION ? APP_VERSION.name : ''} · check for a new design`, open: 'appupdate' }))}
-      ${grp('', row({ i: ic('sign-out', '#C8282E', '#FFECEC'), t: 'Sign out', sheet: 'signout', chev: false, cls: 'red7' }))}${save()}<div style="height:30px"></div></div><div class="home-ind"></div>` };
+      ${save()}<div style="height:30px"></div></div><div class="home-ind"></div>` };
   E.notifset = { t: 'Notifications', g: 'Settings & account', p: 'settings', d: 'Push alerts, sound and vibration on the phone, plus the daily performance email with recipient chips, time and a test send.', fn: () => `${nav('Settings')}
     <div class="scroll">${head('Notifications', 'How Farabi Social alerts you')}
       ${grp('Message alerts', row({ i: ic('bell-ringing', '#B4232A', '#FBEAEB', true), t: 'Push notifications', s: 'New messages on chats assigned to you or waiting unassigned', tog: true }) + row({ i: ic('speaker-high'), t: 'Sound', s: 'A short chime', tog: true }) + row({ i: ic('vibrate'), t: 'Vibrate', tog: true }), 'Nothing alerts while you are Offline.')}

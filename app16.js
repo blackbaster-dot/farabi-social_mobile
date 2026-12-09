@@ -14,9 +14,9 @@
 
   // ================= USERS =================
   const TEAMS = window.TEAMS16 = window.TEAMS16 || [
-    { id: 'support', e: '📞', n: 'Support', m: ['Mubashir Khan', 'Shoaib'], force: false, access: 'all', limit: 'unlimited', max: 10, hours: null },
-    { id: 'call', e: '🎧', n: 'Call Canter', m: ['العنود', 'Mona Albalawi', 'Ahmed Alharbi', 'Noura Alqahtani'], force: true, access: 'team', limit: 'limited', max: 8, hours: null },
-    { id: 'branches', e: '🏥', n: 'Farabi Medical Branches', m: ['Reem Alshehri', 'Lama Alharbi', 'Fahad Alqahtani'], force: false, access: 'mine', limit: 'unlimited', max: 10, hours: null },
+    { id: 'support', e: 'phone', n: 'Support', m: ['Mubashir Khan', 'Shoaib'], force: false, access: 'all', limit: 'unlimited', max: 10, hours: null },
+    { id: 'call', e: 'headset', n: 'Call Canter', m: ['العنود', 'Mona Albalawi', 'Ahmed Alharbi', 'Noura Alqahtani'], force: true, access: 'team', limit: 'limited', max: 8, hours: null },
+    { id: 'branches', e: 'first-aid-kit', n: 'Farabi Medical Branches', m: ['Reem Alshehri', 'Lama Alharbi', 'Fahad Alqahtani'], force: false, access: 'mine', limit: 'unlimited', max: 10, hours: null },
   ];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   TEAMS.forEach(t => { t.hours = t.hours || DAYS.map(d => ({ d, on: true, from: '08:00', to: '23:00' })); });
@@ -66,7 +66,7 @@
         const r = e.target.closest('[data-u16]'); if (r) { window.U16cur = +r.dataset.u16; APP.open('useredit'); }
       }, { signal });
     } };
-  SH.uf16 = k => { const L = { role: [['all', 'All Roles'], ['Owner', 'Owner'], ['Admin', 'Admin'], ['User', 'User']], status: [['all', 'All Status'], ['online', 'Online'], ['offline', 'Offline']], team: [['all', 'All Teams'], ...TEAMS.map(t => [t.n, `${t.e} ${t.n}`]), ['none', 'No team']] }[k];
+  SH.uf16 = k => { const L = { role: [['all', 'All Roles'], ['Owner', 'Owner'], ['Admin', 'Admin'], ['User', 'User']], status: [['all', 'All Status'], ['online', 'Online'], ['offline', 'Offline']], team: [['all', 'All Teams'], ...TEAMS.map(t => [t.n, t.n]), ['none', 'No team']] }[k];
     return { t: T({ role: 'Role', status: 'Status', team: 'Team' }[k]), body: `<div class="op7">${L.map(([v, l]) => `<button data-v="${esc(v)}" class="${UF[k] === v ? 'on' : ''}"><span class="ox7"><b dir="auto">${esc(T(l))}</b></span><i class="ck7">${ph('check', 13)}</i></button>`).join('')}</div>`,
       init: (el, close) => el.querySelector('.op7').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; UF[k] = b.dataset.v; uRefresh(); setTimeout(close, 150); }) }; };
   SH.invite = () => ({ t: 'Invite teammate', body: `<div class="iv16"><label class="f7"><span>${T('Email')}</span><input type="email" dir="ltr" inputmode="email" autocomplete="off" placeholder="teammate@example.com" data-iv16></label>
@@ -92,7 +92,7 @@
       <div class="scroll fm7">
         <div class="ue16"><span class="us16-av lg">${esc(ini(u.n))}</span><b dir="auto">${esc(u.n)}${u.me ? ` <em>(${T('you')})</em>` : ''}</b><small dir="ltr">${esc(u.e)}</small><span class="on16 ${u.on ? 'on' : ''}"><i></i>${T(u.on ? 'Online' : 'Offline')}</span></div>
         <div class="f7"><span>${T('Role')}</span></div><div class="pd7 mb7"><div class="sg7" data-uer16>${['User', 'Admin', 'Owner'].map(r => `<button data-v="${r}" class="${u.r === r ? 'on' : ''}">${T(r)}</button>`).join('')}</div></div>
-        <div class="f7"><span>${T('Teams')}</span></div><div class="pd7 mb7"><div class="pl7" data-uet16>${TEAMS.map(t => `<button data-v="${esc(t.n)}" class="${u.tm.includes(t.n) ? 'on' : ''}">${t.e} ${esc(t.n)}</button>`).join('')}</div></div>
+        <div class="f7"><span>${T('Teams')}</span></div><div class="pd7 mb7"><div class="pl7" data-uet16>${TEAMS.map(t => `<button data-v="${esc(t.n)}" class="${u.tm.includes(t.n) ? 'on' : ''}">${ti(t.e, 16)} ${esc(t.n)}</button>`).join('')}</div></div>
         ${u.st === 'pending' ? '' : `<div class="g7"><div class="r7"><div class="r7-m"><b>${T('Account active')}</b><small>${T('Inactive people can’t sign in. Their chats stay.')}</small></div>${tg(u.st !== 'inactive', 'data-uea16')}</div></div>`}
         ${u.st === 'active' || u.st === 'inactive' ? `<div class="gf7"><span>${T('Activated')}</span> <bdi>${u.at}</bdi></div>` : ''}
         <div class="sv7"><button class="cta6" data-ues16>${T('Save changes')}</button>${u.me ? '' : `<button class="del15" data-uedel16>${ph('trash', 16)} ${T(u.st === 'pending' ? 'Cancel invite' : 'Remove from workspace')}</button>`}</div><div style="height:30px"></div></div><div class="home-ind"></div>`; },
@@ -112,23 +112,24 @@
     } };
 
   // ================= TEAMS =================
-  const EMOJI = ['👋', '📞', '🎧', '🏥', '🦷', '💬', '⭐', '🩺', '💼', '🛎️', '📅', '💳', '🌿', '🧑‍⚕️', '🏢', '🔥'];
+  const EMOJI = ['users-three', 'phone', 'headset', 'first-aid-kit', 'tooth', 'chat-circle-text', 'star', 'stethoscope', 'briefcase', 'bell-ringing', 'calendar-check', 'credit-card', 'leaf', 'user-circle', 'buildings', 'megaphone-simple'];
+  const ti = (n, sz) => ph(EMOJI.includes(n) || /^[a-z-]+$/.test(n) ? n : 'users-three', sz || 18);
   E.teams = { t: 'Teams', g: 'Settings & account', p: 'settings', d: 'Teams with members; New team asks for an emoji and a name. Tap a team to set its members, topic selection, access, assignment limit and working hours.',
     fn: () => `${nav('Settings', `<button class="edit5" data-sheet="newteam">New</button>`)}
       <div class="scroll">${head('Teams', 'Group people so chats go to the right place.')}
-        <div class="g7">${TEAMS.map((t, i) => `<div class="r7 tm16" data-t16="${i}"><span class="tm16-e">${t.e}</span><div class="r7-m"><b dir="auto">${esc(t.n)}</b><small>${t.m.length} ${T(t.m.length === 1 ? 'member' : 'members')} · ${T({ all: 'All conversations', mine: 'Assigned to them only', team: 'Team only', specific: 'Specific' }[t.access])}</small></div>${ph('caret-right', 15)}</div>`).join('')}</div>
+        <div class="g7">${TEAMS.map((t, i) => `<div class="r7 tm16" data-t16="${i}"><span class="tm16-e">${ti(t.e, 20)}</span><div class="r7-m"><b dir="auto">${esc(t.n)}</b><small>${t.m.length} ${T(t.m.length === 1 ? 'member' : 'members')} · ${T({ all: 'All conversations', mine: 'Assigned to them only', team: 'Team only', specific: 'Specific' }[t.access])}</small></div>${ph('caret-right', 15)}</div>`).join('')}</div>
         <div class="sv7"><button class="cta6 sec" data-sheet="newteam">${ph('plus', 18)} ${T('New team')}</button></div><div style="height:30px"></div></div><div class="home-ind"></div>`,
     init: (scr, signal) => scr.addEventListener('click', e => { const r = e.target.closest('[data-t16]'); if (r) { window.T16cur = +r.dataset.t16; APP.open('team16'); } }, { signal }) };
-  SH.newteam = () => ({ t: 'New Team', body: `<div class="nt16"><div class="f7"><span>${T('Team')}</span></div><div class="nt16-r"><button class="nt16-e" data-nte16>👋</button><input placeholder="${T('e.g. Support')}" dir="auto" data-ntn16 maxlength="40"></div><div class="emj16 hide" data-ntg16>${EMOJI.map(e => `<button data-v="${e}">${e}</button>`).join('')}</div></div>`,
+  SH.newteam = () => ({ t: 'New Team', body: `<div class="nt16"><div class="f7"><span>${T('Team')}</span></div><div class="nt16-r"><button class="nt16-e" data-nte16 data-ic="users-three" aria-label="${T('Team icon')}">${ph('users-three', 22)}</button><input placeholder="${T('e.g. Support')}" dir="auto" data-ntn16 maxlength="40"></div><div class="emj16 hide" data-ntg16>${EMOJI.map(e => `<button data-v="${e}" aria-label="${e}">${ph(e, 20)}</button>`).join('')}</div></div>`,
     foot: `<button class="sh7-sec" data-shx>${T('Cancel')}</button><button class="sh7-go" data-ntgo16 disabled>${T('Create')}</button>`,
     init: (el, close) => {
       const n = el.querySelector('[data-ntn16]'), go = el.querySelector('[data-ntgo16]'), eb = el.querySelector('[data-nte16]'), grid = el.querySelector('[data-ntg16]');
       setTimeout(() => n.focus(), 250);
       n.addEventListener('input', () => { go.disabled = !n.value.trim(); });
       eb.addEventListener('click', () => grid.classList.toggle('hide'));
-      grid.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; eb.textContent = b.dataset.v; grid.classList.add('hide'); });
+      grid.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; eb.dataset.ic = b.dataset.v; eb.innerHTML = ph(b.dataset.v, 22); grid.classList.add('hide'); });
       go.addEventListener('click', () => { const v = n.value.trim(); if (!v) return; if (TEAMS.some(t => t.n.toLowerCase() === v.toLowerCase())) { toast('A team with this name already exists'); return; }
-        TEAMS.push({ id: 't' + Date.now(), e: eb.textContent, n: v, m: [], force: false, access: 'all', limit: 'unlimited', max: 10, hours: DAYS.map(d => ({ d, on: !['Friday'].includes(d), from: '08:00', to: '23:00' })) });
+        TEAMS.push({ id: 't' + Date.now(), e: eb.dataset.ic, n: v, m: [], force: false, access: 'all', limit: 'unlimited', max: 10, hours: DAYS.map(d => ({ d, on: !['Friday'].includes(d), from: '08:00', to: '23:00' })) });
         close(); toast('Team created'); window.T16cur = TEAMS.length - 1; setTimeout(() => APP.open('team16'), 220); });
     } });
   const sec16 = (id, title, desc, body, open = true) => `<div class="tc16 ${open ? 'open' : ''}" data-tc16="${id}"><button class="tc16-h" data-tch16><b>${T(title)}</b>${ph('caret-down', 16)}</button><div class="tc16-b"><p>${T(desc)}</p>${body}<button class="go16" data-label="${T('Save')}" data-save="${esc(T(title))} ${T('saved')}">${T('Save')}</button></div></div>`;
@@ -138,8 +139,8 @@
     fn: () => { const t = TEAMS[window.T16cur || 0];
       return `${nav('Teams')}
       <div class="scroll ai15">
-        <div class="h7 th16"><h1><span>${t.e}</span> <bdi>${esc(t.n)}</bdi></h1></div>
-        <div class="cd15"><div class="cd15-h"><div><b>${T('Team Name')}</b></div></div><div class="pd15"><div class="nt16-r"><button class="nt16-e" data-te16>${t.e}</button><input value="${esc(t.n)}" dir="auto" data-tn16></div><div class="emj16 hide" data-tg16>${EMOJI.map(e => `<button data-v="${e}">${e}</button>`).join('')}</div></div><div class="ft15"><span></span><button class="go15" data-tns16>${T('Save')}</button></div></div>
+        <div class="h7 th16"><h1><span class="thi16">${ti(t.e, 22)}</span> <bdi>${esc(t.n)}</bdi></h1></div>
+        <div class="cd15"><div class="cd15-h"><div><b>${T('Team Name')}</b></div></div><div class="pd15"><div class="nt16-r"><button class="nt16-e" data-te16 data-ic="${t.e}" aria-label="${T('Team icon')}">${ti(t.e, 22)}</button><input value="${esc(t.n)}" dir="auto" data-tn16></div><div class="emj16 hide" data-tg16>${EMOJI.map(e => `<button data-v="${e}" aria-label="${e}">${ph(e, 20)}</button>`).join('')}</div></div><div class="ft15"><span></span><button class="go15" data-tns16>${T('Save')}</button></div></div>
         <div class="cd15"><div class="cd15-h"><div><b>${T('Members')}</b><small data-tmc16>${t.m.length ? t.m.join(', ') : T('No members yet')}</small></div></div><div class="pd15"><div class="pl7 tmm16" data-tm16>${U16.filter(u => u.st === 'active').map(u => `<button data-v="${esc(u.n)}" class="${t.m.includes(u.n) ? 'on' : ''}"><span class="us16-av xs">${esc(ini(u.n))}</span>${esc(u.n)}</button>`).join('')}</div></div><div class="ft15"><span></span><button class="go15" data-tms16>${T('Save')}</button></div></div>
         ${sec16('topic', 'Topic Selection', 'Prevent conversations from being closed without a specified topic.', `<div class="g7 ft16"><div class="r7"><div class="r7-m"><b>${T('Force Topic Selection')}</b></div>${tg(t.force, 'data-tf16')}</div></div>`)}
         ${sec16('access', 'Conversations Access', 'Control which conversations team members can access.', radio16('access', [['all', 'All conversations'], ['mine', 'Conversations assigned to them only'], ['team', 'Conversations assigned to the team only'], ['specific', 'Conversations assigned to specific']], t.access))}
@@ -157,8 +158,8 @@
       scr.addEventListener('click', e => {
         const h = e.target.closest('[data-tch16]'); if (h) { h.parentElement.classList.toggle('open'); return; }
         if (e.target.closest('[data-te16]')) { scr.querySelector('[data-tg16]').classList.toggle('hide'); return; }
-        const em = e.target.closest('[data-tg16] [data-v]'); if (em) { scr.querySelector('[data-te16]').textContent = em.dataset.v; scr.querySelector('[data-tg16]').classList.add('hide'); return; }
-        if (e.target.closest('[data-tns16]')) { const v = scr.querySelector('[data-tn16]').value.trim(); if (!v) return toast('Give the team a name'); t.n = v; t.e = scr.querySelector('[data-te16]').textContent; scr.querySelector('.th16 h1').innerHTML = `<span>${t.e}</span> <bdi>${esc(t.n)}</bdi>`; return toast('Team name saved'); }
+        const em = e.target.closest('[data-tg16] [data-v]'); if (em) { { const tb = scr.querySelector('[data-te16]'); tb.dataset.ic = em.dataset.v; tb.innerHTML = ph(em.dataset.v, 22); } scr.querySelector('[data-tg16]').classList.add('hide'); return; }
+        if (e.target.closest('[data-tns16]')) { const v = scr.querySelector('[data-tn16]').value.trim(); if (!v) return toast('Give the team a name'); t.n = v; t.e = scr.querySelector('[data-te16]').dataset.ic; scr.querySelector('.th16 h1').innerHTML = `<span class="thi16">${ti(t.e, 22)}</span> <bdi>${esc(t.n)}</bdi>`; return toast('Team name saved'); }
         const mb = e.target.closest('[data-tm16] > button'); if (mb) { mb.classList.toggle('on'); const sel = [...scr.querySelectorAll('[data-tm16] .on')].map(b => b.dataset.v); scr.querySelector('[data-tmc16]').textContent = sel.length ? sel.join(', ') : T('No members yet'); return; }
         if (e.target.closest('[data-tms16]')) { t.m = [...scr.querySelectorAll('[data-tm16] .on')].map(b => b.dataset.v); U16.forEach(u => { const has = t.m.includes(u.n); if (has && !u.tm.includes(t.n)) u.tm.push(t.n); if (!has) u.tm = u.tm.filter(x => x !== t.n); }); return toast('Members saved'); }
         const tf = e.target.closest('[data-tf16]'); if (tf) { t.force = !t.force; tf.classList.toggle('on', t.force); return; }
