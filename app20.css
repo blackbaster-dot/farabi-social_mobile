@@ -1,0 +1,85 @@
+/* v2.0 shared parts. One rule per part, applied over the older screen styles.
+   Type scale 34 / 28 / 20 / 17 / 15 / 13 · 4px grid · cards 20px corners, 16px from the edge · main button black. */
+
+.hid20 { display: none !important; }
+
+/* ---------- top bar ---------- */
+.hx .c5-nav { position: relative; }
+.hx .c5-nav .edit5 { font-size: 17px; font-weight: 500; }
+.hx .rt20 { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; }
+.hx .ib20 { width: 40px; height: 40px; padding: 0 !important; border-radius: 50%; display: grid !important; place-items: center; color: var(--brand); }
+.hx .ib20:active { background: rgba(0,0,0,.05); }
+.hx .c5-nav > .ib20:last-child, .hx .rt20 > :last-child { margin-inline-end: -8px; }
+.hx .nt20 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -30%); max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 600; color: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.hx .c5-nav.tt20 .nt20 { opacity: 1; transform: translate(-50%, -50%); }
+
+/* ---------- titles ---------- */
+.hx .h7 { padding: 4px 20px 16px; }
+.hx .h7 h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.hx .h7 p { font-size: 15px; line-height: 1.45; margin-top: 6px; color: var(--muted); }
+.hx .lt5 h1 { font-size: 34px; }
+
+/* ---------- section labels ---------- */
+.hx .gl7, .hx .lh5 { font-size: 13px; font-weight: 600; color: var(--muted); padding: 24px 20px 8px; letter-spacing: 0; text-transform: none; }
+.hx .f7 > span { font-size: 13px; font-weight: 600; color: #3C3C43; }
+.hx .sec6 h3 { font-size: 17px; }
+
+/* ---------- search ---------- */
+.hx .i-search, .hx .sr7 { height: 40px; border-radius: 12px; background: #EFEFF2; }
+.hx .i-search input, .hx .sr7 input { font-size: 16px; }
+
+/* ---------- chips, segmented control ---------- */
+.hx .chip { height: 34px; border-radius: 17px; font-size: 14px; }
+.hx .chip:not(.on) { background: #EFEFF2; color: var(--text); }
+.hx .chip.on, .hx .chip.fc13.on { background: var(--text); color: #fff; }
+.hx .chip.fc13.on .ph, .hx .chip.on b { color: inherit; opacity: .8; }
+.hx .seg5, .hx .sg7 { padding: 3px; border-radius: 12px; background: #EFEFF2; }
+.hx .seg5 button, .hx .sg7 button { height: 34px; border-radius: 9px; font-size: 14.5px; }
+.hx .tb7 { display: flex; gap: 0; margin: 4px 16px 16px; padding: 3px; border: 0; border-radius: 12px; background: #EFEFF2; }
+.hx .tb7 button { flex: 1; height: 34px; padding: 0 6px; border-radius: 9px; font-size: 14.5px; font-weight: 500; color: #3C3C43; }
+.hx .tb7 button.on { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.04); }
+.hx .tb7 button.on::after { display: none; }
+
+/* ---------- cards ---------- */
+.hx .g7, .hx .card6, .hx .cd15, .hx .tc16, .hx .tp16, .hx .tl6-c, .hx .why6, .hx .ag6-stats, .hx .new6, .hx .alert6, .hx .try6, .hx .agent6, .hx .kn6-c { border-radius: 20px; }
+.hx .g7, .hx .card6, .hx .cd15, .hx .tc16, .hx .tp16, .hx .tl6-c, .hx .why6, .hx .try6 { box-shadow: 0 0 0 1px rgba(16,16,24,.05); }
+.hx .r7 { min-height: 52px; }
+
+/* ---------- buttons ---------- */
+.hx .cta6:not(.sec), .hx .go15, .hx .go16 { background: var(--text); color: #fff; }
+.hx .cta6.sec { background: #EFEFF2; color: var(--text); }
+.hx .go15, .hx .go16 { border-radius: 12px; }
+.hx .cta6.done20 { background: #1E8A3C; }
+/* pinned Save */
+.hx .sv7.stk20 { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 20px 16px 28px; background: linear-gradient(to bottom, rgba(246,246,248,0), var(--canvas, #F6F6F8) 40%); }
+.hx .sv7.stk20 .cta6 { margin: 0; width: 100%; box-shadow: 0 8px 20px -10px rgba(11,11,15,.45); }
+/* Delete as a red text row */
+.hx .del20 { margin: 24px 16px 0; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(16,16,24,.05); overflow: hidden; }
+.hx .del20 .del15 { margin: 0; height: 52px; border-radius: 0; background: transparent; color: #C8102E; font-weight: 500; justify-content: center; }
+.hx .del20 .del15 + .del15 { border-top: 1px solid #F1F0F3; }
+.hx .del20 .del15:active { background: #FFF1F1; }
+
+/* ⋯ menu sheet */
+.hx .mo20 button { gap: 12px; }
+.hx .mo20-i { width: 36px; height: 36px; border-radius: 11px; background: #F2F2F5; display: grid; place-items: center; color: var(--text); flex: none; }
+.hx .mo20 .red20 b, .hx .mo20 .red20 .mo20-i { color: #C8102E; }
+.hx .mo20 .ck7 { display: none; }
+
+/* ---------- Arabic ---------- */
+body.ar .hx, body.ar .hx * { letter-spacing: 0 !important; }
+body.ar .hx p, body.ar .hx small, body.ar .hx .r7-m small, body.ar .hx .h7 p { line-height: 1.6; }
+body.ar .hx .h7 p, body.ar .hx .r7-m small { font-size: calc(1em + 0px); }
+body.ar .hx .r7-m small, body.ar .hx .rvl13 span, body.ar .hx .bh6 small { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body.ar .hx .nt20 { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+
+/* dark theme keeps working on the tabs that use it */
+.hx .screen.dk17 > :not(.sh7-wrap) .chip:not(.on) { background: #1A1C22; color: #E6E7EA; }
+.hx .screen.dk17 > :not(.sh7-wrap) .chip.on { background: #F3F4F6; color: #0E0F13; }
+.hx .screen.dk17 > :not(.sh7-wrap) .i-search { background: #1A1C22; }
+.hx .screen.dk17 > :not(.sh7-wrap) .seg5 { background: #1A1C22; }
+.hx .screen.dk17 > :not(.sh7-wrap) .cta6:not(.sec) { background: #F3F4F6; color: #0E0F13; }
+@media (prefers-reduced-motion: reduce) { .hx .nt20 { transition: none; } }
+/* profile action tiles: the main one is black like every main button */
+.hx .c5-acts button { border-radius: 16px; box-shadow: 0 0 0 1px rgba(16,16,24,.05); }
+.hx .c5-acts button:first-child { background: var(--text); color: #fff; box-shadow: none; }
+.hx .b6-nav .b6-save[data-submit11] { visibility: hidden; }
