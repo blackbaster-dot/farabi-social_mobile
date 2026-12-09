@@ -69,3 +69,22 @@ body.ar .hx .sw21-al { right: auto; left: 0; } body.ar .hx .sw21-ar { left: auto
 .hx .emj16 button { color: var(--text); }
 .hx .th16 h1 .thi16 { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #EFEFF2; color: var(--text); font-size: 1em; }
 .hx .pl7 button .ph { margin-inline-end: 2px; vertical-align: -3px; }
+
+/* waiting queue sheet */
+.hx .qu21 { display: grid; margin: 0 -4px; }
+.hx .qu21-r { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-radius: 14px; text-align: start; font: inherit; color: inherit; }
+.hx .qu21-r:active { background: #F4F4F7; }
+.hx .qu21-r + .qu21-r { border-top: 1px solid #F1F0F3; border-radius: 0; }
+.hx .qu21-av { position: relative; width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: #fff; background: linear-gradient(160deg, #5a5f6e, #3d414c); }
+.hx .qu21-av .chb { position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.hx .qu21-av .chb svg { width: 11px; height: 11px; }
+body.ar .hx .qu21-av .chb { right: auto; left: -2px; }
+.hx .qu21-m { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hx .qu21-m b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx .qu21-m small { font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx .qu21-w { flex: none; display: grid; justify-items: end; gap: 2px; }
+.hx .qu21-w b { font-size: 15px; font-weight: 700; color: #3C3C43; }
+.hx .qu21-w b.warm { color: #B26A00; }
+.hx .qu21-w b.hot { color: #C8102E; }
+.hx .qu21-w small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.hx .sh7:has(.qu21) .sh7-b { max-height: 52vh; overflow-y: auto; }

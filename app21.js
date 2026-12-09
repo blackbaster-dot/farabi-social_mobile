@@ -19,8 +19,8 @@
     const scr = document.querySelector('#scr'); if (!scr || location.hash.replace('#', '') !== 'inbox' && location.hash !== '') return;
     const sc = scr.querySelector(':scope > .scroll'); if (!sc || sc.dataset.i21) return; sc.dataset.i21 = 1;
     const seg = sc.querySelector('.seg5');
-    if (seg && !sc.querySelector('.wt21')) seg.insertAdjacentHTML('beforebegin', `<div class="wt21"><span class="wt21-d"></span><div><b>${T('53 waiting for a reply')}</b><small>${T('Oldest has waited 11 h')}</small></div><button data-take21>${T('Answer oldest')}</button></div>`);
-    const take = sc.querySelector('[data-take21]'); if (take) take.addEventListener('click', e => { e.stopPropagation(); APP.open('chat'); setTimeout(() => toast('Assigned to you'), 450); });
+    if (seg && !sc.querySelector('.wt21')) seg.insertAdjacentHTML('beforebegin', `<div class="wt21"><span class="wt21-d"></span><div><b>${T('53 waiting for a reply')}</b><small>${T('Oldest has waited 11 h')}</small></div><button data-take21>${T('View queue')}</button></div>`);
+    const take = sc.querySelector('[data-take21]'); if (take) take.addEventListener('click', e => { e.stopPropagation(); SHEET.open('queue21'); });
     wrapRows(sc);
   };
   const wrapRows = sc => sc.querySelectorAll('.row[data-open="chat"]:not(.sw21-in)').forEach(row => {
@@ -46,6 +46,35 @@
   document.addEventListener('pointerdown', e => { if (SW.open && !e.target.closest('.sw21')) closeSwipe(); }, true);
   const hook = () => { const scr = document.querySelector('#scr'); if (!scr || scr.dataset.o21) return; scr.dataset.o21 = 1; new MutationObserver(() => requestAnimationFrame(decorateInbox)).observe(scr, { childList: true, subtree: true }); decorateInbox(); };
   document.addEventListener('DOMContentLoaded', hook); window.addEventListener('load', hook); setTimeout(hook, 0);
+
+
+  // ================= WAITING QUEUE (sheet) =================
+  // customers waiting for a reply, longest wait first, with how many of their messages are unanswered
+  const QUEUE = [
+    { n: 'Inspiringgg', c: 'ig', h: 11, m: 4, p: 'معلومات طبيه كافيه، اي فرع ومتى يناسبك موعد؟' },
+    { n: 'نسرين مهند الشريف', c: 'wa', h: 10, m: 2, p: 'كم سعر تبييض الأسنان؟' },
+    { n: 'Shorouq1', c: 'ig', h: 8, m: 1, p: 'طمنوه #فهد_بن_فصلا' },
+    { n: '+966 55 26• ••••', c: 'wa', h: 6, m: 3, p: 'السلام عليكم ابي اخذ موعد' },
+    { n: 'Customer', c: 'wa', h: 4, m: 1, p: 'Is the Olaya branch open on Friday?' },
+    { n: 'Dana', c: 'ig', h: 2, m: 2, p: 'عندكم دكتورة جلدية؟' },
+    { n: 'Web visitor 4821', c: 'web', h: 1, m: 1, p: 'Hello, I need to reschedule my appointment' },
+    { n: 'Hessa', c: 'fb', min: 35, m: 1, p: 'شكراً' },
+  ];
+  const wait = q => q.h ? `${q.h} ${T('h')}` : `${q.min} ${T('min')}`;
+  const tone = q => (q.h || 0) >= 8 ? 'hot' : (q.h || 0) >= 3 ? 'warm' : '';
+  const badge = c => { try { return `<span class="chb" style="background:${CH[c].color}">${CH[c].svg}</span>`; } catch (e) { return ''; } };
+  const ini2 = n => { const w = n.replace(/^ال/, '').replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/); return ((w[0] || '?')[0] + ((w[1] || '')[0] || '')).toUpperCase(); };
+  if (window.SH7) window.SH7.queue21 = () => ({ t: T('Waiting for a reply'), s: T('Longest wait first. Tap a customer to take the chat.'), ic: 'clock',
+    body: `<div class="qu21">${QUEUE.map((q, i) => `<button class="qu21-r" data-q21="${i}">
+        <span class="qu21-av">${/^\+/.test(q.n) ? ph('user', 20) : ini2(q.n)}${badge(q.c)}</span>
+        <span class="qu21-m"><b dir="auto">${q.n}</b><small dir="auto">${q.p}</small></span>
+        <span class="qu21-w"><b class="tnum ${tone(q)}">${wait(q)}</b><small>${q.m} ${T(q.m === 1 ? 'message' : 'messages')}</small></span></button>`).join('')}</div>`,
+    foot: `<button class="sh7-go" data-q21go>${T('Answer oldest')}</button>`,
+    init: (el, close) => {
+      const go = () => { close(); setTimeout(() => { APP.open('chat'); setTimeout(() => toast('Assigned to you'), 450); }, 260); };
+      el.querySelector('.qu21').addEventListener('click', e => { if (e.target.closest('[data-q21]')) go(); });
+      el.querySelector('[data-q21go]').addEventListener('click', go);
+    } });
 
   // ================= TEAM SETTINGS: folded sections with their value =================
   if (E.team16) {
