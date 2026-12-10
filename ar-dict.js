@@ -1,5 +1,13 @@
 /* Arabic interface strings for Farabi Social (v1.0). Keys are the English UI text, values the Arabic. */
 window.AR = {
+  // v2.4: rules as one list, new rule card, applies-to dropdown
+  'Things the agent should always do, like asking for the file number first.': 'أشياء يجب أن يفعلها المساعد دائمًا، مثل طلب رقم الملف أولًا.', 'Add rule': 'إضافة قاعدة', 'New rule': 'قاعدة جديدة', 'Edit rule': 'تعديل القاعدة', 'Title': 'العنوان', 'Rule': 'القاعدة', 'Write it as a plain instruction to the agent.': 'اكتبها كتعليمات واضحة للمساعد.', 'instructions the agent follows': 'تعليمات يتبعها المساعد',
+  'All clinics': 'كل العيادات', 'Every branch, doctor and service': 'كل الفروع والأطباء والخدمات', 'Branches': 'الفروع', 'Doctors': 'الأطباء', 'Services': 'الخدمات', 'Branch': 'الفرع', 'Doctor': 'الطبيب', 'Service': 'الخدمة', 'Search branches, doctors, services': 'ابحث في الفروع والأطباء والخدمات',
+  'One doctor': 'طبيب واحد', 'Answers about a single doctor': 'إجابات عن طبيب واحد', 'One service': 'خدمة واحدة', 'Answers about a single service': 'إجابات عن خدمة واحدة',
+  'Olaya': 'العليا', 'Al Malqa': 'الملقا', 'Al Rawdah': 'الروضة', 'Al Uraija': 'العريجاء', 'Al Andalus Medina': 'الأندلس المدينة', 'Al Hamra': 'الحمراء', 'Riyadh': 'الرياض', 'Medina': 'المدينة المنورة', 'Jeddah': 'جدة',
+  'Dr. Faisal Al Harbi': 'د. فيصل الحربي', 'Dr. Noura Al Qahtani': 'د. نورة القحطاني', 'Dr. Khalid Al Otaibi': 'د. خالد العتيبي', 'Dr. Reem Al Shehri': 'د. ريم الشهري', 'Dr. Ahmed Al Zahrani': 'د. أحمد الزهراني',
+  'Dentist · Olaya': 'طبيب أسنان · العليا', 'Dermatologist · Al Malqa': 'طبيبة جلدية · الملقا', 'Orthodontist · Al Rawdah': 'أخصائي تقويم · الروضة', 'Dentist · Al Andalus Medina': 'طبيبة أسنان · الأندلس المدينة', 'Implants · Al Hamra': 'زراعة أسنان · الحمراء',
+  'Teeth cleaning': 'تنظيف الأسنان', 'Veneers': 'الفينير', 'Laser whitening': 'تبييض بالليزر', 'Dental implants': 'زراعة الأسنان', 'Braces': 'تقويم الأسنان', 'Dermatology consultation': 'استشارة جلدية', 'Botox and fillers': 'البوتوكس والفيلر', 'Dental': 'الأسنان', 'Orthodontics': 'التقويم', 'Skin': 'الجلدية',
   // tabs & navigation
   'Inbox': 'الوارد', 'Contacts': 'جهات الاتصال', 'Campaigns': 'الحملات', 'Automations': 'الأتمتة', 'Insights': 'التقارير', 'Settings': 'الإعدادات',
   'Back': 'رجوع', 'Cancel': 'إلغاء', 'Save': 'حفظ', 'Save changes': 'حفظ التغييرات', 'Done': 'تم', 'Edit': 'تعديل', 'Add': 'إضافة', 'Delete': 'حذف', 'Close': 'إغلاق', 'Reopen': 'إعادة فتح', 'Next': 'التالي', 'Previous': 'السابق', 'Reset': 'إعادة ضبط', 'More': 'المزيد', 'Less': 'أقل', 'Show': 'إظهار', 'New': 'جديد', 'Now': 'الآن', 'now': 'الآن', 'Today': 'اليوم', 'Tomorrow': 'غداً', 'Search': 'بحث', 'Filter': 'تصفية', 'Export': 'تصدير', 'Download': 'تنزيل', 'Change': 'تغيير', 'Install': 'التثبيت', 'Stay': 'البقاء', 'Send': 'إرسال', 'Schedule': 'جدولة', 'Scheduled': 'مجدولة', 'Flow': 'المسار',
@@ -185,6 +193,7 @@ window.AR_RULES = [
   [/^(\d+) of 4 channels$/, m => `${m[1]} من 4 قنوات`], [/^(\d+) \/ 8$/, m => m[0]],
   [/^Showing (.+)$/, (m, t) => `عرض ${t(m[1])}`], [/^Assigned to (.+)$/, (m, t) => `أُسندت إلى ${t(m[1])}`], [/^Sent to (.+)$/, m => `أُرسل إلى ${m[1]}`], [/^Template (.+) sent$/, m => `أُرسل القالب ${m[1]}`], [/^(.+) saved$/, (m, t) => `حُفظ: ${t(m[1])}`], [/^(.+): (on|off)$/, (m, t) => `${t(m[1])}: ${m[2] === 'on' ? 'مفعّل' : 'متوقف'}`], [/^You’re (\w+)$/, (m, t) => `حالتك: ${t(m[1][0].toUpperCase() + m[1].slice(1))}`], [/^Tagged (.+)$/, (m, t) => `الوسوم: ${m[1].split(', ').map(t).join('، ')}`],
   [/^Used in (\d+) campaigns?$/, m => `استُخدم في ${m[1]} حملات`], [/^(.+) · used in (\d+) campaigns?$/, (m, t) => `${t(m[1])} · استُخدم في ${m[2]} حملات`],
+  [/^(\d+) instructions the agent follows$/, m => `${m[1]} تعليمات يتبعها المساعد`], [/^(\d+) instructions$/, m => `${m[1]} تعليمات`], [/^(Branch|Doctor|Service): (.+)$/, (m, t) => `${t(m[1])}: ${t(m[2])}`],
   [/^Farabi Social · v(.+) full app$/, m => `فارابي سوشال · الإصدار ${m[1]}`],
 ];
 window.AR_MONTHS = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر', pm: 'م', am: 'ص' };

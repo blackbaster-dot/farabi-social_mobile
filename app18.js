@@ -14,7 +14,7 @@
     reason: ['arrow-bend-down-right'], pw: ['key'], signout: ['sign-out', 'danger', 1], unpublish: ['power', 'danger', 1],
     when: ['clock'], hours: ['clock'], lang: ['translate'], forgot: ['password', 'brand'],
     rvloc: ['map-pin'], rvstar: ['star'], rvsort: ['sort-ascending'], rvdel: ['trash', 'danger', 1], rvhelp: ['info'],
-    rdel15: ['trash', 'danger', 1], kbscope: ['funnel-simple'], kbdel15: ['trash', 'danger', 1], team15: ['users-three'],
+    rdel15: ['trash', 'danger', 1], kbscope: ['funnel-simple'], kbapply: ['buildings'], kbdel15: ['trash', 'danger', 1], team15: ['users-three'],
     tcact: ['lightning'], uf16: ['funnel-simple'], newteam: ['users-three', 'brand'], tf16: ['funnel-simple'],
     tpdel16: ['trash', 'danger', 1],
   };

@@ -26,7 +26,7 @@
   const SECTIONS = [
     ['agentprofile', 'user', 'Profile', () => `Name, instructions, notes · Auto-assign ${MODES()[A().mode][0]}`],
     ['agentcaps', 'puzzle-piece', 'Agent', () => 'Data from Farabi, booking, branch info, outcomes'],
-    ['rules', 'list-bullets', 'Rules', () => `${RULES.filter(r => r.sec === 'instr').length} instructions · ${RULES.filter(r => r.sec === 'clar').length} clarifications · spam · guardrails`],
+    ['rules', 'list-bullets', 'Rules', () => `${RULES.length} instructions the agent follows`],
     ['knowledge', 'address-book', 'Knowledge base', () => '160 answers in 7 topics'],
     ['escal', 'headset', 'Escalations', () => `Default team ${ST.defTeam} · ${ESC.length} custom rules`],
     ['followup', 'clock', 'Follow-up', () => `${ST.fuOn ? `Reminder after ${ST.fuMin} min` : 'Reminder off'} · ${ST.idleOn ? `close after ${ST.idleMin} min` : 'idle close off'}`],
@@ -36,7 +36,7 @@
   const CARDS15 = () => [
     ['agentprofile', 'user', 'Profile', `Instructions · Auto-assign ${MODES()[A().mode][0]}`],
     ['agentcaps', 'puzzle-piece', 'Agent', `${Object.values(ST.caps).filter(Boolean).length} of ${Object.keys(ST.caps).length} abilities on`],
-    ['rules', 'list-bullets', 'Rules', `${RULES.length} rules · spam, guardrails`],
+    ['rules', 'list-bullets', 'Rules', `${RULES.length} instructions`],
     ['knowledge', 'address-book', 'Knowledge base', '160 answers in 7 topics'],
     ['escal', 'headset', 'Escalations', `${ESC.length} rules · ${ST.defTeam}`],
     ['followup', 'clock', 'Follow-up', ST.fuOn ? `Reminder after ${ST.fuMin} min` : 'Reminder off'],
@@ -109,59 +109,56 @@ Language:
 
   // ---------- Rules ----------
   const RULES = window.RULES15 = [
-    { sec: 'instr', t: 'Be friendly', b: "- Tone: Use a Friendly, Conversational Tone and Avoid Formal language.\n- None robotic: Avoid procedural phrases like 'Please select one of the following' or 'Please enter'.", on: true },
-    { sec: 'instr', t: 'never commit', b: 'As an appointment booking agent, you should never commit when the outcome is list_availablities or Info.', on: true },
-    { sec: 'instr', t: 'Service', b: 'افهم الخدمة من كلام العميل وسياق المحادثة، واربط فقط المرادفات المكافئة بالخدمة المسجلة. لا تفترض نوع علاج أو مادة أو بلد تصنيع أو عدد أسنان لم يذكره العميل.', on: true },
-    { sec: 'instr', t: 'Specialties', b: 'Our specialties are the following:\n- الاسنان\n- الجلدية', on: true },
-    { sec: 'instr', t: 'Calling', b: "If the customer asks for a specific branch's phone number or how to call a branch, execute the actual Call request escalation to Call Center (team 18919) immediately in the SAME TURN.", on: true },
-    { sec: 'instr', t: 'Refund', b: 'اذا طلب العميل الغاء موافقات التامينات، اطـ قم بالآتي:\n1: اطلب المعلومات التالية من العميل', on: false },
-    { sec: 'instr', t: 'رتوش', b: 'اذا سأل العميل عن "الرتوش" فاطلب من العميل توضيح الخدمة المطلوبة:\n- ابر تجميل', on: true },
-    { sec: 'instr', t: 'مسار الحجز السريع (Booking flow)', b: 'الهدف: إتمام الطلب بدقة وبأقل عدد رسائل.\n1) استخدم سياق المحادثة، واسأل عن الناقص فقط. فرّق بين حجز جديد، تعديل موعد قائم، إلغاء موعد، واستفسار.', on: true },
-    { sec: 'instr', t: 'أسماء الفروع الشائعة عند المرضى (Branch aliases)', b: 'دليل الفروع وأسمائها البديلة — تمت مطابقة 30 فرعًا بين الموقع الرسمي وقاعدة Branch في 24 أكتوبر 2026.', on: true },
-    { sec: 'instr', t: 'أقرب فرع والتحويل الذكي (Nearest branch & smart handoff)', b: '1) أقرب فرع: إذا ذكر المريض حيًا أو مدينة أو شارعًا غير موجود في قائمة الفروع، لا تقل أبدًا "لا يوجد لدينا فرع في حيّك" وتتوقف.', on: true },
-    { sec: 'instr', t: 'Repeated Questions Escalation', b: 'لا تعتبر تعدد أسئلة العميل، أو سؤاله عن عدة خدمات، أو تصحيح بياناته، أو تغيير اليوم/الفرع سببًا للتحويل بحد ذاته.', on: true },
-    { sec: 'instr', t: 'Automatic Conversion of Arabic-Indic Numerals to English Numerals', b: 'If the client enters a phone number or any other numeric value using Arabic-Indic numerals (e.g., ١١٣٦٢٤٠٣٥٣), automatically convert the numerals to English digits (1136240353) before processing the input.', on: true },
-    { sec: 'instr', t: 'Verify Doctor and Appointment Availability Before Making Suggestions', b: 'When a client asks for an appointment with a specific doctor or at a specific time, always verify availability before suggesting any alternatives.', on: true },
-    { sec: 'instr', t: 'Insurance Inquiries — Mandatory Escalation', b: 'Whenever a client asks about insurance or requests any insurance-related information or verification, immediately transfer the conversation to the team specified in the escalation rule.', on: true },
-    { sec: 'clar', t: 'التأمينات', b: 'اذا سأل العميل عن ما إذا كان التأمين ساريًا أو مقبولًا\nاطلب من العميل ...', on: true },
-    { sec: 'clar', t: 'Branch', b: 'If the customer asked or shared any information about "العريجاء" branch, then ask the customer to clarify which branch are they referring to.', on: true },
-    { sec: 'spam', t: 'Promotional content', b: 'Spam only when the message is an unsolicited advertisement from a third party, promoting a product, service, offer or website that has nothing to do with Alfarabi clinic’s care of the customer.', on: true },
-    { sec: 'spam', t: 'Automated business reply', b: 'Spam only when the message is a generic auto-responder from another business replying to a message our clinic sent, for example "Thank you for contacting XYZ company, we will get back to you ASAP".', on: true },
-    { sec: 'guard', t: 'الحدود الطبية والمالية والخصوصية', b: '1) لا تقدّم تشخيصًا طبيًا أو جرعات أدوية أو رأيًا في علاج محدد؛ وجّه المريض لحجز كشف. في حالات الطوارئ اطلب التوجه فورًا لأقرب طوارئ أو الاتصال بـ 997.', on: true },
+    { t: 'Be friendly', b: "- Tone: Use a Friendly, Conversational Tone and Avoid Formal language.\n- None robotic: Avoid procedural phrases like 'Please select one of the following' or 'Please enter'.", on: true },
+    { t: 'never commit', b: 'As an appointment booking agent, you should never commit when the outcome is list_availablities or Info.', on: true },
+    { t: 'Service', b: 'افهم الخدمة من كلام العميل وسياق المحادثة، واربط فقط المرادفات المكافئة بالخدمة المسجلة. لا تفترض نوع علاج أو مادة أو بلد تصنيع أو عدد أسنان لم يذكره العميل.', on: true },
+    { t: 'Specialties', b: 'Our specialties are the following:\n- الاسنان\n- الجلدية', on: true },
+    { t: 'Calling', b: "If the customer asks for a specific branch's phone number or how to call a branch, execute the actual Call request escalation to Call Center (team 18919) immediately in the SAME TURN.", on: true },
+    { t: 'Refund', b: 'اذا طلب العميل الغاء موافقات التامينات، اطـ قم بالآتي:\n1: اطلب المعلومات التالية من العميل', on: false },
+    { t: 'رتوش', b: 'اذا سأل العميل عن "الرتوش" فاطلب من العميل توضيح الخدمة المطلوبة:\n- ابر تجميل', on: true },
+    { t: 'مسار الحجز السريع (Booking flow)', b: 'الهدف: إتمام الطلب بدقة وبأقل عدد رسائل.\n1) استخدم سياق المحادثة، واسأل عن الناقص فقط. فرّق بين حجز جديد، تعديل موعد قائم، إلغاء موعد، واستفسار.', on: true },
+    { t: 'أسماء الفروع الشائعة عند المرضى (Branch aliases)', b: 'دليل الفروع وأسمائها البديلة — تمت مطابقة 30 فرعًا بين الموقع الرسمي وقاعدة Branch في 24 أكتوبر 2026.', on: true },
+    { t: 'أقرب فرع والتحويل الذكي (Nearest branch & smart handoff)', b: '1) أقرب فرع: إذا ذكر المريض حيًا أو مدينة أو شارعًا غير موجود في قائمة الفروع، لا تقل أبدًا "لا يوجد لدينا فرع في حيّك" وتتوقف.', on: true },
+    { t: 'Repeated Questions Escalation', b: 'لا تعتبر تعدد أسئلة العميل، أو سؤاله عن عدة خدمات، أو تصحيح بياناته، أو تغيير اليوم/الفرع سببًا للتحويل بحد ذاته.', on: true },
+    { t: 'Automatic Conversion of Arabic-Indic Numerals to English Numerals', b: 'If the client enters a phone number or any other numeric value using Arabic-Indic numerals (e.g., ١١٣٦٢٤٠٣٥٣), automatically convert the numerals to English digits (1136240353) before processing the input.', on: true },
+    { t: 'Verify Doctor and Appointment Availability Before Making Suggestions', b: 'When a client asks for an appointment with a specific doctor or at a specific time, always verify availability before suggesting any alternatives.', on: true },
+    { t: 'Insurance Inquiries — Mandatory Escalation', b: 'Whenever a client asks about insurance or requests any insurance-related information or verification, immediately transfer the conversation to the team specified in the escalation rule.', on: true },
+    { t: 'التأمينات', b: 'اذا سأل العميل عن ما إذا كان التأمين ساريًا أو مقبولًا\nاطلب من العميل ...', on: true },
+    { t: 'Branch', b: 'If the customer asked or shared any information about "العريجاء" branch, then ask the customer to clarify which branch are they referring to.', on: true },
+    { t: 'Promotional content', b: 'Spam only when the message is an unsolicited advertisement from a third party, promoting a product, service, offer or website that has nothing to do with Alfarabi clinic’s care of the customer.', on: true },
+    { t: 'Automated business reply', b: 'Spam only when the message is a generic auto-responder from another business replying to a message our clinic sent, for example "Thank you for contacting XYZ company, we will get back to you ASAP".', on: true },
+    { t: 'الحدود الطبية والمالية والخصوصية', b: '1) لا تقدّم تشخيصًا طبيًا أو جرعات أدوية أو رأيًا في علاج محدد؛ وجّه المريض لحجز كشف. في حالات الطوارئ اطلب التوجه فورًا لأقرب طوارئ أو الاتصال بـ 997.', on: true },
   ];
-  const RSEC = [['instr', 'lightning', 'Instructions', 'Things the agent should always do, like asking for the file number first.'], ['clar', 'question', 'Clarifications', 'When to ask the customer a question before acting.'], ['spam', 'warning', 'Spam detection', 'What counts as spam for your clinic.'], ['guard', 'shield-check', 'Guardrails', 'Things the agent must never do or say.']];
+  const RHEAD = ['lightbulb', 'Instructions', 'Things the agent should always do, like asking for the file number first.'];
   const ruleRow = (r, i) => `<div class="ru15 ${r.on ? '' : 'off'}" data-rule="${i}"><div class="ru15-m"><b dir="auto">${esc(r.t)}</b><p dir="auto">${esc(r.b)}</p></div><div class="ru15-r"><em>${r.on ? 'Live' : 'Paused'}</em>${tg(r.on, `data-rtog="${i}"`)}</div></div>`;
-  E.rules = { t: 'Rules', g: 'Automations', p: 'agent', d: 'Short named rules the agent follows on top of its main instructions, in four groups: Instructions, Clarifications, Spam detection (with its own switch) and Guardrails. Each rule is Live or Paused; tap to edit, + to add.',
+  E.rules = { t: 'Rules', g: 'Automations', p: 'agent', d: 'Short named rules the agent follows on top of its main instructions, as one list like the web: Instructions with a count and Add rule. Each rule is Live or Paused; tap to edit.',
     fn: () => `${nav('AI agent')}
       <div class="scroll ai15">${head('Rules', 'Short named rules the agent follows on top of its main instructions.')}
-        ${RSEC.map(([k, i, t, s]) => { const list = RULES.map((r, j) => [r, j]).filter(([r]) => r.sec === k);
-          return `<div class="rs15"><div class="rs15-h">${ic(i, 'var(--brand)', 'var(--brand-soft)')}<div><b>${t} <span class="tnum">${list.length}</span></b><small>${s}</small></div><button class="add15" data-radd="${k}" aria-label="Add rule">${ph('plus', 16)}</button></div>
-            ${k === 'spam' ? `<div class="g7 sp15"><div class="r7"><div class="r7-m"><b>Spam detection</b><small>When on, the agent closes spam chats quietly using the rules below.</small></div>${tg(ST.spam, 'data-spam')}</div></div>` : ''}
-            <div class="g7 rl15 ${k === 'spam' && !ST.spam ? 'dim15' : ''}">${list.map(([r, j]) => ruleRow(r, j)).join('')}</div></div>`; }).join('')}
+        <div class="rs15"><div class="rs15-h">${ic(RHEAD[0], 'var(--brand)', 'var(--brand-soft)')}<div><b>${RHEAD[1]} <span class="tnum">${RULES.length}</span></b><small>${RHEAD[2]}</small></div></div>
+          <button class="add24" data-radd>${ph('plus', 16)}<span>Add rule</span></button>
+          <div class="g7 rl15">${RULES.map((r, j) => ruleRow(r, j)).join('')}</div></div>
         <div style="height:40px"></div></div><div class="home-ind"></div>`,
     init: (scr, signal) => scr.addEventListener('click', e => {
       const t = e.target.closest('[data-rtog]'); if (t) { const r = RULES[+t.dataset.rtog]; r.on = !r.on; const row = t.closest('.ru15'); row.classList.toggle('off', !r.on); t.classList.toggle('on', r.on); row.querySelector('em').textContent = T(r.on ? 'Live' : 'Paused'); toast(`${r.t}: ${r.on ? 'Live' : 'Paused'}`); return; }
-      if (e.target.closest('[data-spam]')) { ST.spam = !ST.spam; APP.replace('rules'); return; }
-      const a = e.target.closest('[data-radd]'); if (a) { ST.rule = -1; ST.rsec = a.dataset.radd; APP.open('rule'); return; }
+      if (e.target.closest('[data-radd]')) { ST.rule = -1; APP.open('rule'); return; }
       const r = e.target.closest('[data-rule]'); if (r) { ST.rule = +r.dataset.rule; APP.open('rule'); }
     }, { signal }) };
-  E.rule = { t: 'Rule', g: 'Automations', p: 'rules', d: 'Add or edit one rule: group, title, what the agent should do (up to 4,000 characters) and Live. Delete from the bottom.',
-    fn: () => { const r = ST.rule >= 0 ? RULES[ST.rule] : { sec: ST.rsec || 'instr', t: '', b: '', on: true }; const isNew = ST.rule < 0;
+  E.rule = { t: 'Rule', g: 'Automations', p: 'rules', d: 'New rule, as on the web: a title and the rule (up to 8,000 characters), then Cancel or Save. Editing a rule adds Delete.',
+    fn: () => { const isNew = !(ST.rule >= 0); const r = isNew ? { t: '', b: '', on: true } : RULES[ST.rule];
       return `${nav('Rules', `<button class="edit5" data-rsave>Save</button>`)}
-      <div class="scroll fm7 ai15">${head(isNew ? 'New rule' : 'Edit rule', RSEC.find(s => s[0] === r.sec)[3])}
-        <div class="f7"><span>Group</span></div><div class="pd7 mb7">${pills('rsec15', RSEC.map(([k, , t]) => [k, t]), r.sec)}</div>
-        <label class="f7"><span>Title</span><input data-rt value="${esc(r.t)}" placeholder="e.g. Ask for the file number first" dir="auto"></label>
-        ${area('What the agent should do', r.b, { rows: 8, max: 4000, dir: 'auto', p: 'Write it like you would explain it to a new colleague.' })}
-        <div class="g7"><div class="r7"><div class="r7-m"><b>Live</b><small>Paused rules are kept but not used</small></div>${tg(r.on, 'data-rlive')}</div></div>
-        <div class="sv7"><button class="cta6" data-rsave>${isNew ? 'Add rule' : 'Save rule'}</button>${isNew ? '' : `<button class="del15" data-rdel>${ph('trash', 16)} Delete rule</button>`}</div><div style="height:30px"></div></div><div class="home-ind"></div>`; },
+      <div class="scroll fm7 ai15">${head('Rules', 'Short named rules the agent follows on top of its main instructions.')}
+        <div class="nr24"><div class="nr24-h"><b>${isNew ? 'New rule' : 'Edit rule'}</b><button class="nr24-x" data-rcancel aria-label="${T('Cancel')}">${ph('x', 18)}</button></div>
+          <label class="f7"><span>Title</span><input data-rt value="${esc(r.t)}" dir="auto"></label>
+          <label class="f7 ta7"><span>Rule<i class="cnt7 tnum"><b>${r.b.length.toLocaleString()}</b> / 8,000</i></span><small class="nr24-s">Write it as a plain instruction to the agent.</small><textarea rows="7" dir="auto" data-max="8000">${esc(r.b)}</textarea></label>
+          <div class="nr24-f">${isNew ? '' : `<button class="del15" data-rdel>${ph('trash', 16)} Delete</button>`}<span></span><button class="nr24-c" data-rcancel>Cancel</button><button class="nr24-g" data-rsave>Save</button></div></div>
+        <div style="height:30px"></div></div><div class="home-ind"></div>`; },
     init: (scr, signal) => {
-      let live = ST.rule >= 0 ? RULES[ST.rule].on : true;
       scr.addEventListener('click', e => {
-        if (e.target.closest('[data-rlive]')) { live = !live; e.target.closest('[data-rlive]').classList.toggle('on', live); return; }
+        if (e.target.closest('[data-rcancel]')) return APP.goBack();
         if (e.target.closest('[data-rsave]')) {
-          const t = scr.querySelector('[data-rt]').value.trim(), b = scr.querySelector('textarea').value.trim(), sec = (scr.querySelector('[data-sel=rsec15] .on') || {}).dataset?.v || 'instr';
+          const t = scr.querySelector('[data-rt]').value.trim(), b = scr.querySelector('textarea').value.trim();
           if (!t) { scr.querySelector('[data-rt]').focus(); return toast('Give the rule a title'); }
-          if (ST.rule >= 0) Object.assign(RULES[ST.rule], { t, b, sec, on: live }); else RULES.push({ t, b, sec, on: live });
+          if (ST.rule >= 0) Object.assign(RULES[ST.rule], { t, b }); else RULES.push({ t, b, on: true });
           toast(ST.rule >= 0 ? 'Rule saved' : 'Rule added'); return APP.goBack();
         }
         if (e.target.closest('[data-rdel]')) SHEET.open('rdel15');
@@ -183,8 +180,17 @@ Language:
     { topic: 'Other', scope: 'all', branch: '', q: 'هل يوجد مواقف للسيارات؟', a: 'نعم، تتوفر مواقف مجانية في جميع الفروع.', on: false },
   ];
   const KF = { topic: 'All', scope: 'all', q: '' };
+  // what an answer can apply to: the whole clinic, or one branch, doctor or service
+  const APPLY = window.APPLY24 = [
+    ['clinic', 'All clinics', [['All clinics', 'Every branch, doctor and service', 'buildings']]],
+    ['branch', 'Branches', [['Olaya', 'Riyadh'], ['Al Malqa', 'Riyadh'], ['Al Rawdah', 'Riyadh'], ['Al Uraija', 'Riyadh'], ['Al Andalus Medina', 'Medina'], ['Al Hamra', 'Jeddah']]],
+    ['doctor', 'Doctors', [['Dr. Faisal Al Harbi', 'Dentist · Olaya'], ['Dr. Noura Al Qahtani', 'Dermatologist · Al Malqa'], ['Dr. Khalid Al Otaibi', 'Orthodontist · Al Rawdah'], ['Dr. Reem Al Shehri', 'Dentist · Al Andalus Medina'], ['Dr. Ahmed Al Zahrani', 'Implants · Al Hamra']]],
+    ['service', 'Services', [['Teeth cleaning', 'Dental'], ['Veneers', 'Dental'], ['Laser whitening', 'Dental'], ['Dental implants', 'Dental'], ['Braces', 'Orthodontics'], ['Dermatology consultation', 'Skin'], ['Botox and fillers', 'Skin']]],
+  ];
+  const APICON = { clinic: 'buildings', branch: 'map-pin', doctor: 'stethoscope', service: 'tooth' };
+  const scopeName = k => k.scope === 'all' ? T('All clinics') : `${T({ branch: 'Branch', doctor: 'Doctor', service: 'Service' }[k.scope] || 'Branch')}: ${k.branch}`;
   const kbList = () => { const q = KF.q.toLowerCase(); const l = KB.map((k, i) => [k, i]).filter(([k]) => (KF.topic === 'All' || k.topic === KF.topic) && (KF.scope === 'all' || (KF.scope === 'clinicwide' ? k.scope === 'all' : k.scope === KF.scope)) && (!q || (k.q + ' ' + k.a + ' ' + k.branch).toLowerCase().includes(q)));
-    return l.length ? l.map(([k, i]) => `<div class="kb15 ${k.on ? '' : 'off'}" data-kb="${i}"><div class="kb15-t"><span class="kt15">${T(k.topic)}</span>${k.scope === 'branch' ? `<span class="ks15">Branch: ${esc(k.branch)}</span>` : `<span class="ks15">All branches</span>`}${k.on ? '' : `<span class="ks15 p">Paused</span>`}</div><b dir="auto">${esc(k.q)}</b><p dir="auto">${esc(k.a)}</p></div>`).join('')
+    return l.length ? l.map(([k, i]) => `<div class="kb15 ${k.on ? '' : 'off'}" data-kb="${i}"><div class="kb15-t"><span class="kt15">${T(k.topic)}</span><span class="ks15">${esc(scopeName(k))}</span>${k.on ? '' : `<span class="ks15 p">Paused</span>`}</div><b dir="auto">${esc(k.q)}</b><p dir="auto">${esc(k.a)}</p></div>`).join('')
       : `<div class="empty5">${ph('address-book', 28)}<b>${T('No answers here')}</b><small>${T('Try another topic or clear the search')}</small></div>`; };
   E.knowledge = { t: 'Knowledge base', g: 'Automations', p: 'agent', d: 'Questions and answers the agent uses to reply: topic chips with counts, search, scope (all branches or one branch), and Add answer. Tap one to edit it.',
     fn: () => `${nav('AI agent', `<button class="ib16" data-kbadd aria-label="${T('Add answer')}">${ph('plus', 22)}</button>`)}
@@ -202,34 +208,38 @@ Language:
       }, { signal });
       window.KB15re = () => { const b = scr.querySelector('[data-sheet=kbscope]'); if (b) b.classList.toggle('on', KF.scope !== 'all'); re(); };
     } };
-  SH.kbscope = () => ({ t: 'Applies to', body: `<div class="op7">${[['all', 'All scopes', 'Every answer'], ['clinicwide', 'All branches', 'Answers for the whole clinic'], ['branch', 'One branch', 'Answers for a single branch']].map(([v, t, s]) => `<button data-v="${v}" class="${KF.scope === v ? 'on' : ''}"><span class="ox7"><b>${T(t)}</b><small>${T(s)}</small></span><i class="ck7">${ph('check', 13)}</i></button>`).join('')}</div>`,
+  SH.kbscope = () => ({ t: 'Applies to', body: `<div class="op7">${[['all', 'All scopes', 'Every answer'], ['clinicwide', 'All clinics', 'Answers for the whole clinic'], ['branch', 'One branch', 'Answers for a single branch'], ['doctor', 'One doctor', 'Answers about a single doctor'], ['service', 'One service', 'Answers about a single service']].map(([v, t, s]) => `<button data-v="${v}" class="${KF.scope === v ? 'on' : ''}"><span class="ox7"><b>${T(t)}</b><small>${T(s)}</small></span><i class="ck7">${ph('check', 13)}</i></button>`).join('')}</div>`,
     init: (el, close) => el.querySelector('.op7').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; KF.scope = b.dataset.v; window.KB15re && KB15re(); setTimeout(close, 150); }) });
   E.kbedit = { t: 'Answer', g: 'Automations', p: 'knowledge', d: 'Add or edit an answer: topic, applies to (all branches or one branch, with its name), question, answer (4,000 characters) and Live.',
     fn: () => { const k = ST.kb >= 0 ? KB[ST.kb] : { topic: 'General', scope: 'all', branch: '', q: '', a: '', on: true }; const isNew = ST.kb < 0;
       return `${nav('Knowledge base', `<button class="edit5" data-kbsave>Save</button>`)}
       <div class="scroll fm7 ai15">${head(isNew ? 'Add answer' : 'Edit answer', '')}
         <div class="f7"><span>Topic</span></div><div class="pd7 mb7 hsx16">${pills('kbtopic15', TOPICS.slice(1).map(([t]) => [t, T(t)]), k.topic)}</div>
-        <div class="f7"><span>Applies to</span></div><div class="pd7 mb7">${seg('kbscope15', [['all', 'All branches'], ['branch', 'Branch']], k.scope === 'branch' ? 'branch' : 'all')}</div>
-        <label class="f7 ${k.scope === 'branch' ? '' : 'hide'}" data-bname><span>Branch name</span><input data-kbb value="${esc(k.branch)}" placeholder="e.g. Al Andalus Medina" dir="auto"></label>
+        <div class="f7"><span>Applies to</span></div><button class="dd24" data-sheet="kbapply" data-ap="${k.scope}" data-apv="${esc(k.branch)}">${ph(APICON[k.scope === 'all' ? 'clinic' : k.scope] || 'buildings', 18)}<span class="dd24-v" dir="auto">${esc(k.scope === 'all' ? T('All clinics') : k.branch)}</span><small>${k.scope === 'all' ? '' : T({ branch: 'Branch', doctor: 'Doctor', service: 'Service' }[k.scope])}</small>${ph('caret-down', 16)}</button>
         <label class="f7"><span>Question</span><input data-kbqq value="${esc(k.q)}" placeholder="What does the customer ask?" dir="auto"></label>
         ${area('Answer', k.a, { rows: 7, max: 4000, dir: 'auto', p: 'What the agent should answer' })}
         <div class="g7"><div class="r7"><div class="r7-m"><b>Live</b><small>Paused answers are kept but not used</small></div>${tg(k.on, 'data-kblive')}</div></div>
         <div class="sv7"><button class="cta6" data-kbsave>${isNew ? 'Add answer' : 'Save'}</button>${isNew ? '' : `<button class="del15" data-kbdel>${ph('trash', 16)} Delete answer</button>`}</div><div style="height:30px"></div></div><div class="home-ind"></div>`; },
     init: (scr, signal) => {
       let live = ST.kb >= 0 ? KB[ST.kb].on : true;
-      scr.addEventListener('sel7', e => { if (e.detail && e.detail.key === 'kbscope15') scr.querySelector('[data-bname]').classList.toggle('hide', e.detail.v !== 'branch'); }, { signal });
       scr.addEventListener('click', e => {
         if (e.target.closest('[data-kblive]')) { live = !live; e.target.closest('[data-kblive]').classList.toggle('on', live); return; }
         if (e.target.closest('[data-kbsave]')) {
           const q = scr.querySelector('[data-kbqq]').value.trim(), a = scr.querySelector('textarea').value.trim();
           if (!q || !a) { (q ? scr.querySelector('textarea') : scr.querySelector('[data-kbqq]')).focus(); return toast('Fill in the question and the answer'); }
-          const v = { topic: (scr.querySelector('[data-sel=kbtopic15] .on') || {}).dataset?.v || 'General', scope: (scr.querySelector('[data-sel=kbscope15] .on') || {}).dataset?.v || 'all', branch: scr.querySelector('[data-kbb]').value.trim(), q, a, on: live };
+          const v = { topic: (scr.querySelector('[data-sel=kbtopic15] .on') || {}).dataset?.v || 'General', scope: scr.querySelector('[data-ap]').dataset.ap, branch: scr.querySelector('[data-ap]').dataset.apv, q, a, on: live };
           if (ST.kb >= 0) Object.assign(KB[ST.kb], v); else KB.unshift(v);
           toast(ST.kb >= 0 ? 'Answer saved' : 'Answer added'); return APP.goBack();
         }
         if (e.target.closest('[data-kbdel]')) SHEET.open('kbdel15');
       }, { signal });
     } };
+  SH.kbapply = () => { const b = document.querySelector('#scr [data-ap]'), cur = b ? (b.dataset.ap === 'all' ? 'clinic|All clinics' : `${b.dataset.ap}|${b.dataset.apv}`) : 'clinic|All clinics';
+    return { t: 'Applies to', body: `<label class="sr7 ap24-q">${ph('magnifying-glass', 17)}<input placeholder="${T('Search branches, doctors, services')}" dir="auto" data-apq></label><div class="ap24">${APPLY.map(([k, g, items]) => `<div class="ap24-g" data-apg>${k === 'clinic' ? '' : `<div class="gl7">${T(g)} <span class="tnum">${items.length}</span></div>`}<div class="op7">${items.map(([n, s2]) => `<button data-k="${k}" data-n="${esc(n)}" class="${cur === `${k}|${n}` ? 'on' : ''}">${ic(APICON[k], 'var(--brand)', 'var(--brand-soft)')}<span class="ox7"><b dir="auto">${T(n)}</b><small>${T(s2)}</small></span><i class="ck7">${ph('check', 13)}</i></button>`).join('')}</div></div>`).join('')}</div>`,
+      init: (el, close) => {
+        el.querySelector('[data-apq]').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); el.querySelectorAll('[data-apg]').forEach(g => { let any = 0; g.querySelectorAll('[data-n]').forEach(x => { const m = !q || x.textContent.toLowerCase().includes(q); x.style.display = m ? '' : 'none'; any |= m; }); g.style.display = any ? '' : 'none'; }); });
+        el.querySelector('.ap24').addEventListener('click', e => { const o = e.target.closest('[data-n]'); if (!o) return; const d = document.querySelector('#scr [data-ap]'); if (d) { const k = o.dataset.k, n = o.dataset.n; d.dataset.ap = k === 'clinic' ? 'all' : k; d.dataset.apv = k === 'clinic' ? '' : n; d.querySelector('.dd24-v').textContent = T(n); d.querySelector('small').textContent = k === 'clinic' ? '' : T({ branch: 'Branch', doctor: 'Doctor', service: 'Service' }[k]); d.querySelector('svg').outerHTML = ph(APICON[k], 18); } el.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('on', x === o)); setTimeout(close, 150); });
+      } }; };
   SH.kbdel15 = () => ({ t: 'Delete this answer?', s: 'The agent stops using it right away.', danger: true, foot: `<button class="sh7-btn sec" data-shx>Cancel</button><button class="sh7-btn danger" data-kbdelgo>Delete answer</button>`,
     init: (el, close) => el.querySelector('[data-kbdelgo]').addEventListener('click', () => { KB.splice(ST.kb, 1); close(); setTimeout(() => { APP.goBack(); toast('Answer deleted'); }, 200); }) });
 
